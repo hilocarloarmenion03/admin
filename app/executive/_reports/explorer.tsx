@@ -1,80 +1,111 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { calendarPeriods, displayValue, factIndex, groupKey, labels, measures, type Measure, type ReportRow, type Subject } from "./model";
+import {useMemo, useState, useTransition} from "react";
+import {ArrowLeftRight, ChevronRight, SlidersHorizontal} from "lucide-react";
+import {calendarPeriods, displayValue, factIndex, groupKey, labels, measures, type Measure, type ReportRow, type Subject} from "./model";
+import {readingIndex, readingValue, type ReadingRow, type Measure as ReadingMeasure} from "../reading/reading-model";
+import {questions} from "./questions";
 import styles from "./reports.module.css";
 
-function MultiFilter({name,values,selected,onChange}:{name:string;values:string[];selected:string[];onChange:(values:string[])=>void}) {
-  return <details className={styles.filter}><summary>{name} · {selected.length || "All"}</summary>
-    <button onClick={()=>onChange([])}>Show all</button>
-    {values.map(value=><label key={value}><input type="checkbox" checked={selected.includes(value)}
-      onChange={event=>onChange(event.target.checked ? [...selected,value] : selected.filter(v=>v!==value))}/>{value}</label>)}
+type Props = {subject:Subject;rows:ReportRow[]} | {subject:"reading";rows:ReadingRow[]};
+const readingLabels = {read_starts:"Reading starts",read_completions:"Completed reads",title_distinct_readers:"Distinct readers",completion_rate:"Completion rate"};
+const names = {...labels,...readingLabels};
+
+function prepare(props:Props) {
+  if(props.subject==="reading"){
+    const index=readingIndex(props.rows);
+    return {
+      records:props.rows.map(r=>({...r,period:r.month})),
+      members:[...new Set(props.rows.flatMap(r=>r.work_id ? [r.work_id] : []))].sort(),locations:[] as string[],
+      value:(days:string[],members:string[],_locations:string[],metric:string)=>readingValue(index,days.map(d=>d.slice(0,7)),members,metric as ReadingMeasure)
+    };
+  }
+  const index=factIndex(props.rows,props.subject);
+  const stock=props.subject==="inventory";
+  return {
+    records:props.rows,members:[...new Set(props.rows.flatMap(r=>(stock?r.sku_id:r.title_id)||[]))].sort(),
+    locations:[...new Set(props.rows.flatMap(r=>r.warehouse_id||[]))].sort(),
+    value:(days:string[],members:string[],locations:string[],metric:string)=>displayValue(index,props.subject,days,members,locations,metric as Measure)
+  };
+}
+function Filter({label,options,chosen,onChange}:{label:string;options:string[];chosen:string[];onChange:(v:string[])=>void}){
+  return <details className={styles.filter}><summary>{label} · {chosen.length || "All"}</summary>
+    <button type="button" onClick={()=>onChange([])}>Clear selection</button>
+    {options.map(v=><label key={v}><input type="checkbox" checked={chosen.includes(v)} onChange={e=>onChange(e.target.checked?[...chosen,v]:chosen.filter(x=>x!==v))}/>{v}</label>)}
   </details>;
 }
-
-export default function Explorer({subject,rows}:{subject:Subject;rows:ReportRow[]}) {
-  const stock = subject === "inventory";
-  const memberName = stock ? "SKU" : "Title";
-  const index = useMemo(()=>factIndex(rows,subject),[rows,subject]);
-  const manifests = useMemo(()=>new Map(rows.map(row=>[row.period,row])),[rows]);
-  const dates = useMemo(()=>[...index.keys()].sort(),[index]);
-  const [first,last] = [dates[0],dates[dates.length-1]];
-  const [from,setFrom] = useState(stock ? last : first);
-  const [through,setThrough] = useState(last);
-  const [depth,setDepth] = useState(stock ? 3 : 2);
-  const [focus,setFocus] = useState<{depth:number;key:string}|null>(null);
-  const [pivot,setPivot] = useState(false);
-  const [metric,setMetric] = useState<Measure>(measures[subject][0]);
-  const [selected,setSelected] = useState<string[]>([]);
-  const [locations,setLocations] = useState<string[]>([]);
-  const levels = stock ? ["Year","Quarter","Month","Day"] : ["Year","Quarter","Month"];
-  const members = useMemo(()=>[...new Set(rows.flatMap(row=>(stock ? row.sku_id : row.title_id) || []))].sort(),[rows,stock]);
-  const warehouses = useMemo(()=>[...new Set(rows.flatMap(row=>row.warehouse_id || []))].sort(),[rows]);
-  const shown = selected.length ? selected : members;
-  const valid = from>=first && through<=last && from<=through && from!=="" && through!=="";
-  const days = valid ? calendarPeriods(from,through,!stock).filter(day=>!focus || groupKey(day,focus.depth)===focus.key) : [];
-  const groups = new Map<string,string[]>();
-  for (const day of days) {
-    const key = groupKey(day,depth);
-    const list = groups.get(key) ?? [];
-    list.push(day);
-    groups.set(key,list);
-  }
-  const periods = [...groups.keys()];
-  const periodName = (key:string)=>depth===levels.length-1 ? key : <button onClick={()=>{setFocus({depth,key});setDepth(depth+1);}}>{key}</button>;
-  const value = (group:string|null,member:string|null)=>displayValue(index,subject, group===null ? days : groups.get(group) ?? [],member===null ? shown : [member],locations,metric);
-  const displayDate = (date:string)=>stock ? date : date.slice(0,7);
-  const inputDate = (date:string)=>stock || !date ? date : date+"-01";
-  const cols = pivot ? periods : shown;
-  const axes = pivot ? shown : periods;
+export default function Explorer(props:Props){
+  const {subject,rows}=props;
+  const source=useMemo(()=>prepare({subject,rows} as Props),[subject,rows]);
+  const dates=useMemo(()=>[...new Set(source.records.map(r=>r.period))].sort(),[source]);
+  const manifests=useMemo(()=>new Map(source.records.map(r=>[r.period,r])),[source]);
+  const first=dates[0], last=dates[dates.length-1];
+  const stock=subject==="inventory", leaf=stock?3:2;
+  const memberLabel=stock?"SKU":subject==="reading"?"Work":"Title";
+  const levels=["Year","Quarter","Month",...(stock?["Day"]:[])];
+  const presets=questions[subject];
+  const [preset,setPreset]=useState<number|null>(0);
+  const [metric,setMetric]=useState(presets[0].metric);
+  const [from,setFrom]=useState(last),[to,setTo]=useState(last);
+  const [depth,setDepth]=useState(leaf),[pivot,setPivot]=useState(true);
+  const [path,setPath]=useState<{key:string;level:number}[]>([]);
+  const [members,setMembers]=useState<string[]>([]),[locations,setLocations]=useState<string[]>([]);
+  const [compare,setCompare]=useState("");
+  const [pending,transition]=useTransition();
+  const focus=path[path.length-1];
+  const valid=Boolean(from&&to&&from>=first&&to<=last&&from<=to);
+  const days=valid?calendarPeriods(from,to,!stock).filter(d=>!focus || groupKey(d,focus.level)===focus.key):[];
+  const groups=new Map<string,string[]>();
+  for(const day of days){const key=groupKey(day,depth);const group=groups.get(key)??[];group.push(day);groups.set(key,group);}
+  const periods=[...groups.keys()], shown=members.length?members:source.members;
+  const measureName=names[metric as keyof typeof names];
+  const showDate=(d:string)=>stock?d:d.slice(0,7);
+  const inputDate=(d:string)=>stock||!d?d:d+"-01";
+  const read=(dates:string[],who:string[])=>source.value(dates,who,locations,metric);
+  const choose=(i:number)=>transition(()=>{
+    const q=presets[i]; setPreset(i);setMetric(q.metric);setFrom(q.latest?last:first);setTo(last);
+    setDepth(q.latest?leaf:0);setPivot(q.latest);setPath([]);setMembers([]);setLocations([]);setCompare("");
+  });
+  const periodHeading=(p:string)=>depth===leaf?p:<button onClick={()=>transition(()=>{setPath([...path,{key:p,level:depth}]);setDepth(depth+1);})} aria-label={"Drill into "+p}>{p} <ChevronRight size={14} aria-hidden/></button>;
+  const memberHeading=(m:string)=>shown.length>1?<button aria-label={"Focus on "+m} onClick={()=>transition(()=>setMembers([m]))}>{m}</button>:m;
+  const rowNames=pivot?shown:periods,colNames=pivot?periods:shown;
   return <section className={styles.report}>
-    <div className={styles.controls}>
-      <label>Measure<select value={metric} onChange={e=>setMetric(e.target.value as Measure)}>
-        {measures[subject].map(m=><option key={m} value={m}>{labels[m]}</option>)}</select></label>
-      <label>From<input type={stock?"date":"month"} min={displayDate(first)} max={displayDate(last)}
-        value={displayDate(from)} onChange={e=>{setFrom(inputDate(e.target.value));setFocus(null);}}/></label>
-      <label>Through<input type={stock?"date":"month"} min={displayDate(first)} max={displayDate(last)}
-        value={displayDate(through)} onChange={e=>{setThrough(inputDate(e.target.value));setFocus(null);}}/></label>
-      <label>Group dates by<select value={depth} onChange={e=>{setDepth(Number(e.target.value));setFocus(null);}}>
-        {levels.map((level,i)=><option key={level} value={i}>{level}</option>)}</select></label>
+    <fieldset className={styles.questions}><legend>Choose a question</legend>{presets.map((q,i)=><button type="button" key={q.label} aria-pressed={preset===i} onClick={()=>choose(i)}>{q.label}</button>)}</fieldset>
+    <div className={styles.result} aria-busy={pending}>
+      <div><p>{measureName}</p><strong>{valid?read(days,shown):"Unavailable"}</strong>
+        <small>{valid?showDate(days[0]||from)+" – "+showDate(days[days.length-1]||to):"Select a valid period"}</small></div>
+      {compare && <div><p>Comparison · {showDate(compare)}</p><strong>{read([compare],shown)}</strong><small>Same measure and selected {stock?"stock scope":"titles"}</small></div>}
     </div>
-    <div className={styles.tools}><MultiFilter name={memberName} values={members} selected={selected} onChange={setSelected}/>
-      {stock && <MultiFilter name="Warehouse" values={warehouses} selected={locations} onChange={setLocations}/>}
-      <button onClick={()=>setPivot(!pivot)}>Swap axes</button>
-      <button disabled={!depth} onClick={()=>{setDepth(depth-1);setFocus(null);}}>Roll up</button>
-      {focus && <button onClick={()=>setFocus(null)}>Clear focus on {focus.key}</button>}
+    <details className={styles.options}><summary><SlidersHorizontal size={16} aria-hidden/> Adjust analysis</summary>
+      <div className={styles.controls}>
+        <label>Measure<select value={metric} onChange={e=>{setMetric(e.target.value);setPreset(null);}}>
+          {(subject==="reading"?Object.keys(readingLabels):measures[subject]).map(m=><option value={m} key={m}>{names[m as keyof typeof names]}</option>)}
+        </select></label>
+        <label>From<input type={stock?"date":"month"} value={showDate(from)} min={showDate(first)} max={showDate(last)} onChange={e=>{setFrom(inputDate(e.target.value));setPath([]);setPreset(null);}}/></label>
+        <label>Through<input type={stock?"date":"month"} value={showDate(to)} min={showDate(first)} max={showDate(last)} onChange={e=>{setTo(inputDate(e.target.value));setPath([]);setPreset(null);}}/></label>
+        <label>Compare with one {stock?"day":"month"}<select value={compare} onChange={e=>setCompare(e.target.value)}><option value="">No comparison</option>{dates.map(d=><option key={d} value={d}>{showDate(d)}</option>)}</select></label>
+        <Filter label={memberLabel} options={source.members} chosen={members} onChange={setMembers}/>
+        {stock&&<Filter label="Warehouse" options={source.locations} chosen={locations} onChange={setLocations}/>}
+      </div>
+    </details>
+    <div className={styles.toolbar}>
+      <label>Group dates by <select value={depth} onChange={e=>{setDepth(Number(e.target.value));setPath([]);}}>{levels.map((l,i)=><option key={l} value={i}>{l}</option>)}</select></label>
+      <button disabled={!depth} onClick={()=>{setDepth(depth-1);setPath(path.filter(x=>x.level<depth-1));}}>Roll up</button>
+      <button onClick={()=>setPivot(!pivot)}><ArrowLeftRight size={16} aria-hidden/> Swap axes</button>
+      {members.length>0&&<button onClick={()=>setMembers([])}>All {memberLabel.toLowerCase()}s</button>}
+      {focus&&<button onClick={()=>setPath([])}>Clear focus · {focus.key}</button>}
     </div>
-    <p>{stock ? "Each balance uses the closing snapshot on the last selected Manila day in its column or row." :
-      "Viewing belongs to the Manila month the attempt started. Distinct viewers are available for one title and month."}</p>
-    {!valid ? <p role="status">Choose a date range from {displayDate(first)} through {displayDate(last)}.</p> :
-    <div className={styles.scroll}><table><caption>{labels[metric]}</caption><thead><tr>
-      <th scope="col">{pivot ? memberName : levels[depth]}</th>{cols.map(col=><th key={col} scope="col">{pivot ? periodName(col) : col}</th>)}<th>Total</th>
-    </tr></thead><tbody>{axes.map(row=><tr key={row}><th scope="row">{pivot ? row : periodName(row)}</th>
-      {cols.map(col=><td key={col}>{pivot ? value(col,row) : value(row,col)}</td>)}<td>{pivot ? value(null,row) : value(row,null)}</td>
-    </tr>)}</tbody><tfoot><tr><th>Total</th>{cols.map(col=><td key={col}>{pivot ? value(col,null) : value(null,col)}</td>)}<td>{value(null,null)}</td></tr></tfoot></table></div>}
-    <details><summary>Publication coverage</summary><ul>{days.map(day=>{
-      const row = manifests.get(day);
-      return <li key={day}>{displayDate(day)} · {row ? (row.coverage==="released"?"Published":row.coverage==="withheld"?"Withheld":"Verified empty")+" · Revision "+row.revision+" · Source through "+row.through_time : "Unavailable"}</li>;
-    })}</ul></details>
+    <span className="sr-only" role="status">{pending?"Updating analysis":"Analysis ready"}</span>
+    {!valid ? <p role="status">Choose a reporting period between {showDate(first)} and {showDate(last)}.</p> :
+      <div className={styles.scroll} tabIndex={0} role="region" aria-label="Analysis table"><table><caption>{measureName} by {memberLabel.toLowerCase()} and {levels[depth].toLowerCase()}</caption>
+        <thead><tr><th scope="col">{pivot?memberLabel:levels[depth]}</th>{colNames.map(c=><th scope="col" key={c}>{pivot?periodHeading(c):memberHeading(c)}</th>)}<th scope="col">Total</th></tr></thead>
+        <tbody>{rowNames.map(r=><tr key={r}><th scope="row">{pivot?memberHeading(r):periodHeading(r)}</th>
+          {colNames.map(c=><td key={c}>{read(groups.get(pivot?c:r)??[],[pivot?r:c])}</td>)}<td>{pivot?read(days,[r]):read(groups.get(r)??[],shown)}</td></tr>)}</tbody>
+        <tfoot><tr><th scope="row">Total</th>{colNames.map(c=><td key={c}>{pivot?read(groups.get(c)??[],shown):read(days,[c])}</td>)}<td>{read(days,shown)}</td></tr></tfoot>
+      </table></div>}
+    <details className={styles.coverage}><summary>Publication coverage</summary>
+      <p>{stock?"Balances use the last selected Manila day.":"Distinct people can be counted for one title and month."}</p>
+      <ul>{days.map(d=>{const r=manifests.get(d);return <li key={d}>{showDate(d)} · {r?(r.coverage==="released"?"Published":r.coverage==="withheld"?"Withheld":"Verified empty")+" · Revision "+r.revision+" · Source through "+r.through_time:"Unavailable"}</li>;})}</ul>
+    </details>
   </section>;
 }

@@ -8,3 +8,19 @@
 .scroll{overflow:auto;background:white;border:1px solid #c8d5dd;border-radius:10px}
 .scroll caption{font:650 1.05rem/1.3 system-ui;padding:1rem}
 .scroll button{text-decoration:underline;text-underline-offset:.2em}
+.report{gap:1rem}
+.report fieldset.questions{display:flex;gap:.6rem;margin:1rem 0 0;background:none;border:0;padding:0}
+.questions legend{font-size:.85rem;margin-bottom:.5rem}
+.report .questions button{padding:.7rem 1rem;text-align:left;border-radius:20px;line-height:1.25}
+.report .questions button[aria-pressed=true]{background:#123c4c;color:white;border-color:#123c4c}
+.result{display:flex;flex-wrap:wrap;gap:2rem;background:#103447;color:white;border-radius:14px;padding:1.35rem 1.65rem}
+.result p,.result small{margin:0;color:#d1e8e8}
+.result strong{display:block;color:white;font-size:clamp(1.8rem,4vw,3rem);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.options,.coverage{border:1px solid #c8d5dd;border-radius:9px;padding:.8rem 1rem;background:white}
+.options>summary,.coverage>summary{cursor:pointer;font-weight:650;color:#184752}
+.options>summary svg,.toolbar button svg,.scroll button svg{display:inline;vertical-align:middle;margin-right:.25rem}
+.options .controls{padding:1rem 0 .25rem;border:0}
+.toolbar{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.state{padding:2rem;background:white;border:1px solid #c8d5dd;border-radius:14px;margin-top:1.5rem;max-width:49rem}
+.state svg{color:#095c60}.state h2{font-weight:700;font-size:1.35rem;margin:.8rem 0 .3rem}
+.state a{display:inline-block;margin:.8rem .75rem 0 0;text-decoration:underline}
