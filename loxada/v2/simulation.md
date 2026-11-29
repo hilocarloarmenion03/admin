@@ -2,6 +2,16 @@
 
 These are tabletop tests of the V2 draft. Each case follows the parties, money, and delivery until the buyer, supplier, admin, and HQ have a clear outcome. Example transactions are hypothetical. [Business process](business-process.md)
 
+## Account walkthrough · Start before the first sale
+
+| Case | What the earlier draft missed | Revised outcome |
+| --- | --- | --- |
+| A reader, subscriber, and buyer each register for the first time. | It assumed the customer already had an account. | Confirm their email and open the account in that department. A subscriber can return to browse and buy a plan. A buyer gives their delivery address when they order. |
+| A supplier invitation expires or reaches the wrong person. | It did not say who can recover the invitation or correct the recipient. | The intended person verifies the invited email. The admin can confirm or correct the destination and reissue the invitation. |
+| An existing reader is invited to supply a title. | Opening a second account can separate the person from their purchases. | Check the existing identity and keep the library intact. Whether the account can serve both roles remains open. |
+| A supplier’s account is suspended while a paid print order is in transit. | Blocking access alone leaves the buyer without an owner for the order. | The admin records the suspension and assigns the active order for follow-up. Check the buyer's delivery and any supplier settlement separately. |
+| A buyer loses access to their email, or a staff member leaves. | The process had no ownership check for recovery or owner for outstanding staff work. | Support confirms ownership before a buyer’s email changes. The authorized admin removes staff access and makes sure outstanding work has an owner. |
+
 ## Pass 1 · Follow the expected transactions
 
 | Case | What the earlier draft left missing | Revision added |

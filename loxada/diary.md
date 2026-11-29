@@ -144,3 +144,7 @@
 ## 2026-11-29 · V2 business process and walkthrough tests
 
 - Drafted the business flows for all four systems and walked through normal transactions, exceptions, and partial returns in three passes. Recorded revisions and open decisions. [Business process](v2/business-process.md) · [Walkthrough tests](v2/simulation.md)
+
+## 2026-11-29 · V2 account lifecycle
+
+- Added registration, supplier invitations, staff assignment, recovery, suspension, and closure to the business process. Walked through account problems before and after a sale. [Account process](v2/business-process.md#0-account-lifecycle) · [Account tests](v2/simulation.md#account-walkthrough--start-before-the-first-sale)
