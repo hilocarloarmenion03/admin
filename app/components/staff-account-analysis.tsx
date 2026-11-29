@@ -1,5 +1,7 @@
 import Form from "next/form";
-import Link from "next/link";
+import AccountFilterSubmit from "./account-filter-submit";
+import Link from "./account-report-link";
+import styles from "./account-questions.module.css";
 import {
   buildStaffCube, depth, drillDown, drillUp, levels, manilaYear, parseStaffView, periodsInYear,
   roleOptions, staffReportUrl, type StaffCell, type StaffReportParams,
@@ -42,29 +44,12 @@ export default function StaffAccountAnalysis({ path, params, report }: {
     </header>
     <section className="hq-report-card" aria-labelledby="staff-account-heading">
       <h2 id="staff-account-heading">Account Analysis</h2>
+      <nav className={styles.questions} aria-label="Staff account questions">
+        <Link href={staffReportUrl(path,parseStaffView({layout:"role-rows"}))}>Which roles do current staff hold?</Link>
+        <Link href={staffReportUrl(path,parseStaffView({period:String(year),level:"month"}))}>When were this year’s staff roles assigned?</Link>
+      </nav>
       {matrix ? <p className="hq-report-count">{numbers.format(matrix.total)} current staff role records</p> :
-        <p role="alert">Staff account counts are unavailable. Reload to try again.</p>}
-      <Form key={JSON.stringify(view)} action={path + "#account-analysis"} className="hq-report-form">
-        <input type="hidden" name="layout" value={view.layout}/>
-        <input type="hidden" name="focus" value={view.focus}/>
-        <input type="hidden" name="previousPeriod" value={view.period}/>
-        <label>Staff role<select name="role" defaultValue={view.role}>
-          <option value="">All staff roles</option>
-          {roleOptions.map(([role, label]) => <option key={role} value={role}>{label}</option>)}
-        </select></label>
-        <label>Date range<select name="period" defaultValue={view.period}>
-          <option value="">All time</option>
-          <option value={year}>This year ({year})</option>
-          <option value={year - 1}>Last year ({year - 1})</option>
-          {otherYears.length > 0 && <optgroup label="Other years">{otherYears.map(value => <option key={value} value={value}>{value}</option>)}</optgroup>}
-          <optgroup label={scopeYear + " quarters"}>{quarters.map(value => <option key={value} value={value}>{labelTime(value)}</option>)}</optgroup>
-          <optgroup label={scopeYear + " months"}>{months.map(value => <option key={value} value={value}>{labelTime(value)}</option>)}</optgroup>
-        </select></label>
-        <label>Group dates by<select name="level" defaultValue={view.level}>
-          {levels.map(level => <option key={level} value={level}>{level[0].toUpperCase() + level.slice(1)}</option>)}
-        </select></label>
-        <button type="submit">Apply report filters</button>
-      </Form>
+        <p role="alert">Staff account counts are unavailable. <a href={staffReportUrl(path,view)}>Retry account analysis</a>.</p>}
       <p className="hq-report-note"><strong>Applied filters</strong> · {view.role ? roleName(view.role) : "All staff roles"} · {view.period ? labelTime(view.period) : "All dates"}{view.focus ? " · Drilled into " + labelTime(view.focus) : ""}</p>
       <nav className="hq-report-drills" aria-label="Account analysis controls">
         <span>By {view.level}</span>
@@ -91,6 +76,28 @@ export default function StaffAccountAnalysis({ path, params, report }: {
           <td>{numbers.format(matrix.total)}</td></tr></tfoot>
       </table></div>}
       {matrix && matrix.total === 0 && <p>No staff account records match this view.</p>}
+      <h3>Refine the report</h3>
+      <Form key={JSON.stringify(view)} action={path + "#account-analysis"} className="hq-report-form">
+        <input type="hidden" name="layout" value={view.layout}/>
+        <input type="hidden" name="focus" value={view.focus}/>
+        <input type="hidden" name="previousPeriod" value={view.period}/>
+        <label>Staff role<select name="role" defaultValue={view.role}>
+          <option value="">All staff roles</option>
+          {roleOptions.map(([role, label]) => <option key={role} value={role}>{label}</option>)}
+        </select></label>
+        <label>Date range<select name="period" defaultValue={view.period}>
+          <option value="">All time</option>
+          <option value={year}>This year ({year})</option>
+          <option value={year - 1}>Last year ({year - 1})</option>
+          {otherYears.length > 0 && <optgroup label="Other years">{otherYears.map(value => <option key={value} value={value}>{value}</option>)}</optgroup>}
+          <optgroup label={scopeYear + " quarters"}>{quarters.map(value => <option key={value} value={value}>{labelTime(value)}</option>)}</optgroup>
+          <optgroup label={scopeYear + " months"}>{months.map(value => <option key={value} value={value}>{labelTime(value)}</option>)}</optgroup>
+        </select></label>
+        <label>Group dates by<select name="level" defaultValue={view.level}>
+          {levels.map(level => <option key={level} value={level}>{level[0].toUpperCase() + level.slice(1)}</option>)}
+        </select></label>
+        <AccountFilterSubmit/>
+      </Form>
       <p className="hq-report-note">The date is when the current staff-role record was created, in Philippine time. This is not sign-in activity or historical staffing. Staff counts are aggregate-only, so individual accounts are not linked.</p>
       {report && <p className="hq-report-note">Checked <time dateTime={report.checkedAt}>{checked.format(new Date(report.checkedAt))}</time> PHT</p>}
     </section>
