@@ -4,25 +4,13 @@ Working draft for review. Three departments run their own suppliers, customers, 
 
 ## 0. Account lifecycle
 
-Each person starts in the department they want to use. The account is where they return to find purchases, access, supplier tasks, or staff work.
-
-| Business step | Who acts and what happens |
-| --- | --- |
-| Register a customer | A Manga reader, Anime subscriber, or Merchandise buyer gives an email, password, and display name. They confirm the email and sign in to that department. Ask for a delivery address during a physical order. A subscriber account can browse the offer. Paid viewing starts after a payment is confirmed. |
-| Register or invite a supplier | The department admin invites a supplier, or the supplier applies through a registration option where offered. An invitation carries the intended email and supplier type. The recipient accepts or declines. If the invitation expires, the admin can send a new one. |
-| Review the supplier | The supplier confirms the email and gives their public or business name and a contact. The admin verifies they are the intended supplier and tells them whether they can proceed or what information is missing. They may prepare submissions before a signed agreement where the department allows drafts. Each work or offer still follows its own acceptance and selling process. |
-| Add or change staff | An authorized administrator issues an individual account and assigns the work it can do. Department staff work in their own department. HQ assigns executive and technical administration access to its own staff. Staff access starts through an assignment. Record who assigned, changed, or removed it. |
-| Recover or change access | A user who forgets their password uses their verified email. A user who loses that email goes through the department’s support process and confirms ownership before a change. The user keeps the same purchase or supplier history. |
-| Suspend or reopen an account | The department admin records the decision and reason. Review open orders, paid access, deliveries, and amounts owed separately, and tell the party how to resolve them. If the account is reinstated, it belongs to the same person and keeps its history. |
-| Close or leave | A customer or supplier asks to close their account, or a staff member leaves and has their access removed. The responsible admin routes any open obligations to support, fulfillment, or settlement. Retain the records needed to handle those obligations under the agreed rules. |
-
-If someone already has an account in that department, identify and verify that account before creating another. If a customer is also invited as a supplier, the admin first confirms the person and preserves their purchase history. Whether one account can hold both roles is a decision for review.
+Customers register in their own department and can proceed after email verification. Suppliers register or accept an invitation, then go through a department review. Staff receive an authorized assignment. Each title, license, quote, delivery, and purchase still follows its own decision. [Full registration and approval flow](accounts.md)
 
 ## 1. Manga & Light Novel
 
 The department earns from sales of digital volumes and printed books.
 
-1. **Onboard the supplier.** An author or publisher registers or accepts an invitation. They provide a contact and the name to display. The admin handles the supplier relationship. The reader sees the credited author and publisher where applicable.
+1. **Onboard the supplier.** Follow the account flow for an author or publisher. Once approved, the supplier can submit the edition for review. The reader sees the credited author and publisher where applicable.
 2. **Prepare the offer.** The supplier submits the title, credits, volume, and editions. For digital, they provide the reading files and any preview. For print, they give the format and confirm who supplies and ships copies. The admin records who may authorize each edition, where and when it may sell, and the selling and supplier payment terms. The listings show the available formats, prices, and what each purchase includes.
 3. **Sell a volume.** A reader chooses digital or print and sees the total before paying. Digital opens in their library after payment is confirmed. Print follows the physical-order process below. The buyer sees the purchase status and receipt. A purchase keeps the edition and price agreed at checkout.
 4. **Make changes and resolve problems.** A supplier reports a bad file, stock change, or rights issue to the admin. The admin can pause the affected edition, correct a file, or stop further sales. Keep past purchases visible to support. If a change affects a paid reader’s access or a print order, the admin resolves that purchase and tells the buyer the outcome.

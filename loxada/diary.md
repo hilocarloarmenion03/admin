@@ -148,3 +148,7 @@
 ## 2026-11-29 · V2 account lifecycle
 
 - Added registration, supplier invitations, staff assignment, recovery, suspension, and closure to the business process. Walked through account problems before and after a sale. [Account process](v2/business-process.md#0-account-lifecycle) · [Account tests](v2/simulation.md#account-walkthrough--start-before-the-first-sale)
+
+## 2026-11-29 · V2 registration to first transaction
+
+- Specified what each role gives, why it is needed, who reviews it, and which business action it unlocks. Walked through separate identity, supplier, offer, payment, and staff decisions. [Accounts and approvals](v2/accounts.md) · [Walkthrough tests](v2/simulation.md)
