@@ -2,7 +2,21 @@
 
 Working draft for review. Three departments run their own suppliers, customers, transactions, and support. Super Admin handles company reporting and decisions referred to HQ. A department admin owns the steps below and can assign work to the people who handle payments, fulfillment, or support. [V2.0 draft](v2.md)
 
-Customers use their own department account to check purchases or access. Across departments, suppliers register or accept an invitation and provide their business name or credited name and a contact. The department admin checks suitability before making a commercial agreement.
+## 0. Account lifecycle
+
+Each person starts in the department they want to use. The account is where they return to find purchases, access, supplier tasks, or staff work.
+
+| Business step | Who acts and what happens |
+| --- | --- |
+| Register a customer | A Manga reader, Anime subscriber, or Merchandise buyer gives an email, password, and display name. They confirm the email and sign in to that department. Ask for a delivery address during a physical order. A subscriber account can browse the offer. Paid viewing starts after a payment is confirmed. |
+| Register or invite a supplier | The department admin invites a supplier, or the supplier applies through a registration option where offered. An invitation carries the intended email and supplier type. The recipient accepts or declines. If the invitation expires, the admin can send a new one. |
+| Review the supplier | The supplier confirms the email and gives their public or business name and a contact. The admin verifies they are the intended supplier and tells them whether they can proceed or what information is missing. They may prepare submissions before a signed agreement where the department allows drafts. Each work or offer still follows its own acceptance and selling process. |
+| Add or change staff | An authorized administrator issues an individual account and assigns the work it can do. Department staff work in their own department. HQ assigns executive and technical administration access to its own staff. Staff access starts through an assignment. Record who assigned, changed, or removed it. |
+| Recover or change access | A user who forgets their password uses their verified email. A user who loses that email goes through the department’s support process and confirms ownership before a change. The user keeps the same purchase or supplier history. |
+| Suspend or reopen an account | The department admin records the decision and reason. Review open orders, paid access, deliveries, and amounts owed separately, and tell the party how to resolve them. If the account is reinstated, it belongs to the same person and keeps its history. |
+| Close or leave | A customer or supplier asks to close their account, or a staff member leaves and has their access removed. The responsible admin routes any open obligations to support, fulfillment, or settlement. Retain the records needed to handle those obligations under the agreed rules. |
+
+If someone already has an account in that department, identify and verify that account before creating another. If a customer is also invited as a supplier, the admin first confirms the person and preserves their purchase history. Whether one account can hold both roles is a decision for review.
 
 ## 1. Manga & Light Novel
 
