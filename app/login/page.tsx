@@ -1,3 +1,4 @@
+import SubmitButton from "@/app/components/feedback/submit-button";
 import Link from "next/link";
 import AuthCard from "@/app/components/auth-card";
 import { signIn } from "@/app/actions/auth";
@@ -22,7 +23,7 @@ export default async function Login({searchParams}:{searchParams:Promise<{error?
       <label htmlFor="hq-password">Password</label>
       <PasswordField/>
       <Link className="mt-3 inline-block text-sm font-semibold underline underline-offset-4" href="/forgot-password">Forgot password?</Link>
-      <button className="hq-signin" type="submit">Sign in</button>
+      <SubmitButton className="hq-signin" pendingLabel="Signing in…">Sign in</SubmitButton>
     </form>
   </AuthCard>;
 }
