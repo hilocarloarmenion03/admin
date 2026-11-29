@@ -1,6 +1,6 @@
 # Loxada V2.0 · Business walkthrough tests
 
-These are tabletop tests of the V2 draft. Each case follows the parties, money, and delivery until the buyer, supplier, admin, and HQ have a clear outcome. Example transactions are hypothetical. [Business process](business-process.md)
+These are tabletop tests of the V2 draft. Each case follows the parties, money, and delivery until the buyer, supplier, admin, and HQ have a clear outcome. Example transactions are hypothetical. [Business process](business-process.md) · [Accounts and approvals](accounts.md)
 
 ## Account walkthrough · Start before the first sale
 
@@ -11,6 +11,20 @@ These are tabletop tests of the V2 draft. Each case follows the parties, money, 
 | An existing reader is invited to supply a title. | Opening a second account can separate the person from their purchases. | Check the existing identity and keep the library intact. Whether the account can serve both roles remains open. |
 | A supplier’s account is suspended while a paid print order is in transit. | Blocking access alone leaves the buyer without an owner for the order. | The admin records the suspension and assigns the active order for follow-up. Check the buyer's delivery and any supplier settlement separately. |
 | A buyer loses access to their email, or a staff member leaves. | The process had no ownership check for recovery or owner for outstanding staff work. | Support confirms ownership before a buyer’s email changes. The authorized admin removes staff access and makes sure outstanding work has an owner. |
+
+### Retest the decisions and handoffs
+
+| Start with | Walk through | Result |
+| --- | --- | --- |
+| A reader registers with an unconfirmed email. | Try to buy. Confirm the email. Retry the purchase and receive one confirmed payment. | Public preview is available. After email confirmation the reader can buy without staff review. Payment opens only the purchased edition. |
+| Both an author and an invited publisher submit a book. The publisher shows authority for digital only. | Verify both supplier accounts, then review requested rights for each format. | Verified suppliers can submit. The publisher can sell the accepted digital edition. The print offer stays unavailable until its rights and fulfillment are ready. |
+| An approved licensor provides a video and an approved producer submits a milestone. | Check the streaming countries and dates for the first. Check milestone acceptance for the second. | The episode appears only within its rights. A commission payment follows the accepted milestone and its agreement. |
+| A wholesaler delivers five units, one damaged. An invited manufacturer sends a sample. | Count accepted units for retail. Decide whether the sample meets the brief. | Four wholesale units are sellable. The sample review gives the manufacturer a decision on the proposed product and produces no retail stock. |
+| A verified Anime subscriber signs in before paying. | Try to play, then confirm payment and try again during the rights window. | Browsing is available. Playback begins only during both the paid period and the episode rights window. |
+| A department admin signs in and tries to view another department's supplier records. An HQ technical admin opens an executive report. | Check the work each account was assigned. | Each account stays within its scope. An authorized HQ executive can see approved figures for their report. Supplier contact details and customer identities stay in the department. |
+| The email on a supplier invitation already belongs to a customer. | Verify the account owner and trace the existing purchase. | The existing purchase remains accessible under the customer role. Approval and the still-open second-role policy govern the supplier access. |
+
+These cases exposed three separate decisions in the flow. Email verification opens the account. Supplier approval opens supplier work. Acceptance of the specific offer and a valid payment determine what can be delivered to the customer.
 
 ## Pass 1 · Follow the expected transactions
 
