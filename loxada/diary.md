@@ -136,3 +136,7 @@
 - Rebuilt account analysis across HQ and the departments. Business questions lead the report, and filter and pivot controls are available in context.
 - Rebuilt department reports for Manga engagement, Anime viewing and subscriptions, and Merchandise inventory, along with the three HQ cubes. The work uses the existing governed definitions for periods, totals, withheld cohorts and unavailable coverage. [Reporting standard](olap-reporting.md) · [HQ implementation](https://github.com/hilocarloarmenion03/admin/pull/25)
 - Added route loading and retry states across the apps. Sign-in, registration where available, and password recovery show a pending action while the request runs.
+
+## 2026-11-29 · V2 whole-system walkthrough
+
+- Added a discussion draft that follows first sales, access checks, new supplier types, HQ reporting, and growth across the four systems. [V2 walkthrough](v2/simulation.md)
