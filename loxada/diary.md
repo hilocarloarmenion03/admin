@@ -140,3 +140,7 @@
 ## 2026-11-29 · V2 whole-system walkthrough
 
 - Added a discussion draft that follows first sales, access checks, new supplier types, HQ reporting, and growth across the four systems. [V2 walkthrough](v2/simulation.md)
+
+## 2026-11-29 · V2 business process and walkthrough tests
+
+- Drafted the business flows for all four systems and walked through normal transactions, exceptions, and partial returns in three passes. Recorded revisions and open decisions. [Business process](v2/business-process.md) · [Walkthrough tests](v2/simulation.md)
