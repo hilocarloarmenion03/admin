@@ -10,6 +10,16 @@ The business walkthroughs define the expected outcomes. A live launch requires t
 | Merchandise | Buyer bag, stock movements, and inventory reports. | Reserve stock, charge once, ship, prove delivery, and link returns or replacements back to the paid order. Reconcile lot cost and supplier settlement. |
 | Super Admin | Governed intake for Manga reading, Anime viewing, and Merchandise inventory. Executive reports and feasibility review are available. | Receive and reconcile the other V2 summaries specified for launch, including book and merchandise sales and Anime subscriptions. Test correction, disclosure, and acknowledgment of referred decisions. |
 
-Run one complete first sale or paid period for each department. Then replay a duplicate or late payment, a return or access issue, and a report correction. Match what the customer sees to the supplier's statement, the department's close, and the approved HQ figures. For live use, log the agreed payment and carrier terms and the supplier rights or order agreement used by each flow.
+## Evidence to sign off
+
+| Check | Show these results together |
+| --- | --- |
+| **Accounts** | Prove a user can sign in after confirmation. Show a supplier invited to a verified customer account, a correction request, and approval of the current application. The customer keeps their purchases, and another supplier cannot see them. Show that a staff departure leaves no unassigned active case. |
+| **Manga** | Buy one digital edition and one printed copy of the same volume. Show two offers and the right edition on each receipt. The digital purchase opens in the library once. Print removes one eligible unit at dispatch and earns the sale at accepted delivery. Reconcile the digital share and the print supplier's agreed terms separately. |
+| **Anime** | Buy one plan and one early renewal. Show the periods meet without overlap. Expire one episode's rights while the plan remains active. Then refund the unused renewal. Match access, receipts, and earned service to their own records. |
+| **Merchandise** | Receive and inspect a batch, sell the last unit to one buyer, and record the losing buyer's late payment as a refund. For a delivered multi-unit order, return one damaged unit. Show the refund, original cost, and sellable balance. |
+| **HQ** | Submit approved monthly figures and one daily closing stock balance. Reject a batch with unsupported figures. Replay an accepted batch, then publish a correction. Verify each report against department evidence and verify that a small cohort stays protected even through totals. Walk one adaptation or merchandise proposal through acknowledgment and a separate spending decision. |
+
+The department admin checks the business result with the relevant rights or finance reviewer. HQ checks the released summaries and decisions. Record the test case, inputs, expected outcome, actual outcome, evidence references and reviewer. A case is ready when the customer, supplier, department reviewer, and HQ each see what they are authorized to see and the linked figures agree. Record the contracted provider and carrier terms and supplier rights or order agreement before using them for a live transaction.
 
 Repository review for this checklist used [Manga](https://github.com/lozadatech01/mangalightnovel/tree/c99baac), [Anime](https://github.com/hebratech01/anime/tree/d3af55a), [Merchandise](https://github.com/padregandatech01/merch/tree/af90a32), and [HQ](https://github.com/hilocarloarmenion03/admin/tree/fd570c4).

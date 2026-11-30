@@ -160,3 +160,7 @@
 ## 2026-11-30 · V2 close and launch review
 
 - Audited the order, delivery, refund, supplier payout, and HQ report handoffs. Added period-close rules and reconciled four worked cases. Recorded which V2 outcomes still need live evidence. [Close and report](v2/close-and-report.md) · [Launch checks](v2/launch-checks.md)
+
+## 2026-11-30 · V2 operating rules and sign-off evidence
+
+- Made the registration, approval, supply, payment, fulfillment, and HQ handoffs explicit. Checked changed applications, mismatched payments, partial fulfillment, credits across months, and authority to spend. [Operating rules](v2/operating-rules.md) · [Launch checks](v2/launch-checks.md)
