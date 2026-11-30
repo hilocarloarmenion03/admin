@@ -2,8 +2,9 @@
 
 import {useMemo, useState, useTransition} from "react";
 import {ArrowLeftRight, ChevronRight, SlidersHorizontal} from "lucide-react";
-import {calendarPeriods, displayValue, factIndex, groupKey, labels, measures, type Measure, type ReportRow, type Subject} from "./model";
+import {memberKey, calendarPeriods, displayValue, factIndex, groupKey, labels, measures, type Measure, type ReportRow, type Subject} from "./model";
 import {readingIndex, readingValue, type ReadingRow, type Measure as ReadingMeasure} from "../reading/reading-model";
+import {directory} from "./directory";
 import {questions} from "./questions";
 import styles from "./reports.module.css";
 
@@ -21,10 +22,10 @@ function prepare(props:Props) {
     };
   }
   const index=factIndex(props.rows,props.subject);
-  const stock=props.subject==="inventory";
+  const format=props.subject==="books";
   return {
-    records:props.rows,members:[...new Set(props.rows.flatMap(r=>(stock?r.sku_id:r.title_id)||[]))].sort(),
-    locations:[...new Set(props.rows.flatMap(r=>r.warehouse_id||[]))].sort(),
+    records:props.rows,members:[...new Set(props.rows.flatMap(r=>memberKey(props.subject,r)||[]))].sort(),
+    locations:[...new Set(props.rows.flatMap(r=>(format?r.format:r.warehouse_id)||[]))].sort(),
     value:(days:string[],members:string[],locations:string[],metric:string)=>displayValue(index,props.subject,days,members,locations,metric as Measure)
   };
 }
@@ -41,7 +42,7 @@ export default function Explorer(props:Props){
   const manifests=useMemo(()=>new Map(source.records.map(r=>[r.period,r])),[source]);
   const first=dates[0], last=dates[dates.length-1];
   const stock=subject==="inventory", leaf=stock?3:2;
-  const memberLabel=stock?"SKU":subject==="reading"?"Work":"Title";
+  const memberLabel=directory[subject].member;
   const levels=["Year","Quarter","Month",...(stock?["Day"]:[])];
   const presets=questions[subject];
   const [preset,setPreset]=useState<number|null>(0);
@@ -74,7 +75,7 @@ export default function Explorer(props:Props){
     <div className={styles.result} aria-busy={pending}>
       <div><p>{measureName}</p><strong>{valid?read(days,shown):"Unavailable"}</strong>
         <small>{valid?showDate(days[0]||from)+" – "+showDate(days[days.length-1]||to):"Select a valid period"}</small></div>
-      {compare && <div><p>Comparison · {showDate(compare)}</p><strong>{read([compare],shown)}</strong><small>Same measure and selected {stock?"stock scope":"titles"}</small></div>}
+      {compare && <div><p>Comparison · {showDate(compare)}</p><strong>{read([compare],shown)}</strong><small>Same measure and filters</small></div>}
     </div>
     <details className={styles.options}><summary><SlidersHorizontal size={16} aria-hidden/> More filters</summary>
       <div className={styles.controls}>
@@ -85,7 +86,7 @@ export default function Explorer(props:Props){
         <label>Through<input type={stock?"date":"month"} value={showDate(to)} min={showDate(first)} max={showDate(last)} onChange={e=>{setTo(inputDate(e.target.value));setPath([]);setPreset(null);}}/></label>
         <label>Compare with one {stock?"day":"month"}<select value={compare} onChange={e=>setCompare(e.target.value)}><option value="">No comparison</option>{dates.map(d=><option key={d} value={d}>{showDate(d)}</option>)}</select></label>
         <Filter label={memberLabel} options={source.members} chosen={members} onChange={setMembers}/>
-        {stock&&<Filter label="Warehouse" options={source.locations} chosen={locations} onChange={setLocations}/>}
+        {(stock||subject==="books")&&<Filter label={stock?"Warehouse":"Format"} options={source.locations} chosen={locations} onChange={setLocations}/>}
       </div>
     </details>
     <details className={styles.options}><summary>Table layout</summary><div className={styles.toolbar}>
@@ -105,7 +106,7 @@ export default function Explorer(props:Props){
         <tfoot><tr><th scope="row">Total</th>{colNames.map(c=><td key={c}>{pivot?read(groups.get(c)??[],shown):read(days,[c])}</td>)}<td>{read(days,shown)}</td></tr></tfoot>
       </table></div>}
     <details className={styles.coverage}><summary>Publication coverage</summary>
-      <p>{stock?"Balances use the last selected Manila day.":"Distinct people can be counted for one title and month."}</p>
+      <p>{stock?"Balances use the last selected Manila day.":subject==="subscriptions"?"Month-end active plans use the closing month. Revenue follows earned service.":subject==="books"?"Book revenue follows delivered access or goods. Approved credits and confirmed refunds use separate dates.":subject==="sales"?"Net sales follow verified delivery and effective credits. Missing matched costs also make gross profit unavailable.":"Distinct people can be counted for one title and month."}</p>
       <ul>{days.map(d=>{const r=manifests.get(d);return <li key={d}>{showDate(d)} · {r?(r.coverage==="released"?"Published":r.coverage==="withheld"?"Withheld":"Verified empty")+" · Revision "+r.revision+" · Source through "+r.through_time:"Unavailable"}</li>;})}</ul>
     </details>
   </section>;

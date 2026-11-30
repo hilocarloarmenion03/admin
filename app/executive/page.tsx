@@ -4,11 +4,8 @@ import {requireRole} from "@/lib/auth/authorization";
 import {createClient} from "@/lib/supabase/server";
 import styles from "./overview.module.css";
 
-const reports = [
-  {dataset:"manga_title_engagement_monthly",department:"Manga & Light Novel",title:"Reading",href:"/executive/reading"},
-  {dataset:"anime_title_viewing_monthly",department:"Anime",title:"Viewing",href:"/executive/viewing"},
-  {dataset:"merch_inventory_daily",department:"Merchandise",title:"Inventory",href:"/executive/inventory"}
-];
+import {directory} from "./_reports/directory";
+const reports=Object.values(directory);
 type Publication = {dataset:string;latest_period:string|null;coverage:"released"|"no_data"|null};
 
 export default async function ExecutiveDashboard() {
