@@ -22,7 +22,7 @@ These are the selected V2 business rules for this specification. They apply to a
 
 ## Anime
 
-- **Offer.** Charge **₱200 upfront for 30 days**, with no automatic billing. The first period starts at confirmed payment. A customer can buy one period ahead. It starts when the active period ends, and both exact dates appear before payment. If the current plan has already ended, start the next period upon confirmed payment.
+- **Offer.** Charge **₱200 upfront for 30 days**, with no automatic billing. The first period starts at confirmed payment. A customer can buy one period ahead. It starts when the active period ends if payment is confirmed by then, and the checkout shows both expected dates. When confirmation arrives after the previous plan has ended, start the new period from confirmation so the subscriber gets the full 30 days. The receipt shows confirmed dates.
 - **Access.** Eligible content can play only while the customer has a paid period and Loxada has streaming rights for the episode, date, and territory. When one title leaves the catalog, other eligible titles remain available through the paid period.
 - **Refunds.** Refund an unused future period in full on request. Refund duplicate or incorrectly charged amounts. A normal used period has no change-of-mind refund. If Loxada ends paid service early, refund the unused time as a fraction of the paid period, rounded to the nearest centavo, subject to applicable consumer rights. Keep service earned and cash refunded separately. Pay licensed and commissioned suppliers under their recorded contracts and accepted deliveries.
 
