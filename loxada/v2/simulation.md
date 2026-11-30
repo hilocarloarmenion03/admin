@@ -114,3 +114,11 @@ The [operating rules](operating-rules.md) record the decision, owner, and custom
 | An approved publisher and author claim the same digital selling rights for a volume. The publisher's print agreement is undisputed. | The rights reviewer holds new digital sales in the disputed scope and reviews existing paid access. The print offer can continue under its own valid terms and stock. Neither supplier's account approval decides ownership. |
 
 These cases align the checkout, access, supplier, and reporting rules with the outcomes shown to each party.
+
+## Pass 8 · Answer the department admin's questions
+
+- **Printed book, November 1–7.** Count a delivery on November 7 at 11:59 p.m. Manila time. Leave a November 8 delivery outside the range, even if it was paid on November 7. Select the printed edition so digital sales stay outside the result.
+- **Highest Merchandise buyer.** With ₱1,000 in eligible item sales and ₱300 in approved credits for Buyer A, and ₱800 in eligible item sales for Buyer B, Buyer B ranks first at ₱800. Rank by the same selected period. Keep buyer names and order detail inside Merchandise.
+- **Merchandise profit.** Reject November 31 as an invalid date. A valid day with ₱800 in net item sales and ₱500 in reconciled cost shows ₱300 gross profit. If the original cost cannot be verified, show the gross profit as unavailable.
+
+These are business tests using example figures. [Report definitions](close-and-report.md#questions-a-department-admin-can-answer)

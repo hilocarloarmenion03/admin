@@ -168,3 +168,7 @@
 ## 2026-11-30 · V2 handoff consistency review
 
 - Clarified the outcome of mismatched payments, late renewals, disputed edition rights, and revoked HQ releases. Replayed each handoff across the connected business rules. [Consistency walkthrough](v2/simulation.md#pass-7--check-consistency-between-teams)
+
+## 2026-11-30 · V2 department report questions
+
+- Defined how to answer printed-edition sales for a week, top Merchandise buyers by net spend, and Merchandise gross profit for a day. Checked date boundaries, refunds, costs, and access scope. [Report questions](v2/close-and-report.md#questions-a-department-admin-can-answer)
