@@ -1,24 +1,44 @@
-export type Subject = "inventory" | "viewing";
+import type {directory} from "./directory";
+export type Subject = Exclude<keyof typeof directory,"reading">;
 export type ReportRow = {
   period: string;
   coverage: "no_data" | "withheld" | "released";
   through_time: string;
   revision: number;
+  volume_id?: string;
+  format?: string;
+  offer_id?: string;
   title_id?: string;
   sku_id?: string;
   warehouse_id?: string;
 } & Partial<Record<Quantity, number | string | null>>;
 
-type Quantity = "watch_starts" | "watch_completions" | "watch_seconds" | "title_distinct_viewers" |
+type Quantity = "units_delivered" | "earned_sales_centavos" | "sales_credit_centavos" | "cash_refund_centavos" | "paid_period_starts" | "month_end_active" | "recognized_plan_revenue_centavos" | "sold_units" | "returned_units" | "recognized_net_sales_centavos" | "matched_cogs_centavos" | "gross_margin_centavos" |
+  "watch_starts" | "watch_completions" | "watch_seconds" | "title_distinct_viewers" |
   "on_hand" | "reserved" | "quarantined" | "available" | "inventory_value_centavos";
 export type Measure = Quantity | "completion_rate";
 export const labels: Record<Measure,string> = {
+  units_delivered:"Delivered units",
+  earned_sales_centavos:"Earned item sales (PHP)",
+  sales_credit_centavos:"Approved sales credits (PHP)",
+  cash_refund_centavos:"Confirmed cash refunds (PHP)",
+  paid_period_starts:"Paid periods started",
+  month_end_active:"Active plans at month end",
+  recognized_plan_revenue_centavos:"Earned service revenue (PHP)",
+  sold_units:"Delivered units",
+  returned_units:"Inspected return units",
+  recognized_net_sales_centavos:"Net item sales (PHP)",
+  matched_cogs_centavos:"Matched cost of goods (PHP)",
+  gross_margin_centavos:"Gross profit (PHP)",
   watch_starts:"Watch starts", watch_completions:"Watch completions", watch_seconds:"Seconds watched",
   title_distinct_viewers:"Distinct viewers", completion_rate:"Completion rate",
   on_hand:"On hand", reserved:"Reserved", quarantined:"Quarantined", available:"Available",
   inventory_value_centavos:"Inventory value (PHP)"
 };
 export const measures: Record<Subject, Measure[]> = {
+  books:["units_delivered","earned_sales_centavos","sales_credit_centavos","cash_refund_centavos"],
+  subscriptions:["paid_period_starts","month_end_active","recognized_plan_revenue_centavos"],
+  sales:["sold_units","returned_units","recognized_net_sales_centavos","matched_cogs_centavos","gross_margin_centavos"],
   viewing:["watch_starts","watch_completions","watch_seconds","title_distinct_viewers","completion_rate"],
   inventory:["available","on_hand","reserved","quarantined","inventory_value_centavos"]
 };
@@ -39,11 +59,17 @@ export function groupKey(day: string, depth: number) {
   return depth === 2 ? day.slice(0,7) : day;
 }
 
+export function memberKey(subject:Subject,row:ReportRow){
+  if(subject==="books")return row.volume_id;
+  if(subject==="subscriptions")return row.offer_id;
+  return subject==="viewing"?row.title_id:row.sku_id;
+}
+
 export function factIndex(rows: ReportRow[], subject: Subject) {
   const index = new Map<string, {coverage: ReportRow["coverage"]; facts: Map<string, ReportRow[]>}>();
   for (const row of rows) {
     const partition = index.get(row.period) ?? {coverage:row.coverage, facts:new Map<string,ReportRow[]>()};
-    const member = subject === "inventory" ? row.sku_id : row.title_id;
+    const member = memberKey(subject,row);
     if (member) {
       const facts = partition.facts.get(member) ?? [];
       facts.push(row);
@@ -58,11 +84,11 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
   warehouses: string[], metric: Measure) {
   if (!days.length) return "Unavailable";
   // Stock is an ending balance on the last selected calendar day, including for totals.
-  const dates = subject === "inventory" ? days.slice(-1) : days;
+  const dates = subject === "inventory" || metric === "month_end_active" ? days.slice(-1) : days;
   if (metric === "title_distinct_viewers" && (dates.length !== 1 || members.length !== 1)) return "Unavailable";
   let numerator = BigInt(0), denominator = BigInt(0);
   const quantity = (value: number | string | null | undefined) =>
-    typeof value === "number" && Number.isSafeInteger(value) && value >= 0 || typeof value === "string" && /^\d+$/.test(value) ? BigInt(value) : null;
+    typeof value === "number" && Number.isSafeInteger(value) || typeof value === "string" && /^-?\d+$/.test(value) ? BigInt(value) : null;
   for (const date of dates) {
     const partition = index.get(date);
     if (!partition) return "Unavailable";
@@ -73,13 +99,14 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
       if (subject === "inventory" && partition.coverage === "released" &&
         (!facts.length || warehouses.some(id=>!facts.some(row=>row.warehouse_id===id)))) return "Unavailable";
       for (const row of facts) {
-        if (warehouses.length && (!row.warehouse_id || !warehouses.includes(row.warehouse_id))) continue;
+        const scope=subject==="books"?row.format:row.warehouse_id;
+        if (warehouses.length && (!scope || !warehouses.includes(scope))) continue;
         const n = quantity(row[metric === "completion_rate" ? "watch_completions" : metric]);
-        if (n === null) return "Unavailable";
+        if (n === null || n < BigInt(0) && !["recognized_plan_revenue_centavos","recognized_net_sales_centavos","matched_cogs_centavos","gross_margin_centavos"].includes(metric)) return "Unavailable";
         numerator += n;
         if (metric === "completion_rate") {
           const starts = quantity(row.watch_starts);
-          if (starts === null) return "Unavailable";
+          if (starts === null || starts<BigInt(0)) return "Unavailable";
           denominator += starts;
         }
       }
@@ -90,6 +117,9 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
     const tenths = (numerator * BigInt(1000) + denominator/BigInt(2)) / denominator;
     return (tenths/BigInt(10)) + "." + (tenths%BigInt(10)) + "%";
   }
-  if (metric === "inventory_value_centavos") return "₱" + (numerator/BigInt(100)).toLocaleString("en-PH") + "." + (numerator%BigInt(100)).toString().padStart(2,"0");
+  if (metric.endsWith("_centavos")) {
+    const amount=numerator<BigInt(0)?-numerator:numerator;
+    return (numerator<BigInt(0)?"−₱":"₱")+(amount/BigInt(100)).toLocaleString("en-PH")+"."+(amount%BigInt(100)).toString().padStart(2,"0");
+  }
   return numerator.toLocaleString("en-PH");
 }
