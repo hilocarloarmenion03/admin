@@ -172,3 +172,7 @@
 ## 2026-11-30 · V2 department report questions
 
 - Defined how to answer printed-edition sales for a week, top Merchandise buyers by net spend, and Merchandise gross profit for a day. Checked date boundaries, refunds, costs, and access scope. [Report questions](v2/close-and-report.md#questions-a-department-admin-can-answer)
+
+## 2026-11-30 · V2 experience design
+
+- Researched navigation, accessibility, loading, and analysis patterns. Designed role-specific routes and layouts for the four systems, including in-place report filtering and capability checks. [Experience design](v2/ux-design.md)
