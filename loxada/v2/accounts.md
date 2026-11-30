@@ -1,6 +1,6 @@
 # Loxada V2.0 · From first visit to first transaction
 
-Working draft. The proposed rules below explain when each person can proceed, who makes the decision, and what record keeps the next step connected. [Business process](business-process.md)
+The V2 account rules below explain when each person can proceed, who makes the decision, and what record keeps the next step connected. [Business process](business-process.md)
 
 ## 1. First visit and registration
 
@@ -15,7 +15,7 @@ A visitor can inspect public offers and any available previews. Ask them to sign
 
 A verified customer account needs **no manual approval**. It lets the person sign in and buy when an offer is available. A registered Anime subscriber still needs confirmed payment to watch paid content. Collect the buyer's recipient name and delivery address when ordering a physical item. Collect a phone number only if needed to deliver it. Payment details are supplied to the payment service at checkout. Collect supplier payout details when a payment is due.
 
-An admin invitation records the intended department, email, and supplier type. The recipient can accept or decline. An expired or misaddressed invitation goes back to the issuing admin to correct and reissue. For Manga, both authors and publishers can also apply directly. Supplier entry options for Anime and Merchandise remain a launch decision. A supplier invited to bid on a particular project still goes through the project's award process.
+An admin invitation records the intended department, email, and supplier type. The recipient can accept or decline. An expired or misaddressed invitation goes back to the issuing admin to correct and reissue. All six supplier types can also apply directly. The receiving admin decides whether the supplier qualifies for their role. A supplier invited to bid on a particular project still goes through the project's award process.
 
 ## 2. Decide what an account can do
 
@@ -37,7 +37,7 @@ An admin invitation records the intended department, email, and supplier type. T
 
 | Role | First submission or action | What it connects to |
 | --- | --- | --- |
-| **Manga author** | Title, credits, volume, format, files for digital, stock or fulfillment terms for print, and who can authorize the sale. | The Manga admin reviews each requested edition. An approved digital purchase goes to the reader’s library. An approved print sale goes to fulfillment. |
+| **Manga author** | Title, credits, volume, format, files for digital, available copies for print, and who can authorize the sale. | The Manga admin reviews each requested edition. An approved digital purchase goes to the reader’s library. An approved print sale goes to fulfillment. |
 | **Manga publisher** | The same book details, plus its authority to represent the edition and any limits on format, country, or time. | The admin can publish the formats that are covered. The public sees the credited creator and publisher. |
 | **Anime licensor** | Show and episode, streaming authority, allowed countries and dates, and video delivery. | The Anime admin prepares the episode for release. Someone with a paid, active plan can view it while the rights apply. |
 | **Anime prime producer** | Proposal for the requested show, cost, delivery milestones, and who is responsible for the work and rights. | The admin can compare an offer to the brief, agree a commission when authorized, and accept delivery before release or milestone payment. |
@@ -50,13 +50,9 @@ Ask for evidence when it can change the decision. A publisher that signed up can
 
 ## 4. Keep commitments connected when access changes
 
-- **Existing email.** Direct the person to sign-in or recovery. Reuse the verified identity when processing an invitation to that same department. Keep the original purchase history. The proposal is to allow a person to apply for a second role through that account when needed. Approval is required before using supplier access. Confirm this rule before adopting it.
+- **Existing email.** Direct the person to sign-in or recovery. Reuse the verified identity when processing an invitation to that same department. Keep the original purchase history. A person can apply for a second role through the same local account. The supplier role starts after approval and has its own permissions.
 - **Lost access.** Send recovery to the verified email. If the person lost the inbox, the department verifies that the person owns the account before changing the address. Preserve library, order, subscription, and supplier records.
 - **Suspension, closure, or departure.** The admin records the reason for the access change. Assign someone to fulfill or resolve open orders, active paid access, pending deliveries, and payments owed. Keep the prior decisions attached to the original records when staff or representatives change.
 - **End of a supplier relationship.** Stop new commitments. The department checks which offers must be withdrawn, assigns open deliveries or buyer issues, and settles what is owed under the agreement. Affected buyers get the outcome through their own department.
 
-## Decisions for review
-
-Confirm second roles on one local account, which supplier types can register directly outside Manga, and who can authorize staff assignments. Decide how account closure affects previously purchased digital access, active paid periods, and the records still needed for support and finance.
-
-[V2 business process](business-process.md) · [Account and transaction walkthroughs](simulation.md) · [V1.0 baseline](https://github.com/hilocarloarmenion03/loxadaentertainmentscompany/blob/main/knowledge/specification/v1.0.md)
+[Account and access decisions](decisions.md#accounts-and-suppliers) · [V2 business process](business-process.md) · [Account and transaction walkthroughs](simulation.md)
