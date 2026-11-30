@@ -156,3 +156,7 @@
 ## 2026-11-30 · Final V2 business choices
 
 - Set the launch rules for account roles, supplier approval, digital and print books, Anime renewal, physical checkout, refunds, supplier payments, and HQ authority. Aligned the V2 documents and added tests for the key money, access, and approval boundaries. [V2 decisions](v2/decisions.md) · [Final walkthrough](v2/simulation.md#pass-4--apply-the-final-rules-at-their-boundaries)
+
+## 2026-11-30 · V2 close and launch review
+
+- Audited the order, delivery, refund, supplier payout, and HQ report handoffs. Added period-close rules and reconciled four worked cases. Recorded which V2 outcomes still need live evidence. [Close and report](v2/close-and-report.md) · [Launch checks](v2/launch-checks.md)
