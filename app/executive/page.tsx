@@ -1,24 +1,35 @@
 import Link from "next/link";
-import { requireRole } from "@/lib/auth/authorization";
+import {ArrowUpRight} from "lucide-react";
+import {requireRole} from "@/lib/auth/authorization";
+import {createClient} from "@/lib/supabase/server";
 import styles from "./overview.module.css";
 
 const reports = [
-  { department: "Manga & Light Novel", title: "Reading engagement", href: "/executive/reading", detail: "Explore chapter starts and completions by work and month." },
-  { department: "Anime", title: "Title viewing", href: "/executive/viewing", detail: "Compare viewing activity across titles and months." },
-  { department: "Merchandise", title: "Inventory", href: "/executive/inventory", detail: "Check stock by product, warehouse and reporting day." },
+  {dataset:"manga_title_engagement_monthly",department:"Manga & Light Novel",title:"Reading",href:"/executive/reading"},
+  {dataset:"anime_title_viewing_monthly",department:"Anime",title:"Viewing",href:"/executive/viewing"},
+  {dataset:"merch_inventory_daily",department:"Merchandise",title:"Inventory",href:"/executive/inventory"}
 ];
+type Publication = {dataset:string;latest_period:string|null;coverage:"released"|"no_data"|null};
 
 export default async function ExecutiveDashboard() {
   await requireRole("executive");
-  return <main className="hq-exec-empty">
-    <h1>Department reports</h1>
-    <p>Explore the reporting periods each department has published to Headquarters.</p>
-    <div className={styles.reports}>
-      {reports.map(report => <Link className={styles.report} key={report.href} href={report.href}>
-        <span>{report.department}</span>
-        <h2>{report.title}</h2>
-        <p>{report.detail}</p>
-      </Link>)}
-    </div>
+  const client = await createClient();
+  const {data,error} = await client.rpc("hq_report_directory");
+  const available = new Map((data as Publication[]|null)?.map(row=>[row.dataset,row]));
+  return <main><h1>Department reports</h1>
+    {error?<p role="alert">Published periods could not be loaded. <a href="/executive">Try again</a></p>:
+      !available.size?<p role="status">Your account currently has no approved department reports.</p>:
+      <ul className={styles.reports}>{reports.map(report=>{
+        const release=available.get(report.dataset);
+        if(!release)return null;
+        const period=release.latest_period && new Intl.DateTimeFormat("en-PH",{
+          year:"numeric", month:"long", ...(report.dataset==="merch_inventory_daily" ? {day:"numeric" as const}:{}),timeZone:"UTC"
+        }).format(new Date(release.latest_period+"T00:00:00Z"));
+        return <li key={report.dataset}><Link className={styles.report} href={report.href}>
+          <span className={styles.department}>{report.department}</span>
+          <span><strong>{report.title}</strong><small>{period ? "Latest release · "+period+(release.coverage==="no_data"?" · Verified empty":"") : "No released period"}</small></span>
+          <ArrowUpRight aria-hidden size={18}/>
+        </Link></li>;
+      })}</ul>}
   </main>;
 }
