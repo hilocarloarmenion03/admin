@@ -1,6 +1,6 @@
 # Loxada V2.0 · Business walkthrough tests
 
-These are tabletop tests of the V2 draft. Each case follows the parties, money, and delivery until the buyer, supplier, admin, and HQ have a clear outcome. Example transactions are hypothetical. [Business process](business-process.md) · [Accounts and approvals](accounts.md)
+These are tabletop tests of the V2 business rules. Each case follows the parties, money, and delivery until the buyer, supplier, admin, and HQ have a clear outcome. Example transactions are hypothetical. [Business process](business-process.md) · [Accounts and approvals](accounts.md)
 
 ## Account walkthrough · Start before the first sale
 
@@ -8,7 +8,7 @@ These are tabletop tests of the V2 draft. Each case follows the parties, money, 
 | --- | --- | --- |
 | A reader, subscriber, and buyer each register for the first time. | It assumed the customer already had an account. | Confirm their email and open the account in that department. A subscriber can return to browse and buy a plan. A buyer gives their delivery address when they order. |
 | A supplier invitation expires or reaches the wrong person. | It did not say who can recover the invitation or correct the recipient. | The intended person verifies the invited email. The admin can confirm or correct the destination and reissue the invitation. |
-| An existing reader is invited to supply a title. | Opening a second account can separate the person from their purchases. | Check the existing identity and keep the library intact. Whether the account can serve both roles remains open. |
+| An existing reader is invited to supply a title. | Opening a second account can separate the person from their purchases. | Check the existing identity and keep the library intact. The existing account can gain the supplier role after review. |
 | A supplier’s account is suspended while a paid print order is in transit. | Blocking access alone leaves the buyer without an owner for the order. | The admin records the suspension and assigns the active order for follow-up. Check the buyer's delivery and any supplier settlement separately. |
 | A buyer loses access to their email, or a staff member leaves. | The process had no ownership check for recovery or owner for outstanding staff work. | Support confirms ownership before a buyer’s email changes. The authorized admin removes staff access and makes sure outstanding work has an owner. |
 
@@ -22,7 +22,7 @@ These are tabletop tests of the V2 draft. Each case follows the parties, money, 
 | A wholesaler delivers five units, one damaged. An invited manufacturer sends a sample. | Count accepted units for retail. Decide whether the sample meets the brief. | Four wholesale units are sellable. The sample review gives the manufacturer a decision on the proposed product and produces no retail stock. |
 | A verified Anime subscriber signs in before paying. | Try to play, then confirm payment and try again during the rights window. | Browsing is available. Playback begins only during both the paid period and the episode rights window. |
 | A department admin signs in and tries to view another department's supplier records. An HQ technical admin opens an executive report. | Check the work each account was assigned. | Each account stays within its scope. An authorized HQ executive can see approved figures for their report. Supplier contact details and customer identities stay in the department. |
-| The email on a supplier invitation already belongs to a customer. | Verify the account owner and trace the existing purchase. | The existing purchase remains accessible under the customer role. Approval and the still-open second-role policy govern the supplier access. |
+| The email on a supplier invitation already belongs to a customer. | Verify the account owner and trace the existing purchase. | The existing purchase remains accessible under the customer role. The account gets supplier access after an approved application and keeps its library. |
 
 These cases exposed three separate decisions in the flow. Email verification opens the account. Supplier approval opens supplier work. Acceptance of the specific offer and a valid payment determine what can be delivered to the customer.
 
@@ -39,19 +39,19 @@ These cases exposed three separate decisions in the flow. Email verification ope
 
 ## Pass 2 · Break the revised flows and follow the result
 
-**Covered** means the draft gives the parties a next action and a record of the result. **Decision needed** means the draft identifies who handles the case, but the customer outcome or business rule still needs agreement.
+**Covered** means the draft gives the parties a next action and a record of the result.
 
 | Test | Expected business outcome | Result |
 | --- | --- | --- |
 | Payment confirmation arrives twice for one Manga purchase or Anime subscription. | One recorded payment and one grant of access. The customer can reopen the receipt. | Covered |
-| A Manga volume leaves sale after a reader paid. | Block new purchases. The admin reviews the existing purchase and tells the reader whether access continues or a refund applies. | Decision needed on digital access and withdrawal |
-| A print supplier changes availability, or two buyers try to buy the last copy. | Honor only stock that can be reserved. If payment arrives after an expired hold and stock is gone, handle the payment as an exception and contact the buyer. | Covered. Hold duration is open |
-| A damaged printed book or merchandise item is returned. | Record the return and refund decision. Check the item before changing sellable stock. Connect the order, refund, and stock movement for reconciliation. | Covered. Return terms are open |
+| A Manga volume leaves sale after a reader paid. | Block new purchases. Existing buyers keep access under the agreed rights. Give a full refund if access must end and cannot be restored. | Covered |
+| A print supplier changes availability, or two buyers try to buy the last copy. | Honor only stock that can be reserved. If payment arrives after an expired hold and stock is gone, give a full refund and contact the buyer. The hold lasts 15 minutes. | Covered |
+| A damaged printed book or merchandise item is returned. | Record the return and refund decision. Check the item before changing sellable stock. Connect the order, refund, and stock movement for reconciliation. | Covered |
 | An Anime plan is active when a show’s license expires. | The show becomes unavailable. The subscription still covers eligible shows until its own end date. | Covered |
-| A subscriber pays again before the current plan expires. | Show the new period before charging. Apply the agreed renewal rule so the buyer can see when the next 30 days start. | Decision needed on early renewal |
+| A subscriber pays again before the current plan expires. | Show the new period before charging. Queue one purchased period to begin at the previous period’s expiry. | Covered |
 | A producer misses a milestone, or a manufacturer ships units that fail inspection. | Mark the delivery rejected or partly accepted. Keep rejected work out of release or sale. Reconcile what is owed against the agreement. | Covered |
 | A corrected report changes a published total. | HQ can see the corrected period and reconcile it to the department. The correction replaces the previous figures. | Covered |
-| Anime receives authority to investigate a Manga adaptation, or Merch receives the same for an Anime product. | The receiver acknowledges the case and checks feasibility. Further commitments go through the required approval. | Covered. Approval limits are open |
+| Anime receives authority to investigate a Manga adaptation, or Merch receives the same for an Anime product. | The receiver acknowledges the case and checks feasibility. Further commitments go through the required approval. | Covered |
 
 ## Pass 3 · Reconcile part of a transaction
 
@@ -64,4 +64,18 @@ A buyer pays for two identical items at ₱100 each, excluding fees. Both arrive
 | What can the admin explain? | ₱200 received minus ₱100 refunded leaves ₱100 net cash before fees. Any supplier correction follows the agreement and appears as a separate adjustment if already paid. |
 | What can HQ see? | An approved summary with two units delivered and one returned. The department can explain both counts through the order history, including when the refund happened in a later period. |
 
-The earlier flow recorded refunds and stock separately but could still lose which unit the correction belonged to. The process now records the affected order line and quantity. The same check applies to a partial return of a print order. Policy choices listed in the business process remain open.
+The earlier flow recorded refunds and stock separately but could still lose which unit the correction belonged to. The process now records the affected order line and quantity. The same check applies to a partial return of a print order. The [business decisions](decisions.md) define the launch rules used in the final pass.
+
+## Pass 4 · Apply the final rules at their boundaries
+
+| Case | Worked outcome |
+| --- | --- |
+| An existing buyer applies to supply stock using the same departmental email. | Keep the buyer role and its orders. Add supplier access after the admin approves the application. Export no customer or supplier identity to HQ. |
+| A ₱100 digital sale has a ₱10 refund and ₱0 tax in this example. The provider charges ₱3. | Split ₱90 into ₱72 for the rights holder and ₱18 for Loxada. Loxada retains ₱15 after the provider fee. If already settled, show the reversal on the next statement. |
+| An episode leaves the catalog on day 10 of an active Anime plan. The paid renewal starts at the current expiry. | The subscriber can watch other eligible episodes. The future period stays scheduled. If the customer cancels that unused future period, refund ₱200 once and remove that scheduled period. |
+| A payment for the last printed book arrives at the 15-minute expiry, after another order reserves it. | The first hold has expired. A verified late payment creates a refund case and leaves the other order’s stock intact. |
+| A routine order costs ₱50,000 under valid delegation. Another contract adds a related ₱0.01. A new Anime commission costs ₱20,000. | The routine order qualifies for local approval only while the other checks pass. Related commitments totaling ₱50,000.01 and the new commission both go to the Owner. |
+| Manga sends revised monthly sales with a small protected reader cohort. | The department reconciles against sales and refunds. HQ withholds the protected figure and anything that could reveal it, then publishes the permitted replacement for that period. |
+| A reader closes their account with a paid purchase. | Show the effect before confirmation. Keep the minimum purchase evidence needed to resolve the right or a refund. Remove ordinary profile data on the V1.0 timetable. |
+
+These are specification outcomes. The tests describe what the implementation and operating process must demonstrate before launch.

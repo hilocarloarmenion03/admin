@@ -152,3 +152,7 @@
 ## 2026-11-29 · V2 registration to first transaction
 
 - Specified what each role gives, why it is needed, who reviews it, and which business action it unlocks. Walked through separate identity, supplier, offer, payment, and staff decisions. [Accounts and approvals](v2/accounts.md) · [Walkthrough tests](v2/simulation.md)
+
+## 2026-11-30 · Final V2 business choices
+
+- Set the launch rules for account roles, supplier approval, digital and print books, Anime renewal, physical checkout, refunds, supplier payments, and HQ authority. Aligned the V2 documents and added tests for the key money, access, and approval boundaries. [V2 decisions](v2/decisions.md) · [Final walkthrough](v2/simulation.md#pass-4--apply-the-final-rules-at-their-boundaries)
