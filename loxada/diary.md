@@ -176,3 +176,11 @@
 ## 2026-11-30 · V2 experience design
 
 - Researched navigation, accessibility, loading, and analysis patterns. Designed role-specific routes and layouts for the four systems, including in-place report filtering and capability checks. [Experience design](v2/ux-design.md)
+
+## 2026-11-30 · First V2 experience rollout
+
+- Manga opens the admin into Titles and puts **Invite publisher** in Suppliers. Authors and publishers can reach their titles, messages, and application. Title Engagement updates when its controls change. [Navigation](https://github.com/lozadatech01/mangalightnovel/commit/4683310) · [Title Engagement](https://github.com/lozadatech01/mangalightnovel/pull/34)
+- Anime separates **Watch** from **My plan** and groups staff analytics under Reports. Viewing and subscription filters update in place. My plan uses verified access and paid period history. [Anime rollout](https://github.com/hebratech01/anime/commit/a537fc1)
+- Merchandise separates **Shop** from **Bag**. Administrators can reach inventory from Reports, and its stock filters update as they change. Checkout remains unavailable in the bag. [Merchandise rollout](https://github.com/padregandatech01/merch/commit/fab7990)
+- HQ opens on **Department reports** and shows the releases the current executive can access. Decisions and Staff access have their own navigation entries. [HQ rollout](https://github.com/hilocarloarmenion03/admin/pull/43)
+- Account Analysis on all four sites updates as staff change filters. Production checks covered pending feedback, previous results, preserved keyboard focus, reloading a filtered URL, and fitting smaller and larger screens. [UX implementation target](v2/ux-design.md)
