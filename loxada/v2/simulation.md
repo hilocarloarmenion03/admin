@@ -91,3 +91,15 @@ These are specification outcomes. The tests describe what the implementation and
 | The first warehouse figures for a day show eight units. A signed correction reports seven. A customer cohort has fewer than ten eligible people. | HQ replaces eight with seven for that day. It does not add the revisions or sum daily balances. Withhold the protected cohort and anything that would reveal it by subtraction. |
 
 The added [close and reporting rules](close-and-report.md) resolve the gaps in these cases. [Launch checks](launch-checks.md) shows which outcomes still need evidence from the running systems.
+
+## Pass 6 · Check the handoff when something changes
+
+| New case | Gap the earlier wording left | Rule now used |
+| --- | --- | --- |
+| A supplier resubmits their application while the admin is reviewing the old version. | An approval could land on changed information. | Review and approve the exact submitted version. The new version stays under review. |
+| A card payment is approved for the wrong amount, then the matching confirmation is sent twice. | A provider's success message could be mistaken for a completed purchase. | The department matches the purchase, amount, and currency. Only the valid charge grants access. An actual overcharge goes to reconciliation. A duplicate notice creates no additional sale. |
+| Five paid merchandise units are ordered. Two ship, then one of the three remaining units is recalled. | Calling the whole order shipped or hiding the recalled unit would lose an obligation. | Two units are in transit. Three are still owed from the warehouse. Quarantine the recalled unit and reassign an eligible unit or resolve a remedy for that quantity. |
+| A refund is approved on November 30 and the provider confirms the cash on December 2. | One date would misstate either the sales correction or the cash. | Record the credit in November and the confirmed cash refund in December. Both point to the same paid purchase. |
+| HQ approves an adaptation investigation, and the department later receives a higher quote. | A feasibility decision could be mistaken for approval to commit money. | The receiving admin acknowledges the investigation decision. An authorized approver decides on the full quote after the required reviews. |
+
+The [operating rules](operating-rules.md) record the decision, owner, and customer or supplier outcome in each case. The [launch checks](launch-checks.md) use the same rules to verify the running apps.

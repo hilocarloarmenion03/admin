@@ -46,4 +46,4 @@ Merchandise earns from product sales after accounting for the goods and selling 
 
 A payment is counted once, against the original purchase and amount. The customer has a clear outcome if payment is pending, fails, or is confirmed after an offer expires. The admin can trace an exception back to the purchase and explain what happened to the customer’s money, access, or goods. For a partial shipment, return, or refund, record the affected order line and quantity. If the supplier was already paid, record any adjustment due under the agreement in the next settlement. Keep the original receipt and payout traceable. The department handles these records even when it shares a summary with HQ.
 
-[Close and report](close-and-report.md) · [Business rules and approval limits](decisions.md) · [Walkthrough tests and revisions](simulation.md)
+[Operating rules](operating-rules.md) · [Close and report](close-and-report.md) · [Business rules and approval limits](decisions.md) · [Walkthrough tests and revisions](simulation.md)
