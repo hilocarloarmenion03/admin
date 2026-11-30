@@ -164,3 +164,7 @@
 ## 2026-11-30 · V2 operating rules and sign-off evidence
 
 - Made the registration, approval, supply, payment, fulfillment, and HQ handoffs explicit. Checked changed applications, mismatched payments, partial fulfillment, credits across months, and authority to spend. [Operating rules](v2/operating-rules.md) · [Launch checks](v2/launch-checks.md)
+
+## 2026-11-30 · V2 handoff consistency review
+
+- Clarified the outcome of mismatched payments, late renewals, disputed edition rights, and revoked HQ releases. Replayed each handoff across the connected business rules. [Consistency walkthrough](v2/simulation.md#pass-7--check-consistency-between-teams)

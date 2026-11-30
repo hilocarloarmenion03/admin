@@ -97,9 +97,20 @@ The added [close and reporting rules](close-and-report.md) resolve the gaps in t
 | New case | Gap the earlier wording left | Rule now used |
 | --- | --- | --- |
 | A supplier resubmits their application while the admin is reviewing the old version. | An approval could land on changed information. | Review and approve the exact submitted version. The new version stays under review. |
-| A card payment is approved for the wrong amount, then the matching confirmation is sent twice. | A provider's success message could be mistaken for a completed purchase. | The department matches the purchase, amount, and currency. Only the valid charge grants access. An actual overcharge goes to reconciliation. A duplicate notice creates no additional sale. |
+| A card payment is approved for the wrong amount, then the matching confirmation is sent twice. | A provider's success message could be mistaken for a completed purchase. | The department matches the purchase, amount, and currency. The matching charge alone grants access. Finance returns the mismatched charge through its original route. A repeated notice creates no additional sale or refund. |
 | Five paid merchandise units are ordered. Two ship, then one of the three remaining units is recalled. | Calling the whole order shipped or hiding the recalled unit would lose an obligation. | Two units are in transit. Three are still owed from the warehouse. Quarantine the recalled unit and reassign an eligible unit or resolve a remedy for that quantity. |
 | A refund is approved on November 30 and the provider confirms the cash on December 2. | One date would misstate either the sales correction or the cash. | Record the credit in November and the confirmed cash refund in December. Both point to the same paid purchase. |
 | HQ approves an adaptation investigation, and the department later receives a higher quote. | A feasibility decision could be mistaken for approval to commit money. | The receiving admin acknowledges the investigation decision. An authorized approver decides on the full quote after the required reviews. |
 
 The [operating rules](operating-rules.md) record the decision, owner, and customer or supplier outcome in each case. The [launch checks](launch-checks.md) use the same rules to verify the running apps.
+
+## Pass 7 · Check consistency between teams
+
+| Cross-check | Worked outcome |
+| --- | --- |
+| Manga quotes ₱100 for a digital volume. One ₱90 charge settles. A separate ₱100 charge settles and its confirmation is sent twice. | Record ₱190 cash received and one sale for ₱100. Return the ₱90 mismatched charge once. The reader gets one library item. The supplier share is based on the valid sale, with taxes and eligible adjustments handled under the agreement. |
+| An Anime plan expires at noon on November 30. The customer starts renewal checkout at 11:55 a.m. and payment is confirmed at 12:05 p.m. | Playback stops for the five-minute gap. The new 30-day period begins at 12:05 p.m. and ends at 12:05 p.m. on December 30. The subscriber receives all 30 days, and one start is counted. |
+| HQ has published revision 1. Revision 2 passes intake validation but remains unpublished. Then revision 1's release approval is revoked. | Keep revision 1 visible while its approval is valid. After revocation, hide its figures. Revision 2 appears only after a valid publication decision. Keep both versions and their decision history traceable. |
+| An approved publisher and author claim the same digital selling rights for a volume. The publisher's print agreement is undisputed. | The rights reviewer holds new digital sales in the disputed scope and reviews existing paid access. The print offer can continue under its own valid terms and stock. Neither supplier's account approval decides ownership. |
+
+These cases align the checkout, access, supplier, and reporting rules with the outcomes shown to each party.
