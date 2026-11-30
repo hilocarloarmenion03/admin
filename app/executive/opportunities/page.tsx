@@ -26,7 +26,7 @@ export default async function Opportunities({ searchParams }: {
   const db = await createClient();
   const { data, error } = await db.rpc("hq_opportunities_for_review");
   const { result } = await searchParams;
-  return <main><h1>Feasibility reviews</h1>
+  return <main><h1>Decisions</h1>
     {result === "error" && <p role="alert">Decision could not be saved. Check the current proposal and try again.</p>}
     {result === "saved" && <p role="status">Decision recorded.</p>}
     {error ? <p role="alert">Reviews are unavailable.</p> : (data as Proposal[]).length === 0

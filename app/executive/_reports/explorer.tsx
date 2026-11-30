@@ -76,7 +76,7 @@ export default function Explorer(props:Props){
         <small>{valid?showDate(days[0]||from)+" – "+showDate(days[days.length-1]||to):"Select a valid period"}</small></div>
       {compare && <div><p>Comparison · {showDate(compare)}</p><strong>{read([compare],shown)}</strong><small>Same measure and selected {stock?"stock scope":"titles"}</small></div>}
     </div>
-    <details className={styles.options}><summary><SlidersHorizontal size={16} aria-hidden/> Adjust analysis</summary>
+    <details className={styles.options}><summary><SlidersHorizontal size={16} aria-hidden/> More filters</summary>
       <div className={styles.controls}>
         <label>Measure<select value={metric} onChange={e=>{setMetric(e.target.value);setPreset(null);}}>
           {(subject==="reading"?Object.keys(readingLabels):measures[subject]).map(m=><option value={m} key={m}>{names[m as keyof typeof names]}</option>)}
@@ -88,13 +88,14 @@ export default function Explorer(props:Props){
         {stock&&<Filter label="Warehouse" options={source.locations} chosen={locations} onChange={setLocations}/>}
       </div>
     </details>
-    <div className={styles.toolbar}>
-      <label>Group dates by <select value={depth} onChange={e=>{setDepth(Number(e.target.value));setPath([]);}}>{levels.map((l,i)=><option key={l} value={i}>{l}</option>)}</select></label>
+    <details className={styles.options}><summary>Table layout</summary><div className={styles.toolbar}>
+      <label>Group by <select value={depth} onChange={e=>{setDepth(Number(e.target.value));setPath([]);}}>{levels.map((l,i)=><option key={l} value={i}>{l}</option>)}</select></label>
       <button disabled={!depth} onClick={()=>{setDepth(depth-1);setPath(path.filter(x=>x.level<depth-1));}}>Roll up</button>
-      <button onClick={()=>setPivot(!pivot)}><ArrowLeftRight size={16} aria-hidden/> Swap axes</button>
+      <button onClick={()=>setPivot(!pivot)}><ArrowLeftRight size={16} aria-hidden/> Swap rows and columns</button>
       {members.length>0&&<button onClick={()=>setMembers([])}>All {memberLabel.toLowerCase()}s</button>}
       {focus&&<button onClick={()=>setPath([])}>Clear focus · {focus.key}</button>}
     </div>
+    </details>
     <span className="sr-only" role="status">{pending?"Updating analysis":"Analysis ready"}</span>
     {!valid ? <p role="status">Choose a reporting period between {showDate(first)} and {showDate(last)}.</p> :
       <div className={styles.scroll} tabIndex={0} role="region" aria-label="Analysis table"><table><caption>{measureName} by {memberLabel.toLowerCase()} and {levels[depth].toLowerCase()}</caption>
