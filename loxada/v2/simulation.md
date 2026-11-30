@@ -79,3 +79,15 @@ The earlier flow recorded refunds and stock separately but could still lose whic
 | A reader closes their account with a paid purchase. | Show the effect before confirmation. Keep the minimum purchase evidence needed to resolve the right or a refund. Remove ordinary profile data on the V1.0 timetable. |
 
 These are specification outcomes. The tests describe what the implementation and operating process must demonstrate before launch.
+
+
+## Pass 5 · Follow a transaction through the close
+
+| Case | Reconciled outcome |
+| --- | --- |
+| A ₱200 Anime plan provides 10 of 30 days by month-end. The subscriber has already paid ₱200 for a future plan. | Cash received is ₱400. Earned service is ₱66.67 and ₱333.33 remains unearned. The current plan counts as active at month-end. The future plan counts as a start when it begins. |
+| A buyer pays ₱200 for two items, cancels one before dispatch, and receives a ₱100 refund. The other item is delivered at an original cost of ₱60. | Cash net of refund is ₱100. Earned sales are ₱100 for the delivered unit. Cost is ₱60 and gross margin is ₱40 before other selling costs. The cancelled unit creates no sale or cost of goods sold. |
+| A supplier invoices five items at ₱100 each. The department accepts four and disputes the fifth. A ₱100 advance already applies. The new payout request times out. | Supported payable is ₱400. The remaining amount is ₱300. Hold the disputed ₱100. Confirm the outcome of the original ₱300 instruction before attempting another payment. |
+| The first warehouse figures for a day show eight units. A signed correction reports seven. A customer cohort has fewer than ten eligible people. | HQ replaces eight with seven for that day. It does not add the revisions or sum daily balances. Withhold the protected cohort and anything that would reveal it by subtraction. |
+
+The added [close and reporting rules](close-and-report.md) resolve the gaps in these cases. [Launch checks](launch-checks.md) shows which outcomes still need evidence from the running systems.
