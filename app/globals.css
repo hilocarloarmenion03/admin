@@ -1,29 +1,11 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-/* Headquarters account reporting stays inside each role's workspace. */
-.hq-account-report{width:100%;min-width:0;max-width:1140px;margin:0 auto;padding:clamp(14px,3vw,32px);color:#172033}
-.hq-account-report h1{margin:.25rem 0;font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;line-height:1.18}
-.hq-account-report h2{margin:0;font-size:1.2rem;font-weight:750}
-.hq-report-kicker{margin:0;font-size:.72rem;font-weight:750;letter-spacing:.11em;color:#475569}
-.hq-account-report header>p:last-child{margin:.45rem 0 1rem;color:#475569}
-.hq-report-card{background:#fff;border:1px solid #dbe2eb;border-radius:14px;padding:clamp(12px,2vw,21px);box-shadow:0 4px 16px #0f172a0a}
-.hq-report-count{font-size:.93rem;font-weight:650}
-.hq-report-form{display:grid;align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));gap:12px;margin:16px 0}
-.hq-report-form label{display:grid;gap:4px;font-size:.875rem;font-weight:650}
-.hq-report-form select,.hq-report-form button{min-width:0;min-height:42px;border:1px solid #b5c3d6;border-radius:7px;padding:7px 10px;color:#172033;background:#fff}
-.hq-report-form button{background:#17418b;border-color:#17418b;color:#fff;font-weight:700;cursor:pointer}
-.hq-report-drills{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;font-size:.86rem}
-.hq-report-drills span{font-weight:700;margin-inline-end:3px}
-.hq-report-drills a{border:1px solid #c6d3e6;border-radius:7px;padding:7px 10px;background:#f5f8ff}
-.hq-account-report a{color:#193e84;text-decoration:underline;text-underline-offset:3px}
-.hq-account-report :is(a,button,select):focus-visible{outline:2px solid #285fba;outline-offset:3px}
 .hq-report-table-wrap{overflow:auto}
 .hq-report-table-wrap table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 .hq-report-table-wrap :is(th,td){padding:9px 11px;border-bottom:1px solid #e2e8f0;text-align:right;white-space:nowrap}
 .hq-report-table-wrap :is(th,td):first-child{text-align:left}
 .hq-report-table-wrap :is(thead,tfoot){font-weight:700;background:#f1f5f9}
-.hq-report-note{margin:12px 0 0;color:#475569;font-size:.82rem}
 :root{--ink:#172e43;--muted:#455e70;--line:#c8d5dd;--navy:#102a3d;--teal:#095c60;--surface:#f3f6f8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--surface);color:var(--ink);font:1rem/1.55 "Inter",system-ui,-apple-system,sans-serif}
@@ -66,7 +48,6 @@ a{color:var(--teal);text-underline-offset:3px}
 .workspace-content thead,.workspace-content tfoot{background:#e8eff2}
 .workspace-content caption{text-align:left;padding:.8rem}
 .workspace-content details{margin:.75rem 0}
-.workspace-content .hq-account-report{padding:0}
 .hq-action-card{display:flex;align-items:center;gap:1rem;padding:1.25rem;margin-top:1.5rem;max-width:35rem;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px}
 .hq-action-card strong,.hq-action-card small{display:block}
 .hq-action-card small{color:var(--muted);font-size:.87rem}
@@ -100,15 +81,3 @@ a{color:var(--teal);text-underline-offset:3px}
 .workspace-navigation .navigation-group[data-open=true]{display:grid;margin-top:.5rem}
 .hq-menu-toggle{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .75rem;border:1px solid #91a7b5;border-radius:5px;color:#fff;background:transparent}
 }
-
-.account-breakdown {margin-block:1rem;border-block:1px solid color-mix(in srgb,currentColor 26%,transparent);}
-.account-breakdown article {padding:.65rem .15rem;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent);}
-.account-breakdown article:last-child {border-bottom:0;}
-.account-breakdown header,.account-breakdown dl>div {display:flex;align-items:baseline;justify-content:space-between;gap:.65rem;}
-.account-breakdown h3 {margin:0;font:inherit;font-weight:650;overflow-wrap:anywhere;}
-.account-breakdown summary,.account-sheet summary {cursor:pointer;padding:.5rem 0;}
-.account-breakdown dl {margin:0;padding-inline-start:.9rem;}
-.account-breakdown dl>div {padding:.25rem 0;}
-.account-breakdown dt {min-width:0;overflow-wrap:anywhere;}
-.account-breakdown dd {margin:0;font-variant-numeric:tabular-nums;}
-.account-sheet {margin-block:1rem;}

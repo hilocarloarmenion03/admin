@@ -196,3 +196,7 @@
 ## 2026-12-01 · OLAP browsing by result
 
 - Reworked the cube entry points into browsable results. Manga uses a contents list, Anime uses grouped episode and period lists, Merchandise uses product and warehouse cards, and HQ uses grouped summaries. Account analysis uses expandable groups with the same authorized record links. A comparison table is available from each browsing view. [Reporting standard](olap-reporting.md)
+
+## 2026-12-01 · HQ account analysis refresh
+
+- Made the role count and composition the starting point for HQ account analysis. Added a date and role switch beside the breakdown, moved live filters into a disclosure, and kept year, quarter and month drill links on the results. Removed the decorative blocks caused by empty update announcements. The same report is available through Staff access and HQ accounts.
