@@ -10,6 +10,8 @@ The business walkthroughs define the expected outcomes. A live launch requires t
 | Merchandise | Buyer bag, stock movements, and inventory reports. | Reserve stock, charge once, ship, prove delivery, and link returns or replacements back to the paid order. Reconcile lot cost and supplier settlement. |
 | Super Admin | Governed intake for Manga reading, Anime viewing, and Merchandise inventory. Executive reports and feasibility review are available. | Receive and reconcile the other V2 summaries specified for launch, including book and merchandise sales and Anime subscriptions. Test correction, disclosure, and acknowledgment of referred decisions. |
 
+[Payment and publication readiness](payment-readiness.md) covers gateway setup, binding, and the approved financial transfer.
+
 ## Evidence to sign off
 
 | Check | Show these results together |
