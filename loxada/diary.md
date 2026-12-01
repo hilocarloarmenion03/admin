@@ -204,5 +204,5 @@
 ## 2026-12-01 · V2 account and catalog alignment
 
 - Removed Manga's legacy Ad Settlements tab. Customer signup in all three departments collects email and password and continues to require email confirmation.
-- Opened direct applications for all six supplier types. A customer can start an application from **Supplier workspace** under the same verified login. The original customer account and purchase history remain in place, and approval is required before this additional role can manage supply work. A login supports one supplier relationship at a time. Existing-email staff invitations and multiple concurrent supplier roles remain outside this rollout.
+- Opened direct applications for all six supplier types. A customer can start an application from **Supplier workspace** under the same verified login. The original customer account and purchase history remain in place, and approval is required before this additional role can manage supply work. A login supports one supplier relationship at a time. A department admin can also invite an existing customer into that workspace, where the customer accepts or declines using the same verified login. New contacts still receive email invitations.
 - Added guest browsing in Anime and Merchandise using published catalog fields. Paid playback, purchases and order history continue to use the signed-in account.
