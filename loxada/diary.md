@@ -200,3 +200,9 @@
 ## 2026-12-01 · HQ account analysis refresh
 
 - Made the role count and composition the starting point for HQ account analysis. Added a date and role switch beside the breakdown, moved live filters into a disclosure, and kept year, quarter and month drill links on the results. Removed the decorative blocks caused by empty update announcements. The same report is available through Staff access and HQ accounts.
+
+## 2026-12-01 · V2 account and catalog alignment
+
+- Removed Manga's legacy Ad Settlements tab. Customer signup in all three departments collects email and password and continues to require email confirmation.
+- Opened direct applications for all six supplier types. A customer can start an application from **Supplier workspace** under the same verified login. The original customer account and purchase history remain in place, and approval is required before this additional role can manage supply work. A login supports one supplier relationship at a time. Existing-email staff invitations and multiple concurrent supplier roles remain outside this rollout.
+- Added guest browsing in Anime and Merchandise using published catalog fields. Paid playback, purchases and order history continue to use the signed-in account.
