@@ -1,7 +1,7 @@
 "use client";
 
 import {useMemo, useState, useTransition} from "react";
-import {ArrowLeftRight, ChevronRight, SlidersHorizontal} from "lucide-react";
+import {ChevronRight, SlidersHorizontal} from "lucide-react";
 import {memberKey, calendarPeriods, displayValue, factIndex, groupKey, labels, measures, type Measure, type ReportRow, type Subject} from "./model";
 import {readingIndex, readingValue, type ReadingRow, type Measure as ReadingMeasure} from "../reading/reading-model";
 import {directory} from "./directory";
@@ -70,6 +70,9 @@ export default function Explorer(props:Props){
   const periodHeading=(p:string)=>depth===leaf?p:<button onClick={()=>transition(()=>{setPath([...path,{key:p,level:depth}]);setDepth(depth+1);})} aria-label={"Drill into "+p}>{p} <ChevronRight size={14} aria-hidden/></button>;
   const memberHeading=(m:string)=>shown.length>1?<button aria-label={"Focus on "+m} onClick={()=>transition(()=>setMembers([m]))}>{m}</button>:m;
   const rowNames=pivot?shown:periods,colNames=pivot?periods:shown;
+  const axisName=pivot?memberLabel:levels[depth];
+  const rowTotal=(key:string)=>pivot?read(days,[key]):read(groups.get(key)??[],shown);
+  const cell=(row:string,col:string)=>read(groups.get(pivot?col:row)??[],[pivot?row:col]);
   return <section className={styles.report}>
     <fieldset className={styles.questions}><legend>Choose a question</legend>{presets.map((q,i)=><button type="button" key={q.label} aria-pressed={preset===i} onClick={()=>choose(i)}>{q.label}</button>)}</fieldset>
     <div className={styles.result} aria-busy={pending}>
@@ -89,22 +92,33 @@ export default function Explorer(props:Props){
         {(stock||subject==="books")&&<Filter label={stock?"Warehouse":"Format"} options={source.locations} chosen={locations} onChange={setLocations}/>}
       </div>
     </details>
-    <details className={styles.options}><summary>Table layout</summary><div className={styles.toolbar}>
+    <nav className={styles.toolbar} aria-label="Browse report">
       <label>Group by <select value={depth} onChange={e=>{setDepth(Number(e.target.value));setPath([]);}}>{levels.map((l,i)=><option key={l} value={i}>{l}</option>)}</select></label>
       <button disabled={!depth} onClick={()=>{setDepth(depth-1);setPath(path.filter(x=>x.level<depth-1));}}>Roll up</button>
-      <button onClick={()=>setPivot(!pivot)}><ArrowLeftRight size={16} aria-hidden/> Swap rows and columns</button>
+      <button onClick={()=>setPivot(!pivot)}>{pivot?"Browse by "+levels[depth].toLowerCase():"Browse by "+memberLabel.toLowerCase()}</button>
       {members.length>0&&<button onClick={()=>setMembers([])}>All {memberLabel.toLowerCase()}s</button>}
       {focus&&<button onClick={()=>setPath([])}>Clear focus · {focus.key}</button>}
-    </div>
-    </details>
+    </nav>
     <span className="sr-only" role="status">{pending?"Updating analysis":"Analysis ready"}</span>
     {!valid ? <p role="status">Choose a reporting period between {showDate(first)} and {showDate(last)}.</p> :
+      <><div className={styles.summaries} aria-label={measureName+" by "+axisName.toLowerCase()}>
+        {rowNames.map(row=><article key={row}>
+          <h3>{pivot?memberHeading(row):periodHeading(row)}</h3>
+          <p>{rowTotal(row)}</p>
+          <details><summary>{pivot?"Breakdown by "+levels[depth].toLowerCase():"Breakdown by "+memberLabel.toLowerCase()}</summary>
+            <dl>{colNames.map(col=><div key={col}>
+              <dt>{pivot?periodHeading(col):memberHeading(col)}</dt>
+              <dd>{cell(row,col)}</dd>
+            </div>)}</dl>
+          </details>
+        </article>)}
+        </div><details className={styles.sheet}><summary>Open comparison table</summary>
       <div className={styles.scroll} tabIndex={0} role="region" aria-label="Analysis table"><table><caption>{measureName} by {memberLabel.toLowerCase()} and {levels[depth].toLowerCase()}</caption>
         <thead><tr><th scope="col">{pivot?memberLabel:levels[depth]}</th>{colNames.map(c=><th scope="col" key={c}>{pivot?periodHeading(c):memberHeading(c)}</th>)}<th scope="col">Total</th></tr></thead>
         <tbody>{rowNames.map(r=><tr key={r}><th scope="row">{pivot?memberHeading(r):periodHeading(r)}</th>
           {colNames.map(c=><td key={c}>{read(groups.get(pivot?c:r)??[],[pivot?r:c])}</td>)}<td>{pivot?read(days,[r]):read(groups.get(r)??[],shown)}</td></tr>)}</tbody>
         <tfoot><tr><th scope="row">Total</th>{colNames.map(c=><td key={c}>{pivot?read(groups.get(c)??[],shown):read(days,[c])}</td>)}<td>{read(days,shown)}</td></tr></tfoot>
-      </table></div>}
+      </table></div></details></>}
     <details className={styles.coverage}><summary>Publication coverage</summary>
       <p>{stock?"Balances use the last selected Manila day.":subject==="subscriptions"?"Month-end active plans use the closing month. Revenue follows earned service.":subject==="books"?"Book revenue follows delivered access or goods. Approved credits and confirmed refunds use separate dates.":subject==="sales"?"Net sales follow verified delivery and effective credits. Missing matched costs also make gross profit unavailable.":"Distinct people can be counted for one title and month."}</p>
       <ul>{days.map(d=>{const r=manifests.get(d);return <li key={d}>{showDate(d)} · {r?(r.coverage==="released"?"Published":r.coverage==="withheld"?"Withheld":"Verified empty")+" · Revision "+r.revision+" · Source through "+r.through_time:"Unavailable"}</li>;})}</ul>

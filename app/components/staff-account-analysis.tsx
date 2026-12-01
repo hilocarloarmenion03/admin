@@ -78,10 +78,23 @@ export default function StaffAccountAnalysis({ path, params, report }: {
         {up && view.level !== "year" && <Link prefetch={false} href={staffReportUrl(path, up)}>↑ Drill up to {up.level === "year" ? "years" : "quarters"}</Link>}
         {down && <Link prefetch={false} href={staffReportUrl(path, down)}>↓ Drill down to {down.level === "quarter" ? "quarters" : "months"}</Link>}
         {view.focus && <Link prefetch={false} href={staffReportUrl(path, { ...view, focus: "" })}>Clear drill focus</Link>}
-        <Link prefetch={false} href={staffReportUrl(path, pivot)}>Swap rows and columns</Link>
+        <Link prefetch={false} href={staffReportUrl(path, pivot)}>{timeRows?"Browse by staff role":"Browse by date"}</Link>
         <Link prefetch={false} href={path + "#account-analysis"}>Reset report</Link>
       </nav>
-      {matrix && matrix.periods.length > 0 && <div className="hq-report-table-wrap"><table aria-label={timeRows ? "Account dates by staff role" : "Staff roles by account date"}>
+      {matrix && matrix.periods.length > 0 && <>
+      <div className="account-breakdown" aria-label={timeRows?"Browse by date":"Browse by staff role"}>
+      {(timeRows?matrix.periods:matrix.roles).map(row=><article key={row}>
+        <header><h3>{timeRows?heading(row):roleName(row)}</h3><strong>{numbers.format((timeRows?matrix.periodTotals:matrix.roleTotals).get(row)??0)}</strong></header>
+        <details><summary>{timeRows?"Breakdown by staff role":"Breakdown by date"}</summary><dl>
+        {(timeRows?matrix.roles:matrix.periods).map(col=><div key={col}>
+          <dt>{timeRows?roleName(col):heading(col)}</dt>
+          <dd>{numbers.format(matrix.counts.get(timeRows?row+":"+col:col+":"+row)??0)}</dd>
+        </div>)}
+        </dl></details>
+      </article>)}
+      </div>
+      <details className="account-sheet"><summary>Open comparison table</summary>
+      <div className="hq-report-table-wrap" role="region" aria-label="Staff account comparison" tabIndex={0}><table aria-label={timeRows ? "Account dates by staff role" : "Staff roles by account date"}>
         <thead><tr><th scope="col">{timeRows ? "Staff record date" : "Staff role"}</th>
           {timeRows ? matrix.roles.map(role => <th key={role} scope="col">{roleName(role)}</th>) :
             matrix.periods.map(period => <th key={period} scope="col">{heading(period)}</th>)}<th scope="col">Total</th>
@@ -96,7 +109,7 @@ export default function StaffAccountAnalysis({ path, params, report }: {
           {timeRows ? matrix.roles.map(role => <td key={role}>{numbers.format(matrix.roleTotals.get(role) ?? 0)}</td>) :
             matrix.periods.map(period => <td key={period}>{numbers.format(matrix.periodTotals.get(period) ?? 0)}</td>)}
           <td>{numbers.format(matrix.total)}</td></tr></tfoot>
-      </table></div>}
+      </table></div></details></>}
       {matrix && matrix.total === 0 && <p>No staff account records match this view.</p>}
 
       <p className="hq-report-note">The date is when the current staff-role record was created, in Philippine time. This is not sign-in activity or historical staffing. Staff counts are aggregate-only, so individual accounts are not linked.</p>
