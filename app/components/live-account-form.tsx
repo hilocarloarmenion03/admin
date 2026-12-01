@@ -55,7 +55,7 @@ export default function LiveAccountForm({ action, className, selection, children
     onChange={change} onSubmit={event => { event.preventDefault(); update(event.currentTarget); }}>
     {children}
     <noscript><button type="submit">Update results</button></noscript>
-    <p role="status" className="text-sm min-h-5 col-span-full">
+    <p aria-live="polite" className="account-filter-status">
       {pending ? "Updating results… Showing the previous results below." : ""}
     </p>
   </form>;

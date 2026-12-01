@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 
 function Pending() {
   const { pending } = useLinkStatus();
-  return <span role="status">{pending ? " Updating…" : ""}</span>;
+  return <span className="sr-only" aria-live="polite">{pending ? " Updating…" : ""}</span>;
 }
 
 export default function AccountReportLink({ children, ...props }: ComponentProps<typeof Link>) {
