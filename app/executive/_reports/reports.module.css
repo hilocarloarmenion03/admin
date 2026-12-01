@@ -24,3 +24,15 @@
 .state{padding:2rem;background:white;border:1px solid #c8d5dd;border-radius:14px;margin-top:1.5rem;max-width:49rem}
 .state svg{color:#095c60}.state h2{font-weight:700;font-size:1.35rem;margin:.8rem 0 .3rem}
 .state a{display:inline-block;margin:.8rem .75rem 0 0;text-decoration:underline}
+
+.summaries {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.75rem;margin-block:1rem;}
+.summaries article {min-width:0;border-block-start:3px solid #365b74;background:#f0f5f8;padding:1rem;color:#172f44;}
+.summaries h3 {font-size:1rem;margin:0;overflow-wrap:anywhere;}
+.summaries article>p {font-size:1.4rem;font-weight:650;margin:.6rem 0;font-variant-numeric:tabular-nums;}
+.summaries button {cursor:pointer;color:inherit;text-decoration:underline;background:transparent;border:0;padding:.3rem 0;font:inherit;text-align:start;overflow-wrap:anywhere;max-width:100%;}
+.summaries summary,.sheet summary {cursor:pointer;padding:.5rem 0;}
+.summaries dl {margin:0;}
+.summaries dl div {display:flex;justify-content:space-between;align-items:baseline;gap:.75rem;padding:.35rem 0;border-top:1px solid #c1d0da;}
+.summaries dt {overflow-wrap:anywhere;min-width:0;}
+.summaries dd {margin:0;text-align:right;overflow-wrap:anywhere;min-width:0;}
+.sheet {margin-block:1rem;}
