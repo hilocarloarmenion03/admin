@@ -238,3 +238,9 @@
 ## 2026-12-02 · Production release of admin redesign
 
 - Released the HQ and Manga administration redesign only, using selected presentation and analytics changes from `second` on top of `main`. The Manga customer and supplier interfaces, invitation flow, recovery and guest catalog remain the existing working production versions. Anime and Merchandise were excluded. No database migration, role change or payment activation is included.
+
+## 2026-12-02 · Offer and finance release workspaces
+
+- Added approved Manga print and chapter handoffs, clearing the staff action that used to require direct database access. Added Anime episode scheduling and withdrawal, Merch stock-backed product publication, and approved project brief assignment for producers and manufacturers.
+- Added daily sales reconciliation screens for Manga and Merchandise, monthly finance review and approval in all departments, and the HQ finance publication workspace for delegated technical administrators.
+- Isolated checks covered stocked offer checkout, Anime delivery rights and withdrawal, chapter and print handoffs, brief assignment and revocation, monthly and daily reconciliation, and the HQ queue and publication gates. Verified production screens without seeding approvals, clearance data or finance records. [Release workspaces](v2/release-workspaces.md)
