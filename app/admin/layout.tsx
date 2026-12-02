@@ -1,7 +1,3 @@
-import BlankWorkspace from "@/app/components/blank-workspace";
-import { requireRole } from "@/lib/auth/authorization";
-
-export default async function Layout() {
-  await requireRole("tech_admin");
-  return <BlankWorkspace accountType="Technical admin" />;
-}
+import {requireRole} from "@/lib/auth/authorization";
+import HQShell from "@/app/components/second-hq-shell";
+export default async function Layout({children}:{children:React.ReactNode}){await requireRole("tech_admin");return <HQShell executive={false}>{children}</HQShell>;}

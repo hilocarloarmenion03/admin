@@ -1,2 +1,2 @@
-// UI reset branch: original implementation is preserved in previous-page.tsx.
-export default function BlankPage() { return null; }
+import Link from "next/link";import {requireRole} from "@/lib/auth/authorization";
+export default async function Page(){await requireRole("tech_admin");return <main><h1>System administration</h1><p>Monitor staff access and role assignments without crossing executive report permissions.</p><div className="hq-launch"><Link href="/admin/accounts"><strong>Staff access</strong><span>Explore current staff assignments by role and time.</span></Link></div><section className="hq-note"><h2>Provisioning and access changes</h2><p>Staff account creation and role assignment still require the authorized operator procedure. This workspace does not grant business approvals or access to restricted department reports.</p></section></main>;}
