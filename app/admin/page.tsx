@@ -1,6 +1,2 @@
-import {redirect} from "next/navigation";
-import {requireRole} from "@/lib/auth/authorization";
-export default async function TechnicalDashboard() {
-  await requireRole("tech_admin");
-  redirect("/admin/accounts");
-}
+// UI reset branch: original implementation is preserved in previous-page.tsx.
+export default function BlankPage() { return null; }
