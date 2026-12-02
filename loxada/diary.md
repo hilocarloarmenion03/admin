@@ -212,3 +212,7 @@
 - Manga, Anime and Merchandise now open on their public catalog. Anime and Merchandise distinguish an empty catalog from a search with no matches.
 - Fixed the Manga author Messages route so it explains where the first conversation comes from when the author has yet to apply.
 - Walked through all 14 existing QA logins on the four live sites. Five supplier logins reached their invitation screen with no invitation record. Catalog, order and reporting screens showed their actual empty or restricted states. The walkthrough created no production business records.
+
+## 2026-12-02 · Live supplier invitation walkthrough
+
+- Used the staff and customer interfaces to send and accept in-account invitations for the existing Manga reader as a publisher, Anime subscriber as a licensor, and Merchandise buyer as a wholesaler. In each case the admin saw setup complete, the customer reached the supplier application, and the original library, plan or order history remained accessible. These were marked QA invitations. No supplier application was submitted or approved.
