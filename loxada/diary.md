@@ -206,3 +206,9 @@
 - Removed Manga's legacy Ad Settlements tab. Customer signup in all three departments collects email and password and continues to require email confirmation.
 - Opened direct applications for all six supplier types. A customer can start an application from **Supplier workspace** under the same verified login. The original customer account and purchase history remain in place, and approval is required before this additional role can manage supply work. A login supports one supplier relationship at a time. A department admin can also invite an existing customer into that workspace, where the customer accepts or declines using the same verified login. New contacts still receive email invitations.
 - Added guest browsing in Anime and Merchandise using published catalog fields. Paid playback, purchases and order history continue to use the signed-in account.
+
+## 2026-12-02 · Public catalog entry and role walkthrough
+
+- Manga, Anime and Merchandise now open on their public catalog. Anime and Merchandise distinguish an empty catalog from a search with no matches.
+- Fixed the Manga author Messages route so it explains where the first conversation comes from when the author has yet to apply.
+- Walked through all 14 existing QA logins on the four live sites. Five supplier logins reached their invitation screen with no invitation record. Catalog, order and reporting screens showed their actual empty or restricted states. The walkthrough created no production business records.
