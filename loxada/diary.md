@@ -216,3 +216,9 @@
 ## 2026-12-02 · Live supplier invitation walkthrough
 
 - Used the staff and customer interfaces to send and accept in-account invitations for the existing Manga reader as a publisher, Anime subscriber as a licensor, and Merchandise buyer as a wholesaler. In each case the admin saw setup complete, the customer reached the supplier application, and the original library, plan or order history remained accessible. These were marked QA invitations. No supplier application was submitted or approved.
+
+## 2026-12-02 · Ecosystem workflow test
+
+- Ran each supplier role through application submission, verification, any required qualification or project brief, supply submission, retry and department review in isolated databases. Verified that the applicant preserved customer access and could not submit before their supplier approval.
+- Exercised Manga digital access and print fulfillment, Anime payment confirmation, renewal, viewing and refunds, and Merchandise checkout, delivery, returns and credits. Verified local report reconciliation and passed department-generated aggregate packets through HQ staging, publication, audience access and correction checks in isolation.
+- Production had zero submitted applications, supply work items, book editions or other offers, paid purchases, and approved financial releases across the three departments. Six HQ transfer routes were configured, with an empty queue and no published financial rows. The current UI supports collecting supply submissions and viewing released reports. Approved offer publication and finance release still require the controlled operator handoffs documented in the launch procedures.
