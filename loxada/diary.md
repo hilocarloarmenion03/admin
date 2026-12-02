@@ -228,3 +228,13 @@
 - Added **Titles → Digital releases**. A staff member assigned an independently verified rights and finance approval can publish the exact submitted digital volume. Publication registers the paid edition, chapter files and entitlement mapping in one transaction.
 - In isolation, verified a wrong manifest is rejected without exposing chapter files or creating a public offer. A valid publication is safe to retry. Confirmed checkout and paid reading were verified against the resulting catalog entry.
 - The approval packet and chapter delivery authorization still require trusted operators and verified evidence. The rollout created no production approval or offer. Print, Anime and Merchandise offer publication, and the HQ finance release interface remain separate work. [Manga release procedure](https://github.com/lozadatech01/mangalightnovel/blob/main/docs/volume-checkout.md#release-an-approved-digital-volume)
+
+## 2026-12-02 · Second branch role-focused redesign (HQ and Manga only)
+
+- Reinstated HQ staff and executive workspaces with separate role-scoped navigation, and Manga editorial administration with Publishing, Accounts and Intelligence. Existing pages and authorization preserved; both initial preview builds reached READY. No production promotion or database mutation.
+- Reused authorized department and local OLAP reports and added a six-closed-month evidence gate, descriptive monthly values, diagnostic period comparison, trailing-three-month baseline with rolling error, and rule-based advisory review guidance. No generated commercial facts or automatic decisions.
+- Manga now has a read-only published-book catalog, restored submissions, release, print fulfillment, invitation and conversation screens. Staff provisioning, print publication, finance settlement, complete digital sales reporting and other operator-only workflows are not claimed complete. Other account workspaces remain in reset state on second. Added evidence-gate unit tests; no live signed-in test recorded here.
+
+## 2026-12-02 · Production release of admin redesign
+
+- Released the HQ and Manga administration redesign only, using selected presentation and analytics changes from `second` on top of `main`. The Manga customer and supplier interfaces, invitation flow, recovery and guest catalog remain the existing working production versions. Anime and Merchandise were excluded. No database migration, role change or payment activation is included.

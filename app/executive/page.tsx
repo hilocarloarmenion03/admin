@@ -1,32 +1,4 @@
 import Link from "next/link";
-import {ArrowUpRight} from "lucide-react";
 import {requireRole} from "@/lib/auth/authorization";
-import {createClient} from "@/lib/supabase/server";
-import styles from "./overview.module.css";
-
-import {directory} from "./_reports/directory";
-const reports=Object.values(directory);
-type Publication = {dataset:string;latest_period:string|null;coverage:"released"|"no_data"|null};
-
-export default async function ExecutiveDashboard() {
-  await requireRole("executive");
-  const client = await createClient();
-  const {data,error} = await client.rpc("hq_report_directory");
-  const available = new Map((data as Publication[]|null)?.map(row=>[row.dataset,row]));
-  return <main><h1>Department reports</h1>
-    {error?<p role="alert">Published periods could not be loaded. <a href="/executive">Try again</a></p>:
-      !available.size?<p role="status">Your account currently has no approved department reports.</p>:
-      <ul className={styles.reports}>{reports.map(report=>{
-        const release=available.get(report.dataset);
-        if(!release)return null;
-        const period=release.latest_period && new Intl.DateTimeFormat("en-PH",{
-          year:"numeric", month:"long", ...(report.dataset==="merch_inventory_daily" ? {day:"numeric" as const}:{}),timeZone:"UTC"
-        }).format(new Date(release.latest_period+"T00:00:00Z"));
-        return <li key={report.dataset}><Link className={styles.report} href={report.href}>
-          <span className={styles.department}>{report.department}</span>
-          <span><strong>{report.title}</strong><small>{period ? "Latest release · "+period+(release.coverage==="no_data"?" · Verified empty":"") : "No released period"}</small></span>
-          <ArrowUpRight aria-hidden size={18}/>
-        </Link></li>;
-      })}</ul>}
-  </main>;
-}
+import Reports from "./previous-page";
+export default async function Page(){await requireRole("executive");return <><main><h1>Executive overview</h1><p>Review department performance and cross-department business decisions.</p><div className="hq-launch"><Link href="/executive/intelligence"><strong>Business intelligence</strong><span>Explore governed reporting, changes and forecast readiness.</span></Link><Link href="/executive/opportunities"><strong>Decisions</strong><span>Review cross-department opportunities and record feasibility decisions.</span></Link><Link href="/executive/accounts"><strong>Staff analytics</strong><span>Understand staff role assignments.</span></Link></div></main><Reports/></>;}
