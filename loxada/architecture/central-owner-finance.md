@@ -5,3 +5,6 @@ Populated rollback-only tests passed in HQ, Anime and Merch for verified mandate
 
 ## Manga extension
 Initial budget and exceptional commitment transport now includes Manga print procurement. Same exact packet digest and authorization, including print quote in offer digest. No digital royalties enter the procurement budget. Three department routes; Owner mandate still separately verified.
+
+## Budget adjustment
+HQ-only verified Owner may issue revised ceiling and expiry against a fresh signed department budget snapshot, preserving the related group and budget ID. Only acknowledged HQ-issued budgets are adjustable. Exact snapshot, original and revised terms, cumulative commitments, and receipt retained. No adjustment while unsigned commitments remain; this avoids changing an in-flight routine/Owner classification. Cannot reduce below committed amount, change group, revoke or modify an executed agreement. No authority or funds granted by implementation.

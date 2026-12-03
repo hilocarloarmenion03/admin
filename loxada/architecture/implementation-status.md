@@ -44,3 +44,6 @@ Manga uses the shared commercial budget, approval, cancellation, contract, deliv
 
 ## Slice 8B — verified contract completion and repeat wholesale procurement
 All three departments: independently verified exact full delivery, reconciled payment, and applicable stock/media evidence -> immutable completion. Manga and Merch fresh nonexclusive wholesale quote revision may follow completed prior same-item commitment under same budget; historic spending stays counted. Full populated rollback-only tests passed three departments, including supplier isolation, self-completion rejection, missing operational evidence and budget exhaustion. Anime renewal, manufacturing repeats, partial completion, signed amendments, budget changes, exceptional refunds and browser/provider acceptance remain open. See commercial-completion.md.
+
+## Slice 8C — budget adjustments
+HQ signed Owner budget adjustment workflow for all three departments; exact current snapshot, cumulative commitment floor, unchanged related budget identity, revision and historical decision. Unsigned requests must be resolved first. Actual deployment/test evidence to be verified; partial performance and executed contract amendments remain separate.

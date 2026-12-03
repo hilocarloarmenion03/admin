@@ -296,3 +296,6 @@ Connected Manga print quotes and two-person procurement to approved stock releas
 
 ## 2026-12-04 · Slice 8B
 Added independently verified full contract completion across Manga, Anime and Merchandise. Fresh wholesale quote revisions can follow completed contracts in Manga and Merch under the same budget; no reuse of spent money, old quote or alternate budget. All three populated rollback-only tests passed; no accounts or actual business data created. See architecture/commercial-completion.md.
+
+## 2026-12-04 · Slice 8C
+Added centrally authorized budget ceiling and validity adjustments under existing Owner mandate and signed exchange, with immutable history and department-side conflict checks. No new account or actual financial authorization.
