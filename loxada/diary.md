@@ -251,3 +251,7 @@
 ## 2026-12-03 · Integrated architecture slice 1
 
 - Established [shared architecture contracts](architecture/README.md) and aligned older account documentation with Prime Producer invitation-only policy. Reuse six approved report routes. HQ overview, department reports and case review reorganized against existing authorized sources. Source approval status and HQ publication are independent. No new spending or staff authority, fabricated history or automatic approval. Remaining vertical slices tracked in architecture/implementation-status.md; verify production and signed-in checks separately.
+
+## 2026-12-03 · Integrated architecture slice 2
+
+- Implemented source proposal authoring (Manga and Anime), exact approved source/HQ evidence binding, executive audience checks and case detail, receiving investigations (Anime and Merch), persisted acknowledgment/findings, and trusted operator relay functions. No automatic transfer claimed. Source/HQ release prerequisites remain: HQ had zero published engagement periods and zero cases at inspection. No fabricated production data or spending authority. See opportunity-reviews.md and architecture/implementation-status.md.
