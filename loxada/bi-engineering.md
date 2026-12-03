@@ -10,7 +10,7 @@ Provide slice/dice/pivot/drill-up/down and exact authorized drill-through where 
 Forecasts: six consecutive verified closed months, compare trailing-three-month baseline to last-month naive baseline on three rolling observations; disclose both MAEs and do not claim predictive accuracy from this small sample. Diagnostic comparison is not causal inference. Prescriptive review is advisory, never a spending approval. No model or invented targets when coverage is missing.
 
 ## Release boundary
-This change is source-only on second. No live database migration or manual Vercel promotion. Existing branch-linked automatic deployments may occur. Run node --test tests/insights.test.mjs with Node supporting TypeScript stripping, existing repo tests, build, SQL migration tests (where applicable), authenticated report and role-boundary checks before claiming full readiness. No fabricated production records.
+Release verified updates from second to existing production projects per AGENTS.md; check database dependencies, deployment commit, domain and live behavior. Report incomplete checks. Run node --test tests/insights.test.mjs with Node supporting TypeScript stripping, existing repo tests, build, SQL migration tests (where applicable), authenticated report and role-boundary checks before claiming full readiness. No fabricated production records.
 
 ## System-specific implementation
 HQ uses executive dataset audience via hq_report_directory and hq_department_report. Reject inconsistent revisions, duplicate fact keys and contradictory coverage. Book grain volume+format, subscription offer, merchandise SKU per month. Do not combine incomparable units or count unique people across departments. Keep approved release operator workflows unchanged.

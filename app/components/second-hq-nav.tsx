@@ -1,8 +1,15 @@
 "use client";
 import Link from "next/link";
 import {usePathname} from "next/navigation";
+import {LayoutDashboard,Building2,ChartNoAxesCombined,ClipboardCheck,Users,ShieldCheck} from "lucide-react";
 export default function HQNav({executive}:{executive:boolean}) {
  const path=usePathname();
- const links=executive?[["/executive","Overview"],["/executive/opportunities","Decisions"],["/executive/intelligence","Intelligence"],["/executive/accounts","Staff analytics"]]:[["/admin","Overview"],["/admin/accounts","Staff access"]];
- return <nav className="hq-rev-nav" aria-label="Headquarters navigation">{links.map(([href,label])=><Link key={href} href={href} aria-current={(path===href||href.endsWith("/intelligence")&&/^\/executive\/(reading|book-sales|viewing|subscriptions|merch-sales|inventory)$/.test(path))?"page":undefined}>{label}</Link>)}</nav>;
+ const links=executive?[
+ {href:"/executive",label:"Overview",Icon:LayoutDashboard},
+ {href:"/executive/departments",label:"Departments",Icon:Building2},
+ {href:"/executive/intelligence",label:"Intelligence",Icon:ChartNoAxesCombined},
+ {href:"/executive/opportunities",label:"Decisions",Icon:ClipboardCheck},
+ {href:"/executive/accounts",label:"Organization",Icon:Users}
+ ]:[{href:"/admin",label:"Overview",Icon:LayoutDashboard},{href:"/admin/accounts",label:"Staff access",Icon:ShieldCheck}];
+ return <nav className="hq-rev-nav" aria-label="Headquarters navigation">{links.map(({href,label,Icon})=><Link key={href} href={href} aria-current={(path===href||href.endsWith("/intelligence")&&/^\/executive\/(reading|book-sales|viewing|subscriptions|merch-sales|inventory)$/.test(path))?"page":undefined}><Icon size={18} aria-hidden="true"/>{label}</Link>)}</nav>;
 }

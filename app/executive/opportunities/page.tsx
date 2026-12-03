@@ -1,51 +1,20 @@
-import { redirect } from "next/navigation";
-import { requireRole } from "@/lib/auth/authorization";
-import { createClient } from "@/lib/supabase/server";
-
-type Proposal = {
-  id: string; path: string; subject_ref: string; revision: number;
-  period_start: string; period_end: string; rationale: string; rights_inquiry: string;
-  product_category: string | null; outcome: string | null; reason: string | null;
-  evidence_ref: string; evidence_revision: number;
-};
-
-async function review(form: FormData) {
-  "use server";
-  await requireRole("executive");
-  const db = await createClient();
-  const { error } = await db.rpc("hq_review_opportunity", {
-    p_id: form.get("id"), p_outcome: form.get("outcome"), p_reason: form.get("reason"),
-  });
-  redirect(error ? "/executive/opportunities?result=error" : "/executive/opportunities?result=saved");
-}
-
-export default async function Opportunities({ searchParams }: {
-  searchParams: Promise<{ result?: string }>;
-}) {
-  await requireRole("executive");
-  const db = await createClient();
-  const { data, error } = await db.rpc("hq_opportunities_for_review");
-  const { result } = await searchParams;
-  return <main><h1>Decisions</h1>
-    {result === "error" && <p role="alert">Decision could not be saved. Check the current proposal and try again.</p>}
-    {result === "saved" && <p role="status">Decision recorded.</p>}
-    {error ? <p role="alert">Reviews are unavailable.</p> : (data as Proposal[]).length === 0
-      ? <p>No department proposals have reached Headquarters.</p>
-      : (data as Proposal[]).map(p => <article key={p.id}>
-        <h2>{p.subject_ref}</h2>
-        <p>{p.path === "manga_to_anime" ? "Anime adaptation" : "Merchandise investigation"} · Revision {p.revision}</p>
-        <p>{p.rationale}</p><p>Evidence period {p.period_start} – {p.period_end}</p>
-        <p>Evidence {p.evidence_ref} · Revision {p.evidence_revision}</p>
-        <p>Rights inquiry · {p.rights_inquiry}</p>
-        {p.product_category && <p>Product category · {p.product_category}</p>}
-        {p.outcome ? <p>Decision · {p.outcome} · {p.reason}</p> : <form action={review}>
-          <input type="hidden" name="id" value={p.id} />
-          <label>Feasibility decision <select name="outcome" required defaultValue="">
-            <option value="" disabled>Select a decision</option><option value="investigate">Approve investigation</option>
-            <option value="return">Return for information</option><option value="decline">Decline</option>
-          </select></label>
-          <label>Reason <input name="reason" maxLength={240} required /></label><button>Record decision</button>
-        </form>}
-      </article>)}
-  </main>;
+import Link from "next/link";
+import {redirect} from "next/navigation";
+import {requireRole} from "@/lib/auth/authorization";
+import {createClient} from "@/lib/supabase/server";
+import {summarizeCases,pathName,outcomeName,type Decision} from "@/lib/reporting/hq-overview";
+async function review(form:FormData){"use server";await requireRole("executive");const id=String(form.get("id")??"");const outcome=String(form.get("outcome")??"");const reason=String(form.get("reason")??"").trim();
+ if(!/^[0-9a-f-]{36}$/i.test(id)||!["investigate","return","decline"].includes(outcome)||!reason||reason.length>240)redirect("/executive/opportunities?result=error");
+ const db=await createClient();const {error}=await db.rpc("hq_review_opportunity",{p_id:id,p_outcome:outcome,p_reason:reason});redirect("/executive/opportunities?case="+encodeURIComponent(id)+"&result="+(error?"error":"saved"));}
+export default async function Page({searchParams}:{searchParams:Promise<{case?:string;state?:string;tab?:string;result?:string}>}){
+ await requireRole("executive");const query=await searchParams;const db=await createClient();const {data,error}=await db.rpc("hq_opportunities_for_review");
+ const rows=!error&&Array.isArray(data)?data as Decision[]:null;const counts=summarizeCases(rows);
+ const state=query.state==="resolved"?"resolved":query.state==="all"?"all":"pending";
+ const visible=counts&&rows?rows.filter(p=>state==="all"||(state==="resolved"?p.outcome!==null:p.outcome===null)):[];
+ const selected=counts&&rows?(rows.find(p=>p.id===query.case)??visible[0]):undefined;const tab=query.tab==="evidence"?"evidence":query.tab==="history"?"history":"summary";
+ const url=(id:string,t:string)=>"/executive/opportunities?state="+state+"&case="+encodeURIComponent(id)+"&tab="+t;
+ return <main className="hq-dashboard"><h1>Decisions</h1>{query.result==="error"&&<p role="alert">Decision could not be saved. Check the current revision.</p>}{query.result==="saved"&&<p role="status">Decision recorded.</p>}
+ {!counts?<p role="alert">Reviews unavailable.</p>:<><nav className="hq-tabs" aria-label="Case filters">{[["pending","Pending ("+counts.pending+")"],["resolved","Resolved ("+counts.resolved+")"],["all","All"]].map(([v,label])=><Link key={v} aria-current={state===v?"page":undefined} href={"/executive/opportunities?state="+v}>{label}</Link>)}</nav><div className="hq-case-grid"><section className="hq-panel hq-case-list" aria-label="Cases">{visible.length?visible.map(p=><Link key={p.id} href={url(p.id,"summary")} aria-current={selected?.id===p.id?"page":undefined}><strong>{p.subject_ref}</strong><small>{pathName(p.path)} · Revision {p.revision}</small><span>{outcomeName(p.outcome)}</span></Link>):<p>No matching cases.</p>}</section>
+ {selected&&<section className="hq-panel hq-case-detail"><header><div><h2>{selected.subject_ref}</h2><small>{pathName(selected.path)} · Revision {selected.revision}</small></div><span>{outcomeName(selected.outcome)}</span></header><nav className="hq-tabs" aria-label="Case detail">{["summary","evidence","history"].map(t=><Link key={t} aria-current={tab===t?"page":undefined} href={url(selected.id,t)}>{t[0].toUpperCase()+t.slice(1)}</Link>)}</nav>
+ {tab==="summary"?<><dl className="hq-fields"><dt>Requested action</dt><dd>Feasibility investigation</dd><dt>Rationale</dt><dd>{selected.rationale}</dd><dt>Rights inquiry</dt><dd>{selected.rights_inquiry}</dd>{selected.product_category&&<><dt>Product category</dt><dd>{selected.product_category}</dd></>}<dt>Commitment</dt><dd>Not authorized by this review</dd></dl>{selected.outcome?<p>{outcomeName(selected.outcome)} · {selected.reason}</p>:<form action={review} className="hq-decision-form"><input type="hidden" name="id" value={selected.id}/><label>Decision<select name="outcome" required defaultValue=""><option value="" disabled>Select decision</option><option value="investigate">Approve investigation</option><option value="return">Return for information</option><option value="decline">Decline</option></select></label><label>Reason<textarea name="reason" maxLength={240} required rows={3}/></label><button type="submit">Record decision</button></form>}</>:tab==="evidence"?<dl className="hq-fields"><dt>Evidence period</dt><dd>{selected.period_start} – {selected.period_end}</dd><dt>Evidence reference</dt><dd>{selected.evidence_ref}</dd><dt>Evidence revision</dt><dd>{selected.evidence_revision}</dd><dt>Approval reference</dt><dd>{selected.approval_ref??"Unavailable"}</dd><dt>Evidence content</dt><dd>Source verification required</dd></dl>:<ol className="hq-timeline"><li><strong>HQ submission recorded</strong><small>{selected.submitted_at?new Date(selected.submitted_at).toLocaleString("en-PH",{timeZone:"Asia/Manila"}):"Date unavailable"} · Revision {selected.revision}</small></li>{selected.outcome&&<li><strong>{outcomeName(selected.outcome)}</strong><small>{selected.reason}</small></li>}</ol>}</section>}</div></>}</main>;
 }

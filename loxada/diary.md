@@ -247,3 +247,7 @@
 
 - User explicitly rejected the unnecessary signup paragraph explaining prepaid access and supplier verification/review. **UI-COPY-001** — No internal workflow exposition in user-facing UI. Keep screens task-focused: labels, inputs, actions, actual status and essential guidance. Put business rules and approval procedures in documentation or context-specific help. Preserve required disclosures, material terms, consent and actionable security/error guidance. Review visible copy before release.
 - Anime signup removes redundant workflow paragraphs; account choices, validation and backend enforcement remain unchanged.
+
+## 2026-12-03 · Integrated architecture slice 1
+
+- Established [shared architecture contracts](architecture/README.md) and aligned older account documentation with Prime Producer invitation-only policy. Reuse six approved report routes. HQ overview, department reports and case review reorganized against existing authorized sources. Source approval status and HQ publication are independent. No new spending or staff authority, fabricated history or automatic approval. Remaining vertical slices tracked in architecture/implementation-status.md; verify production and signed-in checks separately.
