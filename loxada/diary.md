@@ -255,3 +255,7 @@
 ## 2026-12-03 · Integrated architecture slice 2
 
 - Implemented source proposal authoring (Manga and Anime), exact approved source/HQ evidence binding, executive audience checks and case detail, receiving investigations (Anime and Merch), persisted acknowledgment/findings, and trusted operator relay functions. No automatic transfer claimed. Source/HQ release prerequisites remain: HQ had zero published engagement periods and zero cases at inspection. No fabricated production data or spending authority. See opportunity-reviews.md and architecture/implementation-status.md.
+
+## 2026-12-03 · Integrated architecture slice 3A
+
+- Implemented signed source intake, verified HQ receipt/outcome feedback, scheduled bounded retry and fail-closed fresh source observation checks. Existing independent release approval and exact published evidence gates retained. Receiving decision and findings transport remains operator-mediated. No fictional report/case records. See architecture/integration-contracts.md for scope and remaining dependencies.
