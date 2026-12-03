@@ -234,3 +234,7 @@
 - Reinstated HQ staff and executive workspaces with separate role-scoped navigation, and Manga editorial administration with Publishing, Accounts and Intelligence. Existing pages and authorization preserved; both initial preview builds reached READY. No production promotion or database mutation.
 - Reused authorized department and local OLAP reports and added a six-closed-month evidence gate, descriptive monthly values, diagnostic period comparison, trailing-three-month baseline with rolling error, and rule-based advisory review guidance. No generated commercial facts or automatic decisions.
 - Manga now has a read-only published-book catalog, restored submissions, release, print fulfillment, invitation and conversation screens. Staff provisioning, print publication, finance settlement, complete digital sales reporting and other operator-only workflows are not claimed complete. Other account workspaces remain in reset state on second. Added evidence-gate unit tests; no live signed-in test recorded here.
+
+## 2026-12-03 · BI engineering skill application (second)
+
+- Standardized evidence gates and rolling baseline comparison. Preserve existing OLAP reports, independent release authority and V2 rules. See [BI engineering](bi-engineering.md). Department branch work is tracked in each repository; no live DB mutation or manual deployment in this change. Build, SQL and signed-in checks are release gates.
