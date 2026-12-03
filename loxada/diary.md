@@ -299,3 +299,5 @@ Added independently verified full contract completion across Manga, Anime and Me
 
 ## 2026-12-04 · Slice 8C
 Added centrally authorized budget ceiling and validity adjustments under existing Owner mandate and signed exchange, with immutable history and department-side conflict checks. No new account or actual financial authorization.
+
+Budget adjustment acceptance: HQ and all three department rollback-only tests passed, all test budgets/mandates/requests removed by rollback. Signed budget directory synchronization verified on all three live routes; all directories empty because no actual authorized budgets have been issued. No money movement.
