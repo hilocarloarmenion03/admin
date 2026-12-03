@@ -269,3 +269,6 @@ Restored preserved customer and supplier portal routes in all three departments,
 
 ## 2026-12-03 · Slice 5A
 HQ staff change queue: Executive records exact assignment/handover and Technical Admin applies; restrict onboarding to verified operator-staged identities, reject self-action, stale changes and last-role removal. Preserve access history; no actual staff role changed during testing. Executive/Owner onboarding and department delivery remain separate.
+
+## 2026-12-03 · Slice 5B
+Added Manga digital supplier statement preparation, independent release and private supplier history; no payout. Connected delegated disclosure review/withdrawal UI on HQ and all three departments to exact existing approval functions. Authorization tests used temporary rollback-only delegations; no lasting new rights or fictional business data. HQ staff role removal revokes disclosure grants. Remaining contract/budget/Owner and payment workflows require actual authority and source evidence.
