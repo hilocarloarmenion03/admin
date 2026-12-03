@@ -290,3 +290,6 @@ Central Owner financial decision workspace for Anime/Merch initial budgets and e
 
 ## 2026-12-04 · Slice 7C
 Added independently reviewed pre-contract cancellation, reserve release, corrected requests and executed-contract protection in Anime/Merch. Populated rollback-only routine and central Owner tests passed. Added technical route monitoring without financial content, and global same-reference duplicate-budget prevention. No real Owner mandate or money movement.
+
+## 2026-12-04 · Slice 8A
+Connected Manga print quotes and two-person procurement to approved stock release, FIFO lot cost and external settlement evidence. Extended existing HQ scopes and financial route to Manga. Initial source migration delimiter error corrected before successful database installation. No permanent test grant or business data. Remaining repeat replenishment, corrections, external payment provider and browser acceptance.
