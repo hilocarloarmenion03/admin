@@ -32,3 +32,6 @@ Supersedes earlier four-person routine commitment and three-person payout staffi
 
 ## Slice 7A — existing-staff permission management
 HQ Executive authorizes an exact existing department staff permission against a fresh roster and actual mandate; Technical Admin independently queues signed application. Department receiver checks role assignment, allowlist, previous state and deadline and updates existing delegation tables; exact receipts and retry history. No Owner grant, account creation or actual delegation. See department-permissions.md. Central Owner decision transport, browser acceptance and actual mandates remain pending.
+
+## Slice 7B — central Owner financial authorization
+Separate verified Owner mandate on existing HQ executive identity; initial related budgets and exact exceptional Anime/Merch commitments sent via signed transport with local current evidence, budget and repeat-stage checks. Local owner review disabled; no new account, actual mandate or budget. Budget increases, cancellation/amendments, larger/disputed refunds, Manga print and authenticated acceptance remain open.
