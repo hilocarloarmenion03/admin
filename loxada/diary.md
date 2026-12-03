@@ -238,3 +238,7 @@
 ## 2026-12-03 · BI engineering skill application (second)
 
 - Standardized evidence gates and rolling baseline comparison. Preserve existing OLAP reports, independent release authority and V2 rules. See [BI engineering](bi-engineering.md). Department branch work is tracked in each repository; no live DB mutation or manual deployment in this change. Build, SQL and signed-in checks are release gates.
+
+## 2026-12-03 · Account creation and production release policy
+
+- User requested generic **Create account** wording across departments and production releases for updates. HQ remains staff-provisioned only. Anime Prime Producer is invitation-only (public signup and subscriber self-application restricted; existing records unchanged). Licensor applications remain public. See V2 decisions. Changes must pass release checks; document any pending deployment or database verification rather than claiming completion.
