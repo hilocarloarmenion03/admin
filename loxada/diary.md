@@ -307,3 +307,5 @@ Added reviewed physical wholesale replacement, including partial inspection, exa
 
 ## 2026-12-04 · Slice 8E
 Added narrow partial wholesale closure workflow with supplier consent, independent review, central exact Owner decision, execution evidence and immutable original reserve. No actual legal agreement or financial approval created.
+
+Partial closure acceptance: HQ and both departments rollback-only tests passed; current live signed directories confirmed, zero test business records expected. Supplier refusal and independent abandonment resume the original contract; exact Owner approval still requires actual bilateral amendment verification. Waived quantities no longer shown as outstanding in department UI. No actual approval or payment.
