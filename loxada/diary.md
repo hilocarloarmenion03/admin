@@ -242,3 +242,8 @@
 ## 2026-12-03 · Account creation and production release policy
 
 - User requested generic **Create account** wording across departments and production releases for updates. HQ remains staff-provisioned only. Anime Prime Producer is invitation-only (public signup and subscriber self-application restricted; existing records unchanged). Licensor applications remain public. See V2 decisions. Changes must pass release checks; document any pending deployment or database verification rather than claiming completion.
+
+## 2026-12-03 · UI-COPY-001 — flagged UI anti-pattern
+
+- User explicitly rejected the unnecessary signup paragraph explaining prepaid access and supplier verification/review. **UI-COPY-001** — No internal workflow exposition in user-facing UI. Keep screens task-focused: labels, inputs, actions, actual status and essential guidance. Put business rules and approval procedures in documentation or context-specific help. Preserve required disclosures, material terms, consent and actionable security/error guidance. Review visible copy before release.
+- Anime signup removes redundant workflow paragraphs; account choices, validation and backend enforcement remain unchanged.
