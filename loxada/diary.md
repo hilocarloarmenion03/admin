@@ -259,3 +259,7 @@
 ## 2026-12-03 · Integrated architecture slice 3A
 
 - Implemented signed source intake, verified HQ receipt/outcome feedback, scheduled bounded retry and fail-closed fresh source observation checks. Existing independent release approval and exact published evidence gates retained. Receiving decision and findings transport remains operator-mediated. No fictional report/case records. See architecture/integration-contracts.md for scope and remaining dependencies.
+
+## 2026-12-03 · Integrated architecture slice 3B
+
+- Added independently reviewed HQ decision delivery, signed receiving department exchange, expiring authorization leases, acknowledgment and reviewed findings synchronization. No automatic approval, funding or fabricated data. See architecture/integration-contracts.md.
