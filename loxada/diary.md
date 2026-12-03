@@ -263,3 +263,6 @@
 ## 2026-12-03 · Integrated architecture slice 3B
 
 - Added independently reviewed HQ decision delivery, signed receiving department exchange, expiring authorization leases, acknowledgment and reviewed findings synchronization. No automatic approval, funding or fabricated data. See architecture/integration-contracts.md.
+
+## 2026-12-03 · Slice 4
+Restored preserved customer and supplier portal routes in all three departments, checked direct supplier qualification at entry, retained Prime Producer invite-only, removed unsupported activity tabs. Added HQ technical-only staff directory and status of actual case synchronization and scheduled task configuration. No staff grants or business commitments changed. Authenticated browser, live payment/entitlement and positive case checks remain outstanding.
