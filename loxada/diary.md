@@ -281,3 +281,6 @@ Manga digital payout controls now use released statements and cumulative prior c
 
 ## 2026-12-04 · Small-team redesign
 Replaced excessive distinct-person constraints with transaction-level segregation. Compatible scoped functions can share an existing account; independent routine approval and separate payment execution/reconciliation remain required. No new account types or permanent grants. Preserved Owner authority and existing limits. Updated department migrations and UIs; documented acceptance gaps.
+
+## 2026-12-04 · Slice 7A
+Added HQ department permission queue and signed scoped grant/revoke delivery to existing local authority records. Executive authorization and Technical Admin application remain separate. No Owner grant or new accounts. Department receipt is required to report application; stale staff or prior state rejected. No permanent privileges seeded.
