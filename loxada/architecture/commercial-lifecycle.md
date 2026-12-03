@@ -1,5 +1,5 @@
 # Commercial lifecycle — implementation and launch gates
-2026-12-04. Scope: Anime licensing and commissions; Merchandise wholesale, sample and bulk manufacture. Manga digital supplier statements remain separate; Manga print procurement and digital payout authorization are not covered.
+2026-12-04. Scope: Anime licensing and commissions; Merchandise wholesale, sample and bulk manufacture. Manga digital statement payout control is included below; printed-book procurement remains outside the implemented scope.
 
 ## Connected local workflow
 1. Current supplier application, qualification, submitted item and exact revision; invited work also requires active invitation and brief. 
@@ -19,3 +19,6 @@
 
 ## Acceptance evidence
 Both department database migrations installed. Tests: anonymous/private grants, undelegated owner/acceptance/payment denied, verified admin queue shape, supplier budget/offer isolation, supplier request denial, unknown offer denied, unauthorized new media/lot insert rejected. No real contract/approval/payment created. Both departments had zero submitted qualified offers, zero budgets and zero commercial grants at inspection; positive contract-to-payment and authenticated browser tests are NOT verified. This is a guarded local implementation, not unrestricted commercial readiness.
+
+## Digital payout control — Manga
+Latest released reconciled statement revisions through the most recent closed Manila month are summed per supplier; prior confirmed payout amounts are deducted and credits carry forward. Missing/stale/unreleased activity months hold preparation. A named payout preparer records exact snapshot and verified payee evidence, an independent delegated approver authorizes the current digest, and another independent verifier records exact confirmed external payment or reconciles that no transfer occurred. One unresolved request per supplier, unique external reference, no actual money movement. Suppliers see own confirmed payout history. Older balances beyond retained candidate horizon require an independently verified opening balance; partial/unmatched/late transfers and provider integration remain outstanding. Zero released statements at inspection; two confirmed Manga admins, so three independent payout actors cannot yet be staffed. Rollback-only queue test, unknown balance and supplier isolation passed after two alias corrections. No grant or money moved.

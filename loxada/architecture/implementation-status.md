@@ -23,3 +23,6 @@ Manga digital monthly statements reuse original sale terms and cumulative ledger
 
 ## Slice 6 — guarded commercial lifecycle
 Anime and Merchandise now have connected budget-backed contract, delivery, acceptance and external payment evidence workspaces. Distinct independent approval, exact qualified offer revision, related budget cap, sample-before-bulk and new media/stock intake gates. No seeded authority or commitments. Central HQ Owner approval transport, Manga print procurement and digital payout lifecycle, contract amendment/cancellation/advance and partial payment handling, actual delegations/budgets and complete positive acceptance remain pending. See commercial-lifecycle.md. Prior customer access remains unchanged.
+
+## Slice 6B — Manga digital payout control
+Prepared exact cumulative released balance, independent payout authority and independent confirmed external payment/cancellation evidence, supplier-only history and delegation revocation. No automatic disbursement. Actual named roles, real statements, provider reconciliation, positive acceptance, older opening balances, partial/late transfers and print procurement remain pending. See commercial-lifecycle.md.

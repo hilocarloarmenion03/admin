@@ -275,3 +275,6 @@ Added Manga digital supplier statement preparation, independent release and priv
 
 ## 2026-12-04 · Slice 6
 Anime and Merchandise commercial workspaces connect current supplier offers to budget, independent approval, executed contract evidence, delivery, acceptance and externally confirmed payment evidence. Installed new release-clearance and stock-lot gates; existing records preserved. Verified access and negative intake tests. Zero actual budgets, commercial delegations and submitted offers; two confirmed department admins each, insufficient for four distinct pre-contract actors. No financial transaction or actual delegation performed. Central Owner transport and full commercial acceptance remain incomplete. See architecture/commercial-lifecycle.md.
+
+## 2026-12-04 · Slice 6B
+Manga digital payout controls now use released statements and cumulative prior confirmed payments. Named distinct actors, exact digest, one unresolved request and unique external payment reference. Supplier-only payment history. Corrected two SQL alias ambiguities and reran rollback-only and unauthorized access checks. No actual payout or delegation. Remaining central Owner, printed-book procurement, contract corrections, actual authority/evidence and full acceptance remain explicit.
