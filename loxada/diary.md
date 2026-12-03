@@ -287,3 +287,6 @@ Added HQ department permission queue and signed scoped grant/revoke delivery to 
 
 ## 2026-12-04 · Slice 7B
 Central Owner financial decision workspace for Anime/Merch initial budgets and exceptional commitments. Existing HQ executive identity only with independently verified mandate; no ordinary executive promotion or duplicate department Owner account. Signed exact reviewed packet, local reservation and receipt; no real mandate or budget created. See central-owner-finance.md.
+
+## 2026-12-04 · Slice 7C
+Added independently reviewed pre-contract cancellation, reserve release, corrected requests and executed-contract protection in Anime/Merch. Populated rollback-only routine and central Owner tests passed. Added technical route monitoring without financial content, and global same-reference duplicate-budget prevention. No real Owner mandate or money movement.
