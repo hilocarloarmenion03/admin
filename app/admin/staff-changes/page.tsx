@@ -1,0 +1,1 @@
+import StaffChanges from "@/app/components/hq-staff-changes";export default async function Page({searchParams}:{searchParams:Promise<{result?:string}>}){return <StaffChanges executive={false} result={(await searchParams).result}/>;}

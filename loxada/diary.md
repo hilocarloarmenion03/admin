@@ -266,3 +266,6 @@
 
 ## 2026-12-03 · Slice 4
 Restored preserved customer and supplier portal routes in all three departments, checked direct supplier qualification at entry, retained Prime Producer invite-only, removed unsupported activity tabs. Added HQ technical-only staff directory and status of actual case synchronization and scheduled task configuration. No staff grants or business commitments changed. Authenticated browser, live payment/entitlement and positive case checks remain outstanding.
+
+## 2026-12-03 · Slice 5A
+HQ staff change queue: Executive records exact assignment/handover and Technical Admin applies; restrict onboarding to verified operator-staged identities, reject self-action, stale changes and last-role removal. Preserve access history; no actual staff role changed during testing. Executive/Owner onboarding and department delivery remain separate.
