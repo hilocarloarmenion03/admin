@@ -293,3 +293,6 @@ Added independently reviewed pre-contract cancellation, reserve release, correct
 
 ## 2026-12-04 · Slice 8A
 Connected Manga print quotes and two-person procurement to approved stock release, FIFO lot cost and external settlement evidence. Extended existing HQ scopes and financial route to Manga. Initial source migration delimiter error corrected before successful database installation. No permanent test grant or business data. Remaining repeat replenishment, corrections, external payment provider and browser acceptance.
+
+## 2026-12-04 · Slice 8B
+Added independently verified full contract completion across Manga, Anime and Merchandise. Fresh wholesale quote revisions can follow completed contracts in Manga and Merch under the same budget; no reuse of spent money, old quote or alternate budget. All three populated rollback-only tests passed; no accounts or actual business data created. See architecture/commercial-completion.md.
