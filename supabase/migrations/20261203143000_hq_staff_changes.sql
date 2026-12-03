@@ -13,7 +13,7 @@ create table hq_staff_access.request(
  authority_ref text not null check(length(btrim(authority_ref)) between 1 and 200),
  requested_by uuid not null, requested_at timestamptz not null default statement_timestamp(),
  expires_at timestamptz not null, check(expires_at>requested_at), check(target<>requested_by),
- check((expected_role is null)=(expected_since is null)),check((expected_role is null and desired_role='tech_admin') or (expected_role is not null and desired_role is null))
+ check((expected_role is null)=(expected_since is null)),check((expected_role is null and desired_role is not distinct from 'tech_admin') or (expected_role is not null and desired_role is null))
 );
 create table hq_staff_access.outcome(
  request_id uuid primary key references hq_staff_access.request,
@@ -44,7 +44,7 @@ declare actor uuid; s public.staff_roles; old hq_staff_access.request; desired t
 begin
  perform pg_advisory_xact_lock(395226,1);
  actor:=hq_staff_access.require_role('executive');
- if p_id is null or p_target is null or p_target=actor or p_action not in ('assign_technical','revoke') or length(btrim(coalesce(p_reason,''))) not between 1 and 400 or length(btrim(coalesce(p_authority,''))) not between 1 and 200 then raise exception 'Invalid request';end if;
+ if p_id is null or p_target is null or p_target=actor or (p_action is null or p_action not in ('assign_technical','revoke')) or length(btrim(coalesce(p_reason,''))) not between 1 and 400 or length(btrim(coalesce(p_authority,''))) not between 1 and 200 then raise exception 'Invalid request';end if;
  desired:=case when p_action='assign_technical' then 'tech_admin' end;
  select * into old from hq_staff_access.request where id=p_id;
  if found then
@@ -68,14 +68,14 @@ end $$;
 create function public.hq_apply_staff_change(p_id uuid,p_action text) returns text language plpgsql security definer set search_path='' as $$
 declare actor uuid; q hq_staff_access.request; s public.staff_roles; o hq_staff_access.outcome; snapshot jsonb;
 begin
- if p_action not in ('apply','cancel') then raise exception 'Invalid action';end if;
+ if p_action is null or p_action not in ('apply','cancel') then raise exception 'Invalid action';end if;
  perform pg_advisory_xact_lock(395226,1);
  actor:=hq_staff_access.require_role(case when p_action='apply' then 'tech_admin' else 'executive' end);
  select * into q from hq_staff_access.request where id=p_id for update;
  if not found or q.target=actor or (p_action='cancel' and q.requested_by<>actor) or (p_action='apply' and q.requested_by=actor) then raise insufficient_privilege;end if;
  select * into o from hq_staff_access.outcome where request_id=p_id;
  if found then
- if o.actor=actor and o.action=case when p_action='apply' then 'applied' else 'cancelled' end then return o.action;end if;
+ if o.actor=actor and o.action=(case when p_action='apply' then 'applied' else 'cancelled' end) then return o.action;end if;
  raise exception 'Request already resolved';end if;
  if p_action='cancel' then insert into hq_staff_access.outcome(request_id,actor,action) values(p_id,actor,'cancelled');return 'cancelled';end if;
  if q.expires_at<=now() or not exists(select 1 from public.staff_roles a join auth.users u on u.id=a.user_id where a.user_id=q.requested_by and a.role='executive' and u.email_confirmed_at is not null) then raise exception 'Authorization no longer current';end if;
