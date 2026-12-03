@@ -304,3 +304,6 @@ Budget adjustment acceptance: HQ and all three department rollback-only tests pa
 
 ## 2026-12-04 · Slice 8D
 Added reviewed physical wholesale replacement, including partial inspection, exact same-subject linked replacements, unchanged original commitment and completion with historical rejected deliveries. Manga and Merch populated rollback-only tests passed. Corrected unit-price fixture in Merch. Added pending replacement linkage and fulfillment counts. No real stock, authorization or payment persisted.
+
+## 2026-12-04 · Slice 8E
+Added narrow partial wholesale closure workflow with supplier consent, independent review, central exact Owner decision, execution evidence and immutable original reserve. No actual legal agreement or financial approval created.

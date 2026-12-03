@@ -50,3 +50,6 @@ HQ signed Owner budget adjustment workflow for all three departments; exact curr
 
 ## Slice 8D — reviewed wholesale delivery replacement
 Manga print and Merchandise support exact no-extra-charge replacement remedy under the original executed agreement with independent rights/finance/acceptance review. Original quantity/financial caps, disposition evidence, immutable delivery chain, stock gates, and completion remain. Populated rollback-only tests passed both departments including successive rejection and final reconciliation; UI shows accepted, awaiting inspection and outstanding counts. No new accounts or real business records. Anime and manufacturing replacement, signed-contract short close, material amendment and exceptional refunds remain open.
+
+## Slice 8E — narrow partial wholesale closure
+Supplier conditional consent, exact independent local review, signed Owner authorization, verified external bilateral amendment before partial closure. Original commitment and reserve retained. Manga and Merch nonexclusive wholesale only; full testing and release checks tracked separately. Other executed-contract amendments remain open.
