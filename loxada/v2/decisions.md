@@ -44,3 +44,6 @@ These are the selected V2 business rules for this specification. They apply to a
 ## 2026-12-03 · Account creation and release standard
 
 Public account entry uses the label **Create account** in all department portals. HQ/staff have no public registration. Anime Prime Producer is invitation-only: no direct signup or subscriber-initiated application; existing accounts are preserved for review and all invitation, qualification, rights, and financial checks remain. Licensor remains publicly applicable. Completed and verified updates are released from `second` to the existing production Vercel project; verify commit, readiness and canonical production domain. Preview alone does not count as release.
+
+## 2026-12-04 · Small-team authorization clarification
+One work identity per named staff member within its existing system boundary; compatible duties may coexist on that identity. Routine financial commitments require two independent staff actors, not four; review evidence remains separate by function. Owner decisions remain separate and explicitly verified; no spending/refund thresholds changed. Separate payment execution and independent reconciliation. See [small-team authority](../architecture/small-team-authority.md).

@@ -278,3 +278,6 @@ Anime and Merchandise commercial workspaces connect current supplier offers to b
 
 ## 2026-12-04 · Slice 6B
 Manga digital payout controls now use released statements and cumulative prior confirmed payments. Named distinct actors, exact digest, one unresolved request and unique external payment reference. Supplier-only payment history. Corrected two SQL alias ambiguities and reran rollback-only and unauthorized access checks. No actual payout or delegation. Remaining central Owner, printed-book procurement, contract corrections, actual authority/evidence and full acceptance remain explicit.
+
+## 2026-12-04 · Small-team redesign
+Replaced excessive distinct-person constraints with transaction-level segregation. Compatible scoped functions can share an existing account; independent routine approval and separate payment execution/reconciliation remain required. No new account types or permanent grants. Preserved Owner authority and existing limits. Updated department migrations and UIs; documented acceptance gaps.

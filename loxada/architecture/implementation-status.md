@@ -26,3 +26,6 @@ Anime and Merchandise now have connected budget-backed contract, delivery, accep
 
 ## Slice 6B — Manga digital payout control
 Prepared exact cumulative released balance, independent payout authority and independent confirmed external payment/cancellation evidence, supplier-only history and delegation revocation. No automatic disbursement. Actual named roles, real statements, provider reconciliation, positive acceptance, older opening balances, partial/late transfers and print procurement remain pending. See commercial-lifecycle.md.
+
+## Slice 6C — small-team authority correction
+Supersedes earlier four-person routine commitment and three-person payout staffing constraints. Anime/Merch allow independent reviewer to record rights, finance and routine authorization under separate scopes; preserve distinct Owner escalation, budget and current evidence. All departments separate external execution evidence from independent reconciliation. Two existing admins can operate routine flows when delegated; no new accounts or grants. DB migration and access checks passed; positive populated workflow and authenticated browser acceptance not yet verified. Central Owner transport and remaining business features still open. See small-team-authority.md.
