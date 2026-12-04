@@ -31,6 +31,8 @@ function sql(query){
 }
 const guard=dept==="hq"?"(select count(*) from public.staff_roles)+(select count(*) from hq_warehouse.department_batch)+(select count(*) from hq_warehouse.reading_batch)":"(select count(*) from public.staff_roles)+(select count(*) from public.portal_accounts)+(select count(*) from public.supplier_relationships)+"+({manga:"(select count(*) from book_sales.orders)",anime:"(select count(*) from anime_billing.purchases)",merch:"(select count(*) from merch_orders.orders)"})[dept];
 if(sql("select (select count(*) from auth.users)+"+guard+";")!=="0")fail("Target is not empty. Use a new isolated database, never erase existing data.");
+// No cloned background task may contact a live project during a simulation.
+if(sql("select to_regclass('cron.job') is not null;")==="t"&&sql("select count(*) from cron.job where active;")!=="0")fail("Disable all scheduled jobs in the isolated demo database before loading data.");
 const script=readFileSync(dept==="hq"?join(repo,"loxada","demo","scenario.rollback.sql"):join(repo,"demo","scenario.rollback.sql"),"utf8");
 let packetSetting="";
 if(dept==="hq"){
@@ -62,7 +64,7 @@ try{
   if(login.user?.id!==user.id||!login.access_token)fail("Password sign-in verification failed.");
  }
  if(sql("select count(*) from auth.users where raw_app_meta_data->>'loxada_demo'='true';")!==String(names.length))fail("Auth and SQL targets do not match.");
- const seeded=script.replace(/\bbegin;\s*/i,"begin;\nset local loxada.demo.persist='on';\n").replace(/\brollback;\s*$/i,"commit;\n");
+ const seeded=script.replace(/\bbegin;\s*/i,"begin;\nset local loxada.demo.persist='on';\n"+packetSetting).replace(/\brollback;\s*$/i,"commit;\n");
  sql(seeded);
  if(dept!=="hq"){
   const packetText=sql("select coalesce(jsonb_agg(department_transport.finance_month_candidate(m::date,1,statement_timestamp()) order by m),'[]'::jsonb) from generate_series(date_trunc('month',now() at time zone 'Asia/Manila')-interval '6 months',date_trunc('month',now() at time zone 'Asia/Manila')-interval '1 month',interval '1 month') m;");
