@@ -336,3 +336,6 @@ Added central customer support queue for requests, resolved history and actual p
 
 ## 2026-12-04 · Slice 10C — routine duplicate-charge review
 Added existing-staff payment proposal and independent finance review for exact full routine duplicate charge within PHP 2,000 cap; service-only confirmation bound to exact reviewed decision and evidence. Support queue status and review forms implemented. Pre-apply regression passed and migration succeeded; live empty counts and access checks passed. Post-apply regression call blocked and remains unverified. No real refund or authority created. Broader customer remedies and external provider/browser acceptance remain open.
+
+## 2026-12-05 · Slice 10D — Anime subscriber remedies
+Connected existing plan refund request and billing evidence to independent routine proposal/review queue. Exact future unused and duplicate PHP 200 cases, entitlement update only on approved unused future, active service unaffected; no new payment action. Pre/post rollback scenario passed after correcting fixture SQL alias, migration installed and live empty counts/access checks passed. Real provider, browser and exceptional cases outstanding. No new grants or persistent test records.
