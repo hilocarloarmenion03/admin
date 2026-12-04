@@ -23,7 +23,7 @@ export function monthsBetween(from: string, to: string) {
 }
 
 export function readingIndex(rows: ReadingRow[]) {
- const index=partitionRows(rows,r=>r.month,r=>typeof r.work_id==="string"&&r.work_id.trim().length>0&&r.work_id.length<=160?r.work_id:null,r=>r.work_id!==null&&r.work_id!==undefined,true);
+ const index=partitionRows(rows,r=>r.month,r=>typeof r.work_id==="string"&&r.work_id.trim().length>0&&r.work_id.length<=160?r.work_id:null,r=>[r.work_id,r.read_starts,r.read_completions,r.title_distinct_readers].some(v=>v!==null&&v!==undefined),true);
  return new Map([...index].map(([month,p])=>[month.slice(0,7),{...p,works:p.facts}] as const));
 }
 export function readingValue(index: ReturnType<typeof readingIndex>, months: string[], works: string[], measure: Measure) {
@@ -54,4 +54,16 @@ export function readingValue(index: ReturnType<typeof readingIndex>, months: str
   return (tenths/BigInt(10))+"."+(tenths%BigInt(10))+"%";
  }
  return total.toLocaleString("en-PH");
+}
+
+export function readingHistory(rows:ReadingRow[],months:string[]){
+ const index=readingIndex(rows);
+ return months.map(month=>{
+  const part=index.get(month.slice(0,7));
+  if(!part||part.coverage==="invalid"||part.coverage==="withheld")return {month,value:null};
+  if(part.coverage==="no_data")return {month,value:0};
+  let sum=BigInt(0);
+  for(const row of part.works.values()){const n=integer(row.read_starts);if(n===null||n<BigInt(0))return {month,value:null};sum+=n;}
+  return {month,value:sum<=BigInt(Number.MAX_SAFE_INTEGER)?Number(sum):null};
+ });
 }
