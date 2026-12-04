@@ -333,3 +333,6 @@ Reviewed remaining implementation tracker and existing commercial controls. Port
 
 ## 2026-12-04 · Slice 10B — Merchandise order support
 Added central customer support queue for requests, resolved history and actual payment exceptions, linked to existing orders and fulfillment. Implemented narrowly scoped closure of partial item cancellation with confirmed exact refund and warehouse evidence; no new refund authority, no stock/cash mutation. Populated rollback fixtures passed pre/post migration; live orders/requests/refunds/resolutions zero; anonymous/direct access denied. Saved test and local source contract. Broader remedy/refund authorization, provider and signed-in acceptance remain open.
+
+## 2026-12-04 · Slice 10C — routine duplicate-charge review
+Added existing-staff payment proposal and independent finance review for exact full routine duplicate charge within PHP 2,000 cap; service-only confirmation bound to exact reviewed decision and evidence. Support queue status and review forms implemented. Pre-apply regression passed and migration succeeded; live empty counts and access checks passed. Post-apply regression call blocked and remains unverified. No real refund or authority created. Broader customer remedies and external provider/browser acceptance remain open.
