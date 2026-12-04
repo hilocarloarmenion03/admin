@@ -354,3 +354,6 @@ Verified previous HQ production READY. Applied custom BI skill; inspected actual
 
 ## 2026-12-05 · Slice 11B — coherent demo source data
 Built Harbor Tales linked source scenarios in Manga, Anime and Merch, guarded local/dedicated project Auth seed loader and HQ importer. All three rollback tests passed with 75 historical purchases/paid periods each and 6 monthly source candidates; captured 18 exact source packets and verified HQ stage/publish/report equality and technical-role denial in rollback. No persistent production records or accounts. Hosted branch creation requires cost approval ($0.01344/hour each); no branch created. Final pre-provisioned mapping test call blocked, so persistent Auth/loader/browser acceptance remains unverified. Demo setup guide records data, limits, costs and isolated deployment rules.
+
+## 2026-12-05 · Slice 11C — local intelligence source repair
+Restored missing Anime/Merch closed-month RPCs and added Manga delivered-unit intelligence. All three use current exact approved release and distinct unavailable states. Three populated pre/post rollback regressions passed; no persistent approvals, anonymous RPC denied. UI/model/test build updates committed. Real login/demo installation and financial approval/actual data remain open. No hosted branch costs incurred.
