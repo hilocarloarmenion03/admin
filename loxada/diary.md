@@ -357,3 +357,6 @@ Built Harbor Tales linked source scenarios in Manga, Anime and Merch, guarded lo
 
 ## 2026-12-05 · Slice 11C — local intelligence source repair
 Restored missing Anime/Merch closed-month RPCs and added Manga delivered-unit intelligence. All three use current exact approved release and distinct unavailable states. Three populated pre/post rollback regressions passed; no persistent approvals, anonymous RPC denied. UI/model/test build updates committed. Real login/demo installation and financial approval/actual data remain open. No hosted branch costs incurred.
+
+## 2026-12-05 · Slice 11D — departmental financial OLAP
+Verified prior department production. Added approved local financial cube source and explorers in all three systems, exact monetary semantics, coverage, member/format slice/dice, calendar rollup/drill and pivot; no new report facts or approvals. All three populated pre/post regressions passed. Live approvals zero, anon denied. Added six model regressions per department. Builds initiated. Persistent demo accounts, real report release, signed-in browser and scale tests outstanding. No paid infrastructure or actual transactions.
