@@ -16,7 +16,7 @@ function prepare(props:Props) {
   if(props.subject==="reading"){
     const index=readingIndex(props.rows);
     return {
-      records:props.rows.map(r=>({...r,period:r.month})),
+      records:[...index].map(([month,p])=>({period:month+"-01",coverage:p.coverage,revision:p.revision,through_time:p.through_time})),
       members:[...new Set(props.rows.flatMap(r=>r.work_id ? [r.work_id] : []))].sort(),locations:[] as string[],
       value:(days:string[],members:string[],_locations:string[],metric:string)=>readingValue(index,days.map(d=>d.slice(0,7)),members,metric as ReadingMeasure)
     };
@@ -24,7 +24,7 @@ function prepare(props:Props) {
   const index=factIndex(props.rows,props.subject);
   const format=props.subject==="books";
   return {
-    records:props.rows,members:[...new Set(props.rows.flatMap(r=>memberKey(props.subject,r)||[]))].sort(),
+    records:[...index].map(([period,p])=>({period,coverage:p.coverage,revision:p.revision,through_time:p.through_time})),members:[...new Set(props.rows.flatMap(r=>memberKey(props.subject,r)||[]))].sort(),
     locations:[...new Set(props.rows.flatMap(r=>(format?r.format:r.warehouse_id)||[]))].sort(),
     value:(days:string[],members:string[],locations:string[],metric:string)=>displayValue(index,props.subject,days,members,locations,metric as Measure)
   };
@@ -54,13 +54,13 @@ export default function Explorer(props:Props){
   const [compare,setCompare]=useState("");
   const [pending,transition]=useTransition();
   const focus=path[path.length-1];
-  const valid=Boolean(from&&to&&from>=first&&to<=last&&from<=to);
+  const valid=Boolean(first&&last&&from&&to&&from>=first&&to<=last&&from<=to);
   const days=valid?calendarPeriods(from,to,!stock).filter(d=>!focus || groupKey(d,focus.level)===focus.key):[];
   const groups=new Map<string,string[]>();
   for(const day of days){const key=groupKey(day,depth);const group=groups.get(key)??[];group.push(day);groups.set(key,group);}
   const periods=[...groups.keys()], shown=members.length?members:source.members;
   const measureName=names[metric as keyof typeof names];
-  const showDate=(d:string)=>stock?d:d.slice(0,7);
+  const showDate=(d:string|undefined)=>!d?"":stock?d:d.slice(0,7);
   const inputDate=(d:string)=>stock||!d?d:d+"-01";
   const read=(dates:string[],who:string[])=>source.value(dates,who,locations,metric);
   const choose=(i:number)=>transition(()=>{
@@ -121,7 +121,7 @@ export default function Explorer(props:Props){
       </table></div></details></>}
     <details className={styles.coverage}><summary>Publication coverage</summary>
       <p>{stock?"Balances use the last selected Manila day.":subject==="subscriptions"?"Month-end active plans use the closing month. Revenue follows earned service.":subject==="books"?"Book revenue follows delivered access or goods. Approved credits and confirmed refunds use separate dates.":subject==="sales"?"Net sales follow verified delivery and effective credits. Missing matched costs also make gross profit unavailable.":"Distinct people can be counted for one title and month."}</p>
-      <ul>{days.map(d=>{const r=manifests.get(d);return <li key={d}>{showDate(d)} · {r?(r.coverage==="released"?"Published":r.coverage==="withheld"?"Withheld":"Verified empty")+" · Revision "+r.revision+" · Source through "+r.through_time:"Unavailable"}</li>;})}</ul>
+      <ul>{days.map(d=>{const r=manifests.get(d);return <li key={d}>{showDate(d)} · {r?(r.coverage==="released"?"Published":r.coverage==="withheld"?"Withheld":r.coverage==="no_data"?"Verified empty":"Inconsistent publication — unavailable")+" · Revision "+r.revision+" · Source through "+r.through_time:"Unavailable"}</li>;})}</ul>
     </details>
   </section>;
 }
