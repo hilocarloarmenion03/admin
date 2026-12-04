@@ -52,7 +52,7 @@ export function calendarPeriods(from: string, through: string, monthly: boolean)
     dates.push(cursor.toISOString().slice(0,10));
     if (monthly) cursor.setUTCMonth(cursor.getUTCMonth()+1); else cursor.setUTCDate(cursor.getUTCDate()+1);
   }
-  return dates;
+  return dates.at(-1)===through?dates:[];
 }
 
 export function groupKey(day: string, depth: number) {
@@ -75,7 +75,7 @@ export function factIndex(rows: ReportRow[], subject: Subject) {
   if(subject==="books")return r.format==="digital"||r.format==="print"?JSON.stringify([key,r.format]):null;
   if(subject==="inventory")return validId(r.warehouse_id)?JSON.stringify([key,r.warehouse_id]):null;
   return JSON.stringify([key]);
- },r=>[r.volume_id,r.format,r.offer_id,r.title_id,r.sku_id,r.warehouse_id].some(v=>v!==null&&v!==undefined),subject!=="inventory");
+ },r=>[r.volume_id,r.format,r.offer_id,r.title_id,r.sku_id,r.warehouse_id,...measures[subject].filter(m=>m!=="completion_rate").map(m=>r[m as Quantity])].some(v=>v!==null&&v!==undefined),subject!=="inventory");
  return new Map([...index].map(([period,p])=>{
   const facts=new Map<string,ReportRow[]>();
   for(const row of p.facts.values()){
@@ -128,4 +128,18 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
     return (numerator<BigInt(0)?"−₱":"₱")+(amount/BigInt(100)).toLocaleString("en-PH")+"."+(amount%BigInt(100)).toString().padStart(2,"0");
   }
   return numerator.toLocaleString("en-PH");
+}
+
+export function monthlyHistory(rows:ReportRow[],subject:Exclude<Subject,"inventory">,metric:Quantity,months:string[]){
+ const index=factIndex(rows,subject);
+ return months.map(month=>{
+  const part=index.get(month);
+  if(!part||part.coverage==="invalid"||part.coverage==="withheld")return {month,value:null};
+  if(part.coverage==="no_data")return {month,value:0};
+  let sum=BigInt(0);
+  for(const group of part.facts.values())for(const row of group){
+   const n=integer(row[metric]);if(n===null||n<BigInt(0))return {month,value:null};sum+=n;
+  }
+  return {month,value:sum<=BigInt(Number.MAX_SAFE_INTEGER)?Number(sum):null};
+ });
 }
