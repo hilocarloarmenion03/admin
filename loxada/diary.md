@@ -339,3 +339,6 @@ Added existing-staff payment proposal and independent finance review for exact f
 
 ## 2026-12-05 · Slice 10D — Anime subscriber remedies
 Connected existing plan refund request and billing evidence to independent routine proposal/review queue. Exact future unused and duplicate PHP 200 cases, entitlement update only on approved unused future, active service unaffected; no new payment action. Pre/post rollback scenario passed after correcting fixture SQL alias, migration installed and live empty counts/access checks passed. Real provider, browser and exceptional cases outstanding. No new grants or persistent test records.
+
+## 2026-12-05 · Slice 10E — Manga purchase support
+Verified 10D Anime and HQ production READY. Added owned purchase support pages, staff response and reader-confirmed closure, missing payment reports without false entitlement; exact routine duplicate refund review and ledger gate with receipt linkage. Preserved original digital access/earned sale. Corrected fixture enum and transaction-start refund evidence timestamp guard. Populated pre/post migration regression passed, live empty counts and access checks passed. No real refund or permanent fixture. Rights restoration/full digital refund/royalty credit, physical remedies, real provider/browser acceptance still pending.
