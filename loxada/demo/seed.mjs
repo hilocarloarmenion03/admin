@@ -7,7 +7,7 @@ import {randomBytes} from "node:crypto";
 import {spawnSync} from "node:child_process";
 const live=new Set(["zbntqxyjyhnwknjfgucm","tmqtsurxfkbftnijxxot","brwxzsvecdlmnyxpvxdn","tfxsrvmawifmymdhxltw"]);
 const roles={manga:["customer","admin","finance","supplier","second-reader"],anime:["customer","admin","finance","supplier"],merch:["customer","admin","finance","supplier"],hq:["executive","technical"]};
-const [dept,repo]=process.argv.slice(2);
+const [dept,repo,...packetFiles]=process.argv.slice(2);
 function fail(msg){throw new Error(msg);}
 if(!Object.hasOwn(roles,dept)||!repo)fail("Specify department and repository directory.");
 const ref=process.env.DEMO_PROJECT_REF;
@@ -31,7 +31,15 @@ function sql(query){
 }
 const guard=dept==="hq"?"(select count(*) from public.staff_roles)+(select count(*) from hq_warehouse.department_batch)+(select count(*) from hq_warehouse.reading_batch)":"(select count(*) from public.staff_roles)+(select count(*) from public.portal_accounts)+(select count(*) from public.supplier_relationships)+"+({manga:"(select count(*) from book_sales.orders)",anime:"(select count(*) from anime_billing.purchases)",merch:"(select count(*) from merch_orders.orders)"})[dept];
 if(sql("select (select count(*) from auth.users)+"+guard+";")!=="0")fail("Target is not empty. Use a new isolated database, never erase existing data.");
-const script=readFileSync(join(repo,"demo","scenario.rollback.sql"),"utf8");
+const script=readFileSync(dept==="hq"?join(repo,"loxada","demo","scenario.rollback.sql"):join(repo,"demo","scenario.rollback.sql"),"utf8");
+let packetSetting="";
+if(dept==="hq"){
+ if(packetFiles.length!==3)fail("HQ requires the three isolated source finance packet files.");
+ const files=packetFiles.map(p=>JSON.parse(readFileSync(p,"utf8")));
+ if(files.some(f=>f.demo!==true||!["manga","anime","merch"].includes(f.department)||!f.project||live.has(f.project)||!Array.isArray(f.packets)||f.packets.length!==6)||new Set(files.map(f=>f.department)).size!==3)fail("Invalid or non-demo source packet files.");
+ const packets=files.flatMap(f=>f.packets);
+ packetSetting="set local standard_conforming_strings=on;\nset local loxada.demo.packets=\'"+JSON.stringify(packets).replaceAll("\'","\'\'")+"\';\n";
+}
 if(!/\brollback;\s*$/i.test(script)||!script.includes("loxada.demo.persist"))fail("Expected reviewed rollback scenario.");
 const names=[...roles[dept],...(dept==="hq"?[]:Array.from({length:15},(_,i)=>"history-"+String(i+1).padStart(2,"0")))];
 const accounts=[];
@@ -60,7 +68,7 @@ try{
   const packetText=sql("select coalesce(jsonb_agg(department_transport.finance_month_candidate(m::date,1,statement_timestamp()) order by m),'[]'::jsonb) from generate_series(date_trunc('month',now() at time zone 'Asia/Manila')-interval '6 months',date_trunc('month',now() at time zone 'Asia/Manila')-interval '1 month',interval '1 month') m;");
   const packets=JSON.parse(packetText);
   if(packets.length!==6||packets.some(p=>p?.coverage!=="released"))fail("Seed committed, but source report extraction needs review.");
-  writeFileSync(join(credentialDir,dept+"-finance-packets.json"),JSON.stringify(packets,null,2),{mode:0o600});
+  writeFileSync(join(credentialDir,dept+"-finance-packets.json"),JSON.stringify({demo:true,department:dept,project:ref,packets},null,2),{mode:0o600});
  }
  console.log("Isolated "+dept+" seeded; verified password sign-in for "+accounts.length+" accounts. Private files: "+credentialDir);
 }catch(e){
