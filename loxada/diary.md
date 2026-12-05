@@ -406,3 +406,6 @@ User explicitly chose existing production databases/sites for school-only test m
 
 ## 2026-12-05 · Xendit credentials installed
 User authorized credentials; set seven sensitive production variables across four Vercel projects, no secret persisted in repository. Redeployed exact release commits with new environment. All 32 mocked tests pass; HQ/Manga/Anime READY and aliases verified; Merch still building at initial check. Remaining Xendit dashboard Payment Requests v3 – Payment Status URL registration, actual sandbox transaction/ledger verification. Direct API unavailable from agent runtime; no provider call or charge created. [Setup](architecture/xendit-test-checkout.md).
+
+## 2026-12-05 · Dashboard callback compatibility
+User's Xendit dashboard reached HQ with authenticated sample Indonesian IDR card payment (HTTP 422 unrelated_reference). Narrow school-only acknowledgement implemented for authenticated out-of-scope PAY/ID/IDR/CARDS/SUCCEEDED events with no LOXADA prefix. No ledger or downstream forwarding; malformed LOXADA references and unauthorized requests still rejected. HQ code fa37065, regression tests a427983; preview READY with 6/6 routing tests. Exact production redeployment dpl_G42uBXfYjJKgoWMbbhPoD37BWjej initiated. Dashboard retest and actual sandbox transaction still required. No secret values stored here.
