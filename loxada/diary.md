@@ -366,3 +366,6 @@ Verified 11D Merch READY. Replaced redirect-only admin homes with distinct depar
 
 ## 2026-12-05 · Slices 12B–12D — customer, supplier and HQ overview
 Built ownership-scoped supplier and customer home summaries across all three departments, direct navigation and dual-role route. All combined populated pre/post rollback tests passed; fixed test fixture automatic account trigger, no persistent records. Production READY Manga ee31e39, Anime 163a681, Merch d113df6. Refined HQ executive decision/coverage and technical staff/sync overview using existing authorized RPCs; added overview regressions to build. No new accounts, payments, or approval. Browser and demo installation still pending.
+
+## 2026-12-05 · Slice 13A — route acceptance and identity consistency
+HQ previous deployment verified READY. Pre-change 20/20 anonymous live checks; consolidated department identity routing to fail closed on staff/relationship errors and mismatches, hardened invitation guard. Four route regressions per department, new exact production READY Manga b1cd561, Anime 0c970ab, Merch 7e13c7f. Post-change 18/18 checks. Added read-only acceptance harness with supplied-identity browser matrix, not yet executed signed-in. No permanent accounts or business records, no migration. Remaining durable demo and authenticated verification.
