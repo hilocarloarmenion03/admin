@@ -380,3 +380,6 @@ Connected full unshipped cancellation and full inspected unused return to reader
 Verified Manga 13C production READY. Added exact full cancellation workflow including original shipping, independent finance review and confirmed cash receipt, buyer history derived from receipt; no extra stock or sales credit. Existing partial cancellation, return credit, duplicate refund tests passed after migration. Live counts zero, direct receipt and anonymous proposal denied. Merch production build initiated af5588b. Remaining broad exceptions and authenticated demonstration/provider acceptance.
 
 13D release verification: exact Merch production af5588b3d6517a046552a20f13c772edc5f0e594 / dpl_BidqxTcLN4hKoxD865SVQbL5DXPA READY; merch-three-fawn.vercel.app canonical alias assigned, aliasError null. Build completed successfully.
+
+## 2026-12-05 · Slice 13E — exceptional payment intake
+Added local exception source and independent payment/finance assessment, exact UTC fingerprint and history, reconciliation-first uncertainty gate. All three pretests passed and migrations installed. Manga/Anime posttests passed; Merch populated posttest blocked by safety check, not retried. Manga/Anime builds initiated; Merch UI committed but production promotion held. No authorization or actual refunds. Central Owner integration and launch acceptance remain.
