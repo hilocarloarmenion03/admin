@@ -360,3 +360,6 @@ Restored missing Anime/Merch closed-month RPCs and added Manga delivered-unit in
 
 ## 2026-12-05 · Slice 11D — departmental financial OLAP
 Verified prior department production. Added approved local financial cube source and explorers in all three systems, exact monetary semantics, coverage, member/format slice/dice, calendar rollup/drill and pivot; no new report facts or approvals. All three populated pre/post regressions passed. Live approvals zero, anon denied. Added six model regressions per department. Builds initiated. Persistent demo accounts, real report release, signed-in browser and scale tests outstanding. No paid infrastructure or actual transactions.
+
+## 2026-12-05 · Slice 12A — operational administrator landing screens
+Verified 11D Merch READY. Replaced redirect-only admin homes with distinct department workdesks driven by exact operational queue counts, reused existing settlement/rights classifications, restored navigation. Populated pre/post rollback tests passed all departments; anonymous execution denied, no new accounts or transactions. Builds initiated; customer/supplier/HQ UX, actual demo sign-in and browser/performance verification pending.
