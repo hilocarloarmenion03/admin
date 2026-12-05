@@ -369,3 +369,6 @@ Built ownership-scoped supplier and customer home summaries across all three dep
 
 ## 2026-12-05 · Slice 13A — route acceptance and identity consistency
 HQ previous deployment verified READY. Pre-change 20/20 anonymous live checks; consolidated department identity routing to fail closed on staff/relationship errors and mismatches, hardened invitation guard. Four route regressions per department, new exact production READY Manga b1cd561, Anime 0c970ab, Merch 7e13c7f. Post-change 18/18 checks. Added read-only acceptance harness with supplied-identity browser matrix, not yet executed signed-in. No permanent accounts or business records, no migration. Remaining durable demo and authenticated verification.
+
+## 2026-12-05 · Slice 13B — Merchandise return sales-credit linkage
+Closed exact inspected-return net sales credit atomically with confirmed gross cash refund, deterministic linked receipt and existing request resolution. Conflicting prior credits require reconciliation. No stock or provider transfer created. Populated pre/post tests and prior return/customer overview post-regressions passed, live credits/receipts zero. Merch exact production READY 73a56f8, UI exposes amount and linked evidence. Manga print remedy gap reviewed but not implemented. Remaining real demo sign-ins, payment/media, authenticated browser and company simulation.
