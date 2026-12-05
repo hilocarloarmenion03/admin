@@ -363,3 +363,6 @@ Verified prior department production. Added approved local financial cube source
 
 ## 2026-12-05 · Slice 12A — operational administrator landing screens
 Verified 11D Merch READY. Replaced redirect-only admin homes with distinct department workdesks driven by exact operational queue counts, reused existing settlement/rights classifications, restored navigation. Populated pre/post rollback tests passed all departments; anonymous execution denied, no new accounts or transactions. Builds initiated; customer/supplier/HQ UX, actual demo sign-in and browser/performance verification pending.
+
+## 2026-12-05 · Slices 12B–12D — customer, supplier and HQ overview
+Built ownership-scoped supplier and customer home summaries across all three departments, direct navigation and dual-role route. All combined populated pre/post rollback tests passed; fixed test fixture automatic account trigger, no persistent records. Production READY Manga ee31e39, Anime 163a681, Merch d113df6. Refined HQ executive decision/coverage and technical staff/sync overview using existing authorized RPCs; added overview regressions to build. No new accounts, payments, or approval. Browser and demo installation still pending.
