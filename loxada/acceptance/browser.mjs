@@ -23,15 +23,29 @@ try{
    await page.getByRole("button",{name:"Sign in",exact:true}).click();
    await page.waitForURL(u=>u.origin===system.base&&u.pathname===role.home,{timeout:30000});
    results.push({identity:label,route:"sign-in",pass:true});
-   for(const width of [320,768,1440]){
-    await page.setViewportSize({width,height:900});
+   for(const [width,height] of [[320,720],[390,844],[768,1024],[1024,768],[1440,900],[844,390]]){
+    await page.setViewportSize({width,height});
     for(const path of role.pages){
      try{
       const res=await page.goto(system.base+path,{waitUntil:"domcontentloaded"});
       await page.locator("h1").first().waitFor({state:"visible"});
       const u=new URL(page.url());
+      await page.evaluate(()=>document.fonts.ready);
       const scroll=await page.evaluate(()=>Math.max(document.documentElement.scrollWidth,document.body.scrollWidth)-window.innerWidth);
-      results.push({identity:label,width,route:path,pass:!!res?.ok()&&u.origin===system.base&&u.pathname===path&&scroll<=2,overflow:Math.max(0,scroll)});
+      const primary = a.system==="hq"?".hq-rev-nav":a.role==="dept_admin"?({manga:".ink-rev-nav",anime:".an-studio-nav",merch:".store-operations-nav"}[a.system]):["reader","subscriber","buyer"].includes(a.role)?({manga:".reader-navigation",anime:".anime-customer-nav",merch:".retail-shop .sp-nav"}[a.system]):null;
+      let navOk=true,smallTargets=0,crossRole=false;
+      if(primary){
+       const nav=page.locator(primary).first();
+       const mustShow=a.system==="hq"||a.role==="dept_admin"||path==="/portal"||(a.role==="reader"&&["/portal/library","/portal/orders"].includes(path))||(a.role==="subscriber"&&path==="/portal/plan")||(a.role==="buyer"&&path==="/portal/bag");
+       if(mustShow){
+        navOk=await nav.isVisible();
+        if(navOk){
+         const check=await nav.evaluate(el=>{const links=[...el.querySelectorAll(":scope > a,:scope > details > summary")].filter(x=>x.getClientRects().length);return {count:links.length,small:links.filter(x=>{const r=x.getBoundingClientRect();return r.height<43||r.width<24}).length,cross:links.some(x=>/supplier workspace/i.test(x.textContent??""))};});
+         navOk=check.count>0;smallTargets=check.small;crossRole=["reader","subscriber","buyer"].includes(a.role)&&check.cross;
+        }
+       }
+      }
+      results.push({identity:label,width,height,route:path,pass:!!res?.ok()&&u.origin===system.base&&u.pathname===path&&scroll<=2&&navOk&&smallTargets===0&&!crossRole,overflow:Math.max(0,scroll),navOk,smallTargets,crossRole});
      }catch{results.push({identity:label,width,route:path,pass:false});}
     }
    }
