@@ -31,7 +31,15 @@ export async function POST(request:Request){
  const ref=event.data?.reference_id,id=event.data?.payment_id;
  if(typeof ref!=="string"||typeof id!=="string"||!payment.test(id))return Response.json({status:"invalid_event"},{status:422});
  const match=reference.exec(ref);
- if(!match)return Response.json({status:"unrelated_reference"},{status:422});
+ if(!match){
+  // Only an authenticated, out-of-scope Indonesian card sample can be acknowledged
+  // in school mode. It never reaches the department ledger or changes any order.
+  const d=event.data;
+  if(school && !ref.startsWith("loxada-") && d.type==="PAY" && d.country==="ID" && d.currency==="IDR" && d.channel_code==="CARDS" && d.status==="SUCCEEDED"){
+   return Response.json({status:"ignored_unsupported_channel"});
+  }
+  return Response.json({status:"unrelated_reference"},{status:422});
+ }
  const dept=match[1] as keyof typeof targets;
  const url=target(process.env[targets[dept]],dept,school);
  if(!url)return Response.json({status:"route_unavailable"},{status:503});
