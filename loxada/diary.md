@@ -375,3 +375,6 @@ Closed exact inspected-return net sales credit atomically with confirmed gross c
 
 ## 2026-12-05 · Slice 13C — printed-book remedies
 Connected full unshipped cancellation and full inspected unused return to reader support, stock, independent finance, confirmed cash refund, exact net sales credit and receipt. Pre/post populated rollback and earlier digital/support tests passed, live counts zero and direct/anonymous gates verified. Manga production build initiated 08badb1. Scope intentionally routine full orders, not broader exceptions or real provider/browser. No new accounts or authority grants.
+
+## 2026-12-05 · Slice 13D — Merchandise complete unshipped order refund
+Verified Manga 13C production READY. Added exact full cancellation workflow including original shipping, independent finance review and confirmed cash receipt, buyer history derived from receipt; no extra stock or sales credit. Existing partial cancellation, return credit, duplicate refund tests passed after migration. Live counts zero, direct receipt and anonymous proposal denied. Merch production build initiated af5588b. Remaining broad exceptions and authenticated demonstration/provider acceptance.
