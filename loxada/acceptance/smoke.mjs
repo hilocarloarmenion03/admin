@@ -2,9 +2,9 @@
 // No credentials, cookies, writes, or email delivery.
 const systems=[
  {name:"HQ",base:"https://admin-nu-rose.vercel.app",entry:"/login",roles:null,protected:["/executive","/admin","/executive/financial-decisions","/admin/permissions"]},
- {name:"Manga",base:"https://mangalightnovel-da1l.vercel.app",entry:"/register",roles:["reader","creator","publisher"],protected:["/admin","/portal","/portal/supplier/overview","/portal/orders"]},
- {name:"Anime",base:"https://anime-rust-zeta.vercel.app",entry:"/register",roles:["subscriber","licensor"],protected:["/admin","/portal","/portal/supplier/overview","/portal/plan"]},
- {name:"Merch",base:"https://merch-three-fawn.vercel.app",entry:"/register",roles:["buyer","wholesaler","manufacturer"],protected:["/admin","/portal","/portal/supplier/overview","/portal/orders"]}
+ {name:"Manga",base:"https://mangalightnovel-da1l.vercel.app",entry:"/register",roles:["reader","creator","publisher"],protected:["/admin","/portal","/portal/supplier/overview","/portal/orders","/invitation"]},
+ {name:"Anime",base:"https://anime-rust-zeta.vercel.app",entry:"/register",roles:["subscriber","licensor"],protected:["/admin","/portal","/portal/supplier/overview","/portal/plan","/invitation"]},
+ {name:"Merch",base:"https://merch-three-fawn.vercel.app",entry:"/register",roles:["buyer","wholesaler","manufacturer"],protected:["/admin","/portal","/portal/supplier/overview","/portal/orders","/invitation"]}
 ];
 const results=[];
 for(const s of systems){
