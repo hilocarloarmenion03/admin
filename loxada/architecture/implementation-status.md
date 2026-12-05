@@ -141,3 +141,6 @@ Staged service-only current exact signed approval claim, unique source/dispatch 
 
 ## Xendit sandbox GCash checkout (staged)
 Alternative provider branch in all four repos; existing PayMongo retained. Provider-exclusive purchase claim and v3 GCash test adapter, centralized HQ callback and department re-verification, existing ledger integration, Merch approved provider-specific quote. Explicit preview/isolated DB guard. No test secret installed, schema migration or actual sandbox transaction; rollback fixtures not executed. Xendit refunds/payouts and mismatch reconciliation remain open. [Setup/contract](xendit-test-checkout.md).
+
+### Xendit automated verification — 2026-12-05
+28/28 mocked adapter/routing tests passed; four exact preview builds READY (HQ 4a1b16a, Manga c2daf1f, Anime c47a618, Merch d415906). Tests run actual application code with synthetic provider/DB mocks, not live sandbox or installed database. No separate Supabase test branches/projects yet, no secrets or money moved. Isolated database and provider acceptance required; start Anime, then Manga and Merch. [Evidence](xendit-test-checkout.md).
