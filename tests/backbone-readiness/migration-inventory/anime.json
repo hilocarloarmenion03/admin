@@ -1,0 +1,353 @@
+{
+  "repo": "hebratech01/anime",
+  "branch": "slice-anime-core-content",
+  "commit": "9528885450594726e2b32828c47e2dc26ab1cdfe",
+  "observed_date": "2026-12-05",
+  "installed_count": 56,
+  "repo_count": 57,
+  "exact_filename_matches": [
+    {
+      "version": "20261106124822",
+      "name": "staff_rbac_login_foundation_20261106"
+    },
+    {
+      "version": "20261107133925",
+      "name": "v1_portal_registration_onboarding"
+    },
+    {
+      "version": "20261107135335",
+      "name": "v1_supplier_application_resubmission"
+    },
+    {
+      "version": "20261108125615",
+      "name": "v1_department_account_management"
+    },
+    {
+      "version": "20261108152051",
+      "name": "supplier_relationships"
+    },
+    {
+      "version": "20261116090619",
+      "name": "supplier_conversation_realtime"
+    },
+    {
+      "version": "20261117051818",
+      "name": "department_account_cube"
+    },
+    {
+      "version": "20261120020952",
+      "name": "supplier_work_intake"
+    },
+    {
+      "version": "20261120033500",
+      "name": "customer_catalog"
+    },
+    {
+      "version": "20261126151323",
+      "name": "subscription_activity"
+    },
+    {
+      "version": "20261126204015",
+      "name": "protected_playback"
+    },
+    {
+      "version": "20261128095939",
+      "name": "viewing_monthly_release"
+    },
+    {
+      "version": "20261130040022",
+      "name": "subscriber_views"
+    },
+    {
+      "version": "20261130210040",
+      "name": "prepaid_billing"
+    },
+    {
+      "version": "20261130210159",
+      "name": "financial_export"
+    },
+    {
+      "version": "20261201075946",
+      "name": "public_offer_catalog"
+    },
+    {
+      "version": "20261201075954",
+      "name": "direct_supplier_applications"
+    },
+    {
+      "version": "20261201080414",
+      "name": "customer_supplier_application"
+    },
+    {
+      "version": "20261201080808",
+      "name": "existing_customer_supplier_invite"
+    },
+    {
+      "version": "20261202081051",
+      "name": "episode_publication"
+    },
+    {
+      "version": "20261202081112",
+      "name": "approved_project_briefs"
+    }
+  ],
+  "matching_names_different_version": [
+    {
+      "version": "20261128211238",
+      "name": "approved_transfer_endpoint",
+      "repo_files": [
+        "20261128120100_approved_transfer_endpoint.sql"
+      ]
+    },
+    {
+      "version": "20261130150500",
+      "name": "paymongo_checkout_bridge",
+      "repo_files": [
+        "20261130140000_paymongo_checkout_bridge.sql"
+      ]
+    },
+    {
+      "version": "20261203075835",
+      "name": "prime_producer_invite_only",
+      "repo_files": [
+        "20261203100000_prime_producer_invite_only.sql"
+      ]
+    },
+    {
+      "version": "20261203083424",
+      "name": "source_release_status",
+      "repo_files": [
+        "20261203110000_source_release_status.sql"
+      ]
+    },
+    {
+      "version": "20261203144517",
+      "name": "opportunity_source",
+      "repo_files": [
+        "20261203123000_opportunity_source.sql"
+      ]
+    },
+    {
+      "version": "20261203144522",
+      "name": "investigation_receipts",
+      "repo_files": [
+        "20261203123500_investigation_receipts.sql"
+      ]
+    },
+    {
+      "version": "20261203150848",
+      "name": "signed_source_exchange",
+      "repo_files": [
+        "20261203130000_signed_source_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203151831",
+      "name": "signed_investigation_exchange",
+      "repo_files": [
+        "20261203133000_signed_investigation_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203155048",
+      "name": "disclosure_review",
+      "repo_files": [
+        "20261203145000_disclosure_review.sql"
+      ]
+    },
+    {
+      "version": "20261203161829",
+      "name": "commercial_contracts",
+      "repo_files": [
+        "20261204010000_commercial_contracts.sql"
+      ]
+    },
+    {
+      "version": "20261203162058",
+      "name": "commercial_current_authority",
+      "repo_files": [
+        "20261204010100_commercial_current_authority.sql"
+      ]
+    },
+    {
+      "version": "20261203163709",
+      "name": "small_team_commercial",
+      "repo_files": [
+        "20261204020000_small_team_commercial.sql"
+      ]
+    },
+    {
+      "version": "20261203164254",
+      "name": "commitment_alias_fix",
+      "repo_files": [
+        "20261204020100_commitment_alias_fix.sql"
+      ]
+    },
+    {
+      "version": "20261203164453",
+      "name": "review_actor_fix",
+      "repo_files": [
+        "20261204020200_review_actor_fix.sql"
+      ]
+    },
+    {
+      "version": "20261203205425",
+      "name": "staff_authority_exchange",
+      "repo_files": [
+        "20261204030000_staff_authority_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203221047",
+      "name": "central_owner_finance",
+      "repo_files": [
+        "20261204040000_central_owner_finance.sql"
+      ]
+    },
+    {
+      "version": "20261203221833",
+      "name": "precontract_cancellation",
+      "repo_files": [
+        "20261204041000_precontract_cancellation.sql"
+      ]
+    },
+    {
+      "version": "20261203230751",
+      "name": "commercial_completion",
+      "repo_files": [
+        "20261204060000_commercial_completion.sql"
+      ]
+    },
+    {
+      "version": "20261203232313",
+      "name": "budget_adjustment",
+      "repo_files": [
+        "20261204070000_budget_adjustment.sql"
+      ]
+    },
+    {
+      "version": "20261204021152",
+      "name": "player_checkpoints",
+      "repo_files": [
+        "20261204100000_player_checkpoints.sql"
+      ]
+    },
+    {
+      "version": "20261204022926",
+      "name": "license_renewal",
+      "repo_files": [
+        "20261204110000_license_renewal.sql"
+      ]
+    },
+    {
+      "version": "20261204024144",
+      "name": "settlement_workspace",
+      "repo_files": [
+        "20261204120000_settlement_workspace.sql"
+      ]
+    },
+    {
+      "version": "20261204024829",
+      "name": "rights_monitoring",
+      "repo_files": [
+        "20261204130000_rights_monitoring.sql"
+      ]
+    },
+    {
+      "version": "20261204030114",
+      "name": "verified_viewing_intake",
+      "repo_files": [
+        "20261204140000_verified_viewing_intake.sql"
+      ]
+    },
+    {
+      "version": "20261204202000",
+      "name": "plan_refund_review",
+      "repo_files": [
+        "20261205010000_plan_refund_review.sql"
+      ]
+    },
+    {
+      "version": "20261204223653",
+      "name": "bi_approved_history",
+      "repo_files": [
+        "20261205060000_bi_approved_history.sql"
+      ]
+    },
+    {
+      "version": "20261204225532",
+      "name": "bi_finance_cube",
+      "repo_files": [
+        "20261205070000_bi_finance_cube.sql"
+      ]
+    },
+    {
+      "version": "20261205000303",
+      "name": "admin_overview",
+      "repo_files": [
+        "20261205080000_admin_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205001524",
+      "name": "supplier_overview",
+      "repo_files": [
+        "20261205090000_supplier_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205001905",
+      "name": "customer_overview",
+      "repo_files": [
+        "20261205100000_customer_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205030751",
+      "name": "refund_exception_intake",
+      "repo_files": [
+        "20261205140000_refund_exception_intake.sql"
+      ]
+    },
+    {
+      "version": "20261205060333",
+      "name": "xendit_test_checkout_bridge",
+      "repo_files": [
+        "20261205180000_xendit_test_checkout_bridge.sql"
+      ]
+    },
+    {
+      "version": "20261205110548",
+      "name": "anime_xendit_recovery_snapshot",
+      "repo_files": [
+        "20261205182000_anime_xendit_recovery_snapshot.sql"
+      ]
+    },
+    {
+      "version": "20261205114612",
+      "name": "checkout_reconciliation_queue",
+      "repo_files": [
+        "20261205184000_checkout_reconciliation_queue.sql"
+      ]
+    }
+  ],
+  "installed_names_not_matched": [
+    {
+      "version": "20261202081102",
+      "name": "finance_release_review"
+    }
+  ],
+  "repo_names_not_matched": [
+    {
+      "filename": "20261203090000_bi_closed_months.sql",
+      "version": "20261203090000",
+      "name": "bi_closed_months"
+    },
+    {
+      "filename": "20261205183000_anime_xendit_refund_reconciliation.sql",
+      "version": "20261205183000",
+      "name": "anime_xendit_refund_reconciliation"
+    }
+  ],
+  "warning": "Metadata only; same name/version does not prove SQL equivalence. Do not replay or rename migrations automatically. No SQL bodies or credentials exported."
+}
