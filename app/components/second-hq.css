@@ -52,3 +52,22 @@
  .hq-rev .hq-command-head>a{justify-content:space-between;width:100%}
 }
 @media(max-width:360px){.hq-rev .hq-rev-top small{font-size:.65rem}.hq-rev .hq-rev-role button{padding:6px 9px}.hq-rev .hq-fields{overflow-wrap:anywhere}}
+
+/* Detailed HQ workspaces: rail remains sticky independently of a variable-height header. */
+.hq-rev .hq-decision-form,.hq-rev .hq-decision-form label,.hq-rev .hq-panel>header>*{min-width:0}
+.hq-rev .hq-decision-form :is(input:not([type=hidden]):not([type=checkbox]),select,textarea){box-sizing:border-box;max-width:100%;min-height:44px}
+.hq-rev .hq-decision-form button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.hq-rev .hq-staff-request summary{min-height:44px;padding:10px 4px;box-sizing:border-box}
+.hq-rev .hq-confirm input{width:20px;height:20px;flex:none}
+.hq-rev .hq-table-scroll{overflow-x:auto;min-width:0;max-width:100%;overscroll-behavior-x:contain}
+.hq-rev .hq-table-scroll .hq-table{min-width:36rem}
+.hq-rev .hq-table-scroll .hq-table th,.hq-rev .hq-table-scroll .hq-table td{padding:10px 12px}
+@media(min-width:1000px){
+ .hq-rev .hq-rev-top{position:static}
+ .hq-rev .hq-rev-nav{top:0;min-height:100dvh;max-height:100dvh}
+}
+@media(max-width:760px){
+ .hq-rev .hq-decision-form :is(input:not([type=hidden]):not([type=checkbox]),select,textarea){font-size:16px}
+ .hq-rev .hq-decision-form button{justify-self:stretch;width:100%}
+ .hq-rev .hq-launch{grid-template-columns:minmax(0,1fr)}
+}

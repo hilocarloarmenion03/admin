@@ -36,3 +36,20 @@
 .summaries dt {overflow-wrap:anywhere;min-width:0;}
 .summaries dd {margin:0;text-align:right;overflow-wrap:anywhere;min-width:0;}
 .sheet {margin-block:1rem;}
+
+/* Report controls reflow; the actual data table alone scrolls locally. */
+.report fieldset.questions{flex-wrap:wrap;min-width:0;max-width:100%}
+.questions button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.controls label,.controls fieldset,.options,.coverage,.scroll,.sheet{min-width:0;max-width:100%;box-sizing:border-box}
+.controls :is(select,input:not([type=checkbox]):not([type=radio])){min-width:0;max-width:100%;min-height:44px;box-sizing:border-box}
+.tools button,.toolbar button,.filter summary,.options>summary,.coverage>summary{min-height:44px;max-width:100%;box-sizing:border-box}
+.filter summary,.options>summary,.coverage>summary{padding-block:10px}
+.scroll{overscroll-behavior-x:contain}
+.report :is(button,input,select,summary,a):focus-visible{outline:2px solid #245ba5;outline-offset:3px}
+.result>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){
+ .report fieldset.questions{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+ .report .questions button{width:100%;border-radius:8px}
+ .controls label{flex:1 1 100%}.controls :is(select,input:not([type=checkbox]):not([type=radio])){font-size:16px;width:100%}
+ .result{padding:1rem;gap:1rem}.options,.coverage,.controls{padding:.75rem}
+}
