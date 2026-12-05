@@ -22,3 +22,16 @@ test("unknown references and non-capture events never forward",async()=>{const h
 test("invalid or production target and upstream failure are retryable",async()=>{const h=harness();for(const value of ["https://anime-rust-zeta.vercel.app","https://evil.invalid","http://anime-fixture.vercel.app"]){h.env.XENDIT_TEST_ANIME_ORIGIN=value;assert.equal((await h.send(h.body("anime"))).status,503);}assert.equal(h.calls.length,0);h.fail();assert.equal((await h.send()).status,503);assert.equal(h.calls.length,1);});
 
 test("school mode routes only to the three actual department deployments",async()=>{const h=harness();Object.assign(h.env,{VERCEL_ENV:"production",XENDIT_SCHOOL_DEPLOYMENT:"true",XENDIT_TEST_ANIME_ORIGIN:"https://evil.invalid"});for(const [d,host] of [["manga","mangalightnovel-da1l.vercel.app"],["anime","anime-rust-zeta.vercel.app"],["merch","merch-three-fawn.vercel.app"]]){assert.equal((await h.send(h.body(d))).status,200);assert.equal(h.calls.at(-1).url,"https://"+host+"/api/payments/xendit");}});
+
+
+test("school dashboard out-of-scope card event is acknowledged without payment processing",async()=>{
+ const h=harness();
+ Object.assign(h.env,{VERCEL_ENV:"production",XENDIT_SCHOOL_DEPLOYMENT:"true"});
+ const e=h.body();Object.assign(e.data,{reference_id:"dashboard-sample",type:"PAY",country:"ID",currency:"IDR",channel_code:"CARDS",status:"SUCCEEDED"});
+ const r=await h.send(e);assert.equal(r.status,200);assert.equal((await r.json()).status,"ignored_unsupported_channel");
+ assert.equal((await h.send(e,"bad")).status,401);
+ for(const patch of [{country:"PH"},{currency:"PHP"},{channel_code:"GCASH"},{reference_id:"loxada-test-malformed"}]){
+  assert.equal((await h.send({...e,data:{...e.data,...patch}})).status,422);
+ }
+ assert.equal(h.calls.length,0);
+});
