@@ -15,3 +15,6 @@ The four existing LOXADA Supabase databases are the working development/school d
 
 ## Production delivery policy (user-confirmed 2026-12-05)
 The four canonical Vercel production domains are the development deliverables. Always release the latest completed implementation to the existing project's production branch/domain; do not leave completed work only in slice or preview branches. Preserve parallel changes and existing production environment configuration. Verify exact commit, successful production build and canonical-domain assignment before claiming release. If a deployment fails, repair it or report the blocker, not a preview as a substitute. Give the user only the canonical production URLs. Vercel production here means the stable school demonstration website, not certification for real-human launch. Keep real payment and access protections. No data reset implied.
+
+
+- **UI-UX-002 — mandatory application UX:** Follow [application UI/UX release standard](loxada/architecture/ui-ux-release-standard.md) before editing any user-facing route. Persistent app shell, client-side internal navigation and localized loading are default; compact task headers, consistent controls and responsive behavior, distinct department visual identities. Never treat a successful build as full visual or signed-in interaction acceptance.

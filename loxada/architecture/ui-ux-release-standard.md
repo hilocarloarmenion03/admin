@@ -1,0 +1,19 @@
+# Application UI/UX release standard — 2026-12-05
+
+## Mandatory patterns
+- Shared authenticated app shell owns brand, role, account controls, primary navigation and changing content region. Do not duplicate it per page. A hero is for a discovery or marketing surface, not repeated admin work pages. A compact heading says the task, with one primary action and real status.
+- Internal navigation uses Next Link, router transitions or Next Form with a string action for read-only GET filters. Never use ordinary internal anchors or GET form submissions that reload the document when a client transition is possible. Server Actions, actual external checkout, sign-in/out, downloads and intentional immersive reading/playback have their own legitimate boundaries. Keep existing access checks and forms' data/confirmation semantics.
+- Layout remains mounted; use segment loading/Suspense and localized skeletons, never a full-screen blocking overlay for routine intra-workspace navigation. Give immediate pending feedback and accessible status. Preserve query/filter context and back/forward semantics; only use scroll=false where it preserves the filter/work area.
+- Design consistency means predictable controls, type hierarchy, spacing, focus, labels, states, one active destination and meaningful grouping. It does not mean cloning one visual theme: HQ command center, Manga editorial, Anime studio/viewer, Merch operations/store. Keep business rules and financial safeguards intact.
+- Progressive disclosure for secondary or detailed actions, no dense hero/copy repeating header, no fake data or generic cards in place of necessary tables. Mobile reflow to 320 CSS px; visible focus; 44px frequent touch controls as a project goal; genuine tables scroll within their own region. Test reduced motion, keyboard, overflow, menus and zoom. Avoid declaring WCAG conformance solely from CSS rules.
+- Customer/supplier portal modes derive only from server-confirmed account and relationship and current route; menu selection is not an authorization mechanism. Every protected server page/action must keep its existing guard. Account switch links appear only for real linked relationships.
+
+## Research basis
+- Next.js App Router layouts and navigation: https://nextjs.org/docs/app/getting-started/linking-and-navigating ; https://nextjs.org/docs/app/api-reference/file-conventions/layout
+- Next Form (client navigation for read-only search): https://nextjs.org/docs/app/api-reference/components/form
+- Next.js loading boundaries and link pending status: https://nextjs.org/docs/app/api-reference/file-conventions/loading ; https://nextjs.org/docs/app/api-reference/functions/use-link-status
+- Nielsen Norman Group complex applications and consistent interaction: https://www.nngroup.com/articles/complex-application-design/ ; https://www.nngroup.com/articles/usability-heuristics-complex-applications/ ; https://www.nngroup.com/articles/progressive-disclosure/
+- WCAG 2.2 reflow, focus, target size: https://www.w3.org/WAI/WCAG22/Understanding/reflow ; https://www.w3.org/WAI/WCAG22/Understanding/focus-visible ; https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
+
+## Acceptance evidence
+Test actual signed-in routes at 320, 390, 768, 1024, 1440 CSS px and 844x390 landscape. On same-workspace navigation retain a marker on the existing header DOM node; inspect no new document request, no duplicate navigation, selected item, back/forward, filters, state, keyboard focus and localized loading. Validate customer and linked supplier switches, role guards, search, real actions and money receipt outcomes. Test meaningful empty/loaded/error states. Build success and pure route model tests do not prove signed-in visual or browser navigation acceptance. Report missing evidence honestly. Release latest completed work to canonical production; no preview links.
