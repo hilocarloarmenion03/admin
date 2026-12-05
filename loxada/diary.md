@@ -372,3 +372,6 @@ HQ previous deployment verified READY. Pre-change 20/20 anonymous live checks; c
 
 ## 2026-12-05 · Slice 13B — Merchandise return sales-credit linkage
 Closed exact inspected-return net sales credit atomically with confirmed gross cash refund, deterministic linked receipt and existing request resolution. Conflicting prior credits require reconciliation. No stock or provider transfer created. Populated pre/post tests and prior return/customer overview post-regressions passed, live credits/receipts zero. Merch exact production READY 73a56f8, UI exposes amount and linked evidence. Manga print remedy gap reviewed but not implemented. Remaining real demo sign-ins, payment/media, authenticated browser and company simulation.
+
+## 2026-12-05 · Slice 13C — printed-book remedies
+Connected full unshipped cancellation and full inspected unused return to reader support, stock, independent finance, confirmed cash refund, exact net sales credit and receipt. Pre/post populated rollback and earlier digital/support tests passed, live counts zero and direct/anonymous gates verified. Manga production build initiated 08badb1. Scope intentionally routine full orders, not broader exceptions or real provider/browser. No new accounts or authority grants.
