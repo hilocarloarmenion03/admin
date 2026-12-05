@@ -1,0 +1,988 @@
+{
+  "version": 1,
+  "state": "planned_not_seeded",
+  "accounts": [
+    {
+      "system": "hq",
+      "role": "executive",
+      "email": "admin1@mail.com",
+      "key": "hq:admin1"
+    },
+    {
+      "system": "hq",
+      "role": "executive",
+      "email": "admin2@mail.com",
+      "key": "hq:admin2"
+    },
+    {
+      "system": "hq",
+      "role": "executive",
+      "email": "admin3@mail.com",
+      "key": "hq:admin3"
+    },
+    {
+      "system": "hq",
+      "role": "executive",
+      "email": "admin4@mail.com",
+      "key": "hq:admin4"
+    },
+    {
+      "system": "hq",
+      "role": "executive",
+      "email": "admin5@mail.com",
+      "key": "hq:admin5"
+    },
+    {
+      "system": "hq",
+      "role": "tech_admin",
+      "email": "tech1@mail.com",
+      "key": "hq:tech1"
+    },
+    {
+      "system": "hq",
+      "role": "tech_admin",
+      "email": "tech2@mail.com",
+      "key": "hq:tech2"
+    },
+    {
+      "system": "hq",
+      "role": "tech_admin",
+      "email": "tech3@mail.com",
+      "key": "hq:tech3"
+    },
+    {
+      "system": "hq",
+      "role": "tech_admin",
+      "email": "tech4@mail.com",
+      "key": "hq:tech4"
+    },
+    {
+      "system": "hq",
+      "role": "tech_admin",
+      "email": "tech5@mail.com",
+      "key": "hq:tech5"
+    },
+    {
+      "system": "manga",
+      "role": "dept_admin",
+      "email": "admin1@mail.com",
+      "key": "manga:admin1"
+    },
+    {
+      "system": "manga",
+      "role": "dept_admin",
+      "email": "admin2@mail.com",
+      "key": "manga:admin2"
+    },
+    {
+      "system": "manga",
+      "role": "dept_admin",
+      "email": "admin3@mail.com",
+      "key": "manga:admin3"
+    },
+    {
+      "system": "manga",
+      "role": "dept_admin",
+      "email": "admin4@mail.com",
+      "key": "manga:admin4"
+    },
+    {
+      "system": "manga",
+      "role": "dept_admin",
+      "email": "admin5@mail.com",
+      "key": "manga:admin5"
+    },
+    {
+      "system": "manga",
+      "role": "reader",
+      "email": "read1@mail.com",
+      "key": "manga:read1"
+    },
+    {
+      "system": "manga",
+      "role": "reader",
+      "email": "read2@mail.com",
+      "key": "manga:read2"
+    },
+    {
+      "system": "manga",
+      "role": "reader",
+      "email": "read3@mail.com",
+      "key": "manga:read3"
+    },
+    {
+      "system": "manga",
+      "role": "reader",
+      "email": "read4@mail.com",
+      "key": "manga:read4"
+    },
+    {
+      "system": "manga",
+      "role": "reader",
+      "email": "read5@mail.com",
+      "key": "manga:read5"
+    },
+    {
+      "system": "manga",
+      "role": "creator",
+      "email": "author1@mail.com",
+      "key": "manga:author1"
+    },
+    {
+      "system": "manga",
+      "role": "creator",
+      "email": "author2@mail.com",
+      "key": "manga:author2"
+    },
+    {
+      "system": "manga",
+      "role": "creator",
+      "email": "author3@mail.com",
+      "key": "manga:author3"
+    },
+    {
+      "system": "manga",
+      "role": "creator",
+      "email": "author4@mail.com",
+      "key": "manga:author4"
+    },
+    {
+      "system": "manga",
+      "role": "creator",
+      "email": "author5@mail.com",
+      "key": "manga:author5"
+    },
+    {
+      "system": "manga",
+      "role": "publisher",
+      "email": "pub1@mail.com",
+      "key": "manga:pub1"
+    },
+    {
+      "system": "manga",
+      "role": "publisher",
+      "email": "pub2@mail.com",
+      "key": "manga:pub2"
+    },
+    {
+      "system": "manga",
+      "role": "publisher",
+      "email": "pub3@mail.com",
+      "key": "manga:pub3"
+    },
+    {
+      "system": "manga",
+      "role": "publisher",
+      "email": "pub4@mail.com",
+      "key": "manga:pub4"
+    },
+    {
+      "system": "manga",
+      "role": "publisher",
+      "email": "pub5@mail.com",
+      "key": "manga:pub5"
+    },
+    {
+      "system": "anime",
+      "role": "dept_admin",
+      "email": "admin1@mail.com",
+      "key": "anime:admin1"
+    },
+    {
+      "system": "anime",
+      "role": "dept_admin",
+      "email": "admin2@mail.com",
+      "key": "anime:admin2"
+    },
+    {
+      "system": "anime",
+      "role": "dept_admin",
+      "email": "admin3@mail.com",
+      "key": "anime:admin3"
+    },
+    {
+      "system": "anime",
+      "role": "dept_admin",
+      "email": "admin4@mail.com",
+      "key": "anime:admin4"
+    },
+    {
+      "system": "anime",
+      "role": "dept_admin",
+      "email": "admin5@mail.com",
+      "key": "anime:admin5"
+    },
+    {
+      "system": "anime",
+      "role": "subscriber",
+      "email": "sub1@mail.com",
+      "key": "anime:sub1"
+    },
+    {
+      "system": "anime",
+      "role": "subscriber",
+      "email": "sub2@mail.com",
+      "key": "anime:sub2"
+    },
+    {
+      "system": "anime",
+      "role": "subscriber",
+      "email": "sub3@mail.com",
+      "key": "anime:sub3"
+    },
+    {
+      "system": "anime",
+      "role": "subscriber",
+      "email": "sub4@mail.com",
+      "key": "anime:sub4"
+    },
+    {
+      "system": "anime",
+      "role": "subscriber",
+      "email": "sub5@mail.com",
+      "key": "anime:sub5"
+    },
+    {
+      "system": "anime",
+      "role": "licensor",
+      "email": "lic1@mail.com",
+      "key": "anime:lic1"
+    },
+    {
+      "system": "anime",
+      "role": "licensor",
+      "email": "lic2@mail.com",
+      "key": "anime:lic2"
+    },
+    {
+      "system": "anime",
+      "role": "licensor",
+      "email": "lic3@mail.com",
+      "key": "anime:lic3"
+    },
+    {
+      "system": "anime",
+      "role": "licensor",
+      "email": "lic4@mail.com",
+      "key": "anime:lic4"
+    },
+    {
+      "system": "anime",
+      "role": "licensor",
+      "email": "lic5@mail.com",
+      "key": "anime:lic5"
+    },
+    {
+      "system": "anime",
+      "role": "prime_producer",
+      "email": "prod1@mail.com",
+      "key": "anime:prod1"
+    },
+    {
+      "system": "anime",
+      "role": "prime_producer",
+      "email": "prod2@mail.com",
+      "key": "anime:prod2"
+    },
+    {
+      "system": "anime",
+      "role": "prime_producer",
+      "email": "prod3@mail.com",
+      "key": "anime:prod3"
+    },
+    {
+      "system": "anime",
+      "role": "prime_producer",
+      "email": "prod4@mail.com",
+      "key": "anime:prod4"
+    },
+    {
+      "system": "anime",
+      "role": "prime_producer",
+      "email": "prod5@mail.com",
+      "key": "anime:prod5"
+    },
+    {
+      "system": "merch",
+      "role": "dept_admin",
+      "email": "admin1@mail.com",
+      "key": "merch:admin1"
+    },
+    {
+      "system": "merch",
+      "role": "dept_admin",
+      "email": "admin2@mail.com",
+      "key": "merch:admin2"
+    },
+    {
+      "system": "merch",
+      "role": "dept_admin",
+      "email": "admin3@mail.com",
+      "key": "merch:admin3"
+    },
+    {
+      "system": "merch",
+      "role": "dept_admin",
+      "email": "admin4@mail.com",
+      "key": "merch:admin4"
+    },
+    {
+      "system": "merch",
+      "role": "dept_admin",
+      "email": "admin5@mail.com",
+      "key": "merch:admin5"
+    },
+    {
+      "system": "merch",
+      "role": "buyer",
+      "email": "buy1@mail.com",
+      "key": "merch:buy1"
+    },
+    {
+      "system": "merch",
+      "role": "buyer",
+      "email": "buy2@mail.com",
+      "key": "merch:buy2"
+    },
+    {
+      "system": "merch",
+      "role": "buyer",
+      "email": "buy3@mail.com",
+      "key": "merch:buy3"
+    },
+    {
+      "system": "merch",
+      "role": "buyer",
+      "email": "buy4@mail.com",
+      "key": "merch:buy4"
+    },
+    {
+      "system": "merch",
+      "role": "buyer",
+      "email": "buy5@mail.com",
+      "key": "merch:buy5"
+    },
+    {
+      "system": "merch",
+      "role": "wholesaler",
+      "email": "whole1@mail.com",
+      "key": "merch:whole1"
+    },
+    {
+      "system": "merch",
+      "role": "wholesaler",
+      "email": "whole2@mail.com",
+      "key": "merch:whole2"
+    },
+    {
+      "system": "merch",
+      "role": "wholesaler",
+      "email": "whole3@mail.com",
+      "key": "merch:whole3"
+    },
+    {
+      "system": "merch",
+      "role": "wholesaler",
+      "email": "whole4@mail.com",
+      "key": "merch:whole4"
+    },
+    {
+      "system": "merch",
+      "role": "wholesaler",
+      "email": "whole5@mail.com",
+      "key": "merch:whole5"
+    },
+    {
+      "system": "merch",
+      "role": "manufacturer",
+      "email": "manu1@mail.com",
+      "key": "merch:manu1"
+    },
+    {
+      "system": "merch",
+      "role": "manufacturer",
+      "email": "manu2@mail.com",
+      "key": "merch:manu2"
+    },
+    {
+      "system": "merch",
+      "role": "manufacturer",
+      "email": "manu3@mail.com",
+      "key": "merch:manu3"
+    },
+    {
+      "system": "merch",
+      "role": "manufacturer",
+      "email": "manu4@mail.com",
+      "key": "merch:manu4"
+    },
+    {
+      "system": "merch",
+      "role": "manufacturer",
+      "email": "manu5@mail.com",
+      "key": "merch:manu5"
+    }
+  ],
+  "customerCases": [
+    {
+      "system": "manga",
+      "customer": "manga:read1",
+      "scenario": "three paid digital editions; one open reading support request",
+      "historyMonths": 6,
+      "activityWeight": 3
+    },
+    {
+      "system": "manga",
+      "customer": "manga:read2",
+      "scenario": "one paid print order dispatched; one delivered order",
+      "historyMonths": 2,
+      "activityWeight": 1
+    },
+    {
+      "system": "manga",
+      "customer": "manga:read3",
+      "scenario": "two paid digital editions; one refunded duplicate charge",
+      "historyMonths": 5,
+      "activityWeight": 5
+    },
+    {
+      "system": "manga",
+      "customer": "manga:read4",
+      "scenario": "one delivered print order; inspected return awaiting decision",
+      "historyMonths": 3,
+      "activityWeight": 2
+    },
+    {
+      "system": "manga",
+      "customer": "manga:read5",
+      "scenario": "one paid digital edition; separate pending checkout",
+      "historyMonths": 1,
+      "activityWeight": 4
+    },
+    {
+      "system": "anime",
+      "customer": "anime:sub1",
+      "scenario": "current paid period with completed viewing progress where playable assets exist",
+      "historyMonths": 6,
+      "activityWeight": 3
+    },
+    {
+      "system": "anime",
+      "customer": "anime:sub2",
+      "scenario": "expired paid period with no current entitlement",
+      "historyMonths": 2,
+      "activityWeight": 1
+    },
+    {
+      "system": "anime",
+      "customer": "anime:sub3",
+      "scenario": "active period plus one prepaid renewal",
+      "historyMonths": 5,
+      "activityWeight": 5
+    },
+    {
+      "system": "anime",
+      "customer": "anime:sub4",
+      "scenario": "active period plus requested unused future-period refund",
+      "historyMonths": 3,
+      "activityWeight": 2
+    },
+    {
+      "system": "anime",
+      "customer": "anime:sub5",
+      "scenario": "expired period plus pending new checkout",
+      "historyMonths": 1,
+      "activityWeight": 4
+    },
+    {
+      "system": "merch",
+      "customer": "merch:buy1",
+      "scenario": "paid order awaiting allocation/dispatch",
+      "historyMonths": 6,
+      "activityWeight": 3
+    },
+    {
+      "system": "merch",
+      "customer": "merch:buy2",
+      "scenario": "delivered order with completed fulfillment",
+      "historyMonths": 2,
+      "activityWeight": 1
+    },
+    {
+      "system": "merch",
+      "customer": "merch:buy3",
+      "scenario": "paid multi-line order with partial dispatch",
+      "historyMonths": 5,
+      "activityWeight": 5
+    },
+    {
+      "system": "merch",
+      "customer": "merch:buy4",
+      "scenario": "delivered order with inspected return and confirmed eligible refund",
+      "historyMonths": 3,
+      "activityWeight": 2
+    },
+    {
+      "system": "merch",
+      "customer": "merch:buy5",
+      "scenario": "cart and pending order with valid stock hold",
+      "historyMonths": 1,
+      "activityWeight": 4
+    }
+  ],
+  "supplierCases": [
+    {
+      "system": "manga",
+      "id": "manga-author-1",
+      "supplier": "manga:author1",
+      "admin": "manga:admin1",
+      "reviewer": "manga:admin2",
+      "stage": "verified_and_delivered",
+      "messages": 2,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read2",
+        "manga:read4",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-author-2",
+      "supplier": "manga:author2",
+      "admin": "manga:admin2",
+      "reviewer": "manga:admin3",
+      "stage": "verified_and_contracted",
+      "messages": 5,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read3",
+        "manga:read4"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-author-3",
+      "supplier": "manga:author3",
+      "admin": "manga:admin3",
+      "reviewer": "manga:admin4",
+      "stage": "verified_offer_under_review",
+      "messages": 3,
+      "linkedCustomers": [
+        "manga:read2",
+        "manga:read3",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-author-4",
+      "supplier": "manga:author4",
+      "admin": "manga:admin4",
+      "reviewer": "manga:admin5",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 7,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read2",
+        "manga:read4",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-author-5",
+      "supplier": "manga:author5",
+      "admin": "manga:admin5",
+      "reviewer": "manga:admin1",
+      "stage": "application_under_review",
+      "messages": 1,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read3",
+        "manga:read4"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-pub-1",
+      "supplier": "manga:pub1",
+      "admin": "manga:admin2",
+      "reviewer": "manga:admin3",
+      "stage": "verified_and_delivered",
+      "messages": 5,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read3",
+        "manga:read4"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-pub-2",
+      "supplier": "manga:pub2",
+      "admin": "manga:admin3",
+      "reviewer": "manga:admin4",
+      "stage": "verified_and_contracted",
+      "messages": 3,
+      "linkedCustomers": [
+        "manga:read2",
+        "manga:read3",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-pub-3",
+      "supplier": "manga:pub3",
+      "admin": "manga:admin4",
+      "reviewer": "manga:admin5",
+      "stage": "verified_offer_under_review",
+      "messages": 7,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read2",
+        "manga:read4",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-pub-4",
+      "supplier": "manga:pub4",
+      "admin": "manga:admin5",
+      "reviewer": "manga:admin1",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 1,
+      "linkedCustomers": [
+        "manga:read1",
+        "manga:read3",
+        "manga:read4"
+      ]
+    },
+    {
+      "system": "manga",
+      "id": "manga-pub-5",
+      "supplier": "manga:pub5",
+      "admin": "manga:admin1",
+      "reviewer": "manga:admin2",
+      "stage": "application_under_review",
+      "messages": 2,
+      "linkedCustomers": [
+        "manga:read2",
+        "manga:read3",
+        "manga:read5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-lic-1",
+      "supplier": "anime:lic1",
+      "admin": "anime:admin1",
+      "reviewer": "anime:admin2",
+      "stage": "verified_and_delivered",
+      "messages": 2,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub2",
+        "anime:sub4",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-lic-2",
+      "supplier": "anime:lic2",
+      "admin": "anime:admin2",
+      "reviewer": "anime:admin3",
+      "stage": "verified_and_contracted",
+      "messages": 5,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub3",
+        "anime:sub4"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-lic-3",
+      "supplier": "anime:lic3",
+      "admin": "anime:admin3",
+      "reviewer": "anime:admin4",
+      "stage": "verified_offer_under_review",
+      "messages": 3,
+      "linkedCustomers": [
+        "anime:sub2",
+        "anime:sub3",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-lic-4",
+      "supplier": "anime:lic4",
+      "admin": "anime:admin4",
+      "reviewer": "anime:admin5",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 7,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub2",
+        "anime:sub4",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-lic-5",
+      "supplier": "anime:lic5",
+      "admin": "anime:admin5",
+      "reviewer": "anime:admin1",
+      "stage": "application_under_review",
+      "messages": 1,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub3",
+        "anime:sub4"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-prod-1",
+      "supplier": "anime:prod1",
+      "admin": "anime:admin2",
+      "reviewer": "anime:admin3",
+      "stage": "verified_and_delivered",
+      "messages": 5,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub3",
+        "anime:sub4"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-prod-2",
+      "supplier": "anime:prod2",
+      "admin": "anime:admin3",
+      "reviewer": "anime:admin4",
+      "stage": "verified_and_contracted",
+      "messages": 3,
+      "linkedCustomers": [
+        "anime:sub2",
+        "anime:sub3",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-prod-3",
+      "supplier": "anime:prod3",
+      "admin": "anime:admin4",
+      "reviewer": "anime:admin5",
+      "stage": "verified_offer_under_review",
+      "messages": 7,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub2",
+        "anime:sub4",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-prod-4",
+      "supplier": "anime:prod4",
+      "admin": "anime:admin5",
+      "reviewer": "anime:admin1",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 1,
+      "linkedCustomers": [
+        "anime:sub1",
+        "anime:sub3",
+        "anime:sub4"
+      ]
+    },
+    {
+      "system": "anime",
+      "id": "anime-prod-5",
+      "supplier": "anime:prod5",
+      "admin": "anime:admin1",
+      "reviewer": "anime:admin2",
+      "stage": "application_under_review",
+      "messages": 2,
+      "linkedCustomers": [
+        "anime:sub2",
+        "anime:sub3",
+        "anime:sub5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-whole-1",
+      "supplier": "merch:whole1",
+      "admin": "merch:admin1",
+      "reviewer": "merch:admin2",
+      "stage": "verified_and_delivered",
+      "messages": 2,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy2",
+        "merch:buy4",
+        "merch:buy5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-whole-2",
+      "supplier": "merch:whole2",
+      "admin": "merch:admin2",
+      "reviewer": "merch:admin3",
+      "stage": "verified_and_contracted",
+      "messages": 5,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy3",
+        "merch:buy4"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-whole-3",
+      "supplier": "merch:whole3",
+      "admin": "merch:admin3",
+      "reviewer": "merch:admin4",
+      "stage": "verified_offer_under_review",
+      "messages": 3,
+      "linkedCustomers": [
+        "merch:buy2",
+        "merch:buy3",
+        "merch:buy5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-whole-4",
+      "supplier": "merch:whole4",
+      "admin": "merch:admin4",
+      "reviewer": "merch:admin5",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 7,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy2",
+        "merch:buy4",
+        "merch:buy5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-whole-5",
+      "supplier": "merch:whole5",
+      "admin": "merch:admin5",
+      "reviewer": "merch:admin1",
+      "stage": "application_under_review",
+      "messages": 1,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy3",
+        "merch:buy4"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-manu-1",
+      "supplier": "merch:manu1",
+      "admin": "merch:admin2",
+      "reviewer": "merch:admin3",
+      "stage": "verified_and_delivered",
+      "messages": 5,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy3",
+        "merch:buy4"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-manu-2",
+      "supplier": "merch:manu2",
+      "admin": "merch:admin3",
+      "reviewer": "merch:admin4",
+      "stage": "verified_and_contracted",
+      "messages": 3,
+      "linkedCustomers": [
+        "merch:buy2",
+        "merch:buy3",
+        "merch:buy5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-manu-3",
+      "supplier": "merch:manu3",
+      "admin": "merch:admin4",
+      "reviewer": "merch:admin5",
+      "stage": "verified_offer_under_review",
+      "messages": 7,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy2",
+        "merch:buy4",
+        "merch:buy5"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-manu-4",
+      "supplier": "merch:manu4",
+      "admin": "merch:admin5",
+      "reviewer": "merch:admin1",
+      "stage": "verified_contract_delivery_pending",
+      "messages": 1,
+      "linkedCustomers": [
+        "merch:buy1",
+        "merch:buy3",
+        "merch:buy4"
+      ]
+    },
+    {
+      "system": "merch",
+      "id": "merch-manu-5",
+      "supplier": "merch:manu5",
+      "admin": "merch:admin1",
+      "reviewer": "merch:admin2",
+      "stage": "application_under_review",
+      "messages": 2,
+      "linkedCustomers": [
+        "merch:buy2",
+        "merch:buy3",
+        "merch:buy5"
+      ]
+    }
+  ],
+  "hq": {
+    "executiveTasks": [
+      "financial review",
+      "department performance",
+      "supplier investment decisions",
+      "reconciliation review",
+      "opportunity review"
+    ],
+    "technicalTasks": [
+      "staff access",
+      "permissions review",
+      "integration status",
+      "access audit",
+      "system health"
+    ]
+  },
+  "rules": {
+    "passwordSource": "operator environment only",
+    "minimumLengthRequested": 8,
+    "publicAccessRequiresProtection": true,
+    "provider": "synthetic evidence only; never send Xendit requests",
+    "history": "six closed Manila months; vary dates, order amounts and quantities within actual terms",
+    "privacy": "5 customers per department cannot satisfy existing 10-distinct-contributor publication threshold. Preserve suppression; do not fabricate contributors or lower threshold silently."
+  }
+}
