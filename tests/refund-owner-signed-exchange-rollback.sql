@@ -10,7 +10,7 @@ begin
  if exists(select 1 from hq_owner_finance.refund_route where enabled) then raise exception 'Refund routes must start disabled';end if;
  if hq_owner_finance.run_refund_exchange()<>0 then raise exception 'Disabled worker sent a request';end if;
  insert into auth.users(id,email,email_confirmed_at,raw_user_meta_data,raw_app_meta_data) values(owner_actor,key||'o@example.invalid',now(),'{}','{}'),(tech_actor,key||'t@example.invalid',now(),'{}','{}');
- insert into public.staff_roles(user_id,role) values(owner_actor,'executive'),(tech_actor,'technical_admin');
+ insert into public.staff_roles(user_id,role) values(owner_actor,'executive'),(tech_actor,'tech_admin');
  insert into hq_owner_finance.mandate(user_id,assigned_at,identity_ref,valid_from,valid_until)
  select owner_actor,s.created_at,key,now()-interval '1 hour',now()+interval '1 day' from public.staff_roles s where s.user_id=owner_actor and s.role='executive';
  select t.project_ref into strict project from hq_owner_finance.route r join hq_warehouse.transfer_route t on t.dataset=r.dataset where r.department='merch';
