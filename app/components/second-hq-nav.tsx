@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/app/components/workspace-link";
 import {usePathname} from "next/navigation";
 import {LayoutDashboard,Building2,ChartNoAxesCombined,ClipboardCheck,Users,ShieldCheck,Activity} from "lucide-react";
 export default function HQNav({executive}:{executive:boolean}) {
