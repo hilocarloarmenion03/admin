@@ -1,0 +1,227 @@
+{
+  "repo": "hilocarloarmenion03/admin",
+  "branch": "slice-hq-core-circulation",
+  "commit": "81c1ea55963e273fdeeaf9a817492816825e54ae",
+  "observed_date": "2026-12-05",
+  "installed_count": 32,
+  "repo_count": 28,
+  "exact_filename_matches": [
+    {
+      "version": "20261118001516",
+      "name": "hq_account_analysis"
+    },
+    {
+      "version": "20261202080956",
+      "name": "finance_publication_workspace"
+    }
+  ],
+  "matching_names_different_version": [
+    {
+      "version": "20261126203550",
+      "name": "opportunity_review",
+      "repo_files": [
+        "20261126040000_opportunity_review.sql"
+      ]
+    },
+    {
+      "version": "20261126203842",
+      "name": "hq_reading_warehouse",
+      "repo_files": [
+        "20261126090000_hq_reading_warehouse.sql"
+      ]
+    },
+    {
+      "version": "20261127053013",
+      "name": "hq_closed_partition",
+      "repo_files": [
+        "20261126090100_hq_closed_partition.sql"
+      ]
+    },
+    {
+      "version": "20261127053250",
+      "name": "hq_report_retention",
+      "repo_files": [
+        "20261127060000_hq_report_retention.sql"
+      ]
+    },
+    {
+      "version": "20261128211105",
+      "name": "department_warehouse",
+      "repo_files": [
+        "20261128010000_department_warehouse.sql"
+      ]
+    },
+    {
+      "version": "20261128211230",
+      "name": "scheduled_department_transfer",
+      "repo_files": [
+        "20261128120100_scheduled_department_transfer.sql"
+      ]
+    },
+    {
+      "version": "20261130040031",
+      "name": "hq_report_directory",
+      "repo_files": [
+        "20261130010000_hq_report_directory.sql"
+      ]
+    },
+    {
+      "version": "20261130150941",
+      "name": "finance_publications",
+      "repo_files": [
+        "20261130050000_finance_publications.sql"
+      ]
+    },
+    {
+      "version": "20261130151011",
+      "name": "financial_transfer_routes",
+      "repo_files": [
+        "20261130180000_financial_transfer_routes.sql"
+      ]
+    },
+    {
+      "version": "20261203144706",
+      "name": "bound_case_handoff",
+      "repo_files": [
+        "20261203124000_bound_case_handoff.sql"
+      ]
+    },
+    {
+      "version": "20261203151013",
+      "name": "signed_source_exchange",
+      "repo_files": [
+        "20261203130000_signed_source_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203151136",
+      "name": "source_exchange_alias_fix",
+      "repo_files": [
+        "20261203131000_source_exchange_alias_fix.sql"
+      ]
+    },
+    {
+      "version": "20261203152012",
+      "name": "signed_investigation_exchange",
+      "repo_files": [
+        "20261203133000_signed_investigation_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203153049",
+      "name": "technical_operations",
+      "repo_files": [
+        "20261203140000_technical_operations.sql"
+      ]
+    },
+    {
+      "version": "20261203154432",
+      "name": "hq_staff_changes",
+      "repo_files": [
+        "20261203143000_hq_staff_changes.sql"
+      ]
+    },
+    {
+      "version": "20261203155019",
+      "name": "disclosure_review",
+      "repo_files": [
+        "20261203145000_disclosure_review.sql"
+      ]
+    },
+    {
+      "version": "20261203155315",
+      "name": "disclosure_staff_revocation",
+      "repo_files": [
+        "20261203145100_disclosure_staff_revocation.sql"
+      ]
+    },
+    {
+      "version": "20261203205651",
+      "name": "hq_staff_authority",
+      "repo_files": [
+        "20261204030000_hq_staff_authority.sql"
+      ]
+    },
+    {
+      "version": "20261203221322",
+      "name": "hq_owner_finance",
+      "repo_files": [
+        "20261204040000_hq_owner_finance.sql"
+      ]
+    },
+    {
+      "version": "20261203222049",
+      "name": "owner_scope_and_monitoring",
+      "repo_files": [
+        "20261204042000_owner_scope_and_monitoring.sql"
+      ]
+    },
+    {
+      "version": "20261203224929",
+      "name": "manga_print_authority",
+      "repo_files": [
+        "20261204050000_manga_print_authority.sql"
+      ]
+    },
+    {
+      "version": "20261203232128",
+      "name": "hq_budget_adjustment",
+      "repo_files": [
+        "20261204070000_hq_budget_adjustment.sql"
+      ]
+    },
+    {
+      "version": "20261203234633",
+      "name": "hq_short_close",
+      "repo_files": [
+        "20261204081000_hq_short_close.sql"
+      ]
+    },
+    {
+      "version": "20261204012644",
+      "name": "closure_execution_receipt",
+      "repo_files": [
+        "20261204090000_closure_execution_receipt.sql"
+      ]
+    }
+  ],
+  "installed_names_not_matched": [
+    {
+      "version": "20261106124636",
+      "name": "staff_rbac_login_foundation_20261106"
+    },
+    {
+      "version": "20261106135041",
+      "name": "headquarters_executive_tech_admin_roles_20261106"
+    },
+    {
+      "version": "20261106141535",
+      "name": "remove_unrequested_owner_flag_20261106"
+    },
+    {
+      "version": "20261128100026",
+      "name": "transfer_signing_extensions"
+    },
+    {
+      "version": "20261128211323",
+      "name": "configure_transfer_signing_seed"
+    },
+    {
+      "version": "20261128211449",
+      "name": "restrict_transfer_transport_buffers"
+    }
+  ],
+  "repo_names_not_matched": [
+    {
+      "filename": "20261106_headquarters_executive_tech_rbac.sql",
+      "version": "20261106",
+      "name": "headquarters_executive_tech_rbac"
+    },
+    {
+      "filename": "20261106_remove_unrequested_owner_flag.sql",
+      "version": "20261106",
+      "name": "remove_unrequested_owner_flag"
+    }
+  ],
+  "warning": "Metadata only; same name/version does not prove SQL equivalence. Do not replay or rename migrations automatically. No SQL bodies or credentials exported."
+}
