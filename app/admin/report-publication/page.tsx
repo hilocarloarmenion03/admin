@@ -10,7 +10,7 @@ const date=(v:string|null)=>v?new Intl.DateTimeFormat("en-PH",{dateStyle:"medium
 export default async function Page({searchParams}:{searchParams:Promise<{result?:string;state?:string}>}){
  await requireRole("tech_admin");const q=await searchParams,db=await createClient(),r=await db.rpc("hq_finance_release_workspace");
  const rows=!r.error?releaseRows(r.data):null,filter=["all","ready","queued","requested","staged","held","published"].includes(q.state??"")?q.state!:"all";
- return <main className="hq-dashboard"><nav><Link href="/admin/system-status">System status</Link> / Financial report publication</nav><h1>Financial report publication</h1><p>Stage approved department revisions and publish exact verified packets.</p>
+ return <main className="hq-dashboard"><nav><Link href="/admin/system-status">System status</Link> / Financial report publication</nav><h1>Financial report publication</h1><p><Link href="/admin/report-publication/source">Check and register department source approvals</Link></p><p>Stage approved department revisions and publish exact verified packets.</p>
  {q.result&&<p role={["error","changed","held"].includes(q.result)?"alert":"status"}>{notices[q.result]??notices.error}</p>}
  {!rows?<p role="alert">{r.error?.code==="42501"?"Current financial publication delegation required.":"Publication records unavailable."}</p>:<>
  <nav className="hq-tabs" aria-label="Publication status">{["all","ready","staged","held","published"].map(s=><Link href={"/admin/report-publication?state="+s} key={s} aria-current={s===filter?"page":undefined}>{s==="all"?"All":states[s]} ({rows.filter(x=>s==="all"||x.state===s).length})</Link>)}</nav>

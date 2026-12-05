@@ -5,7 +5,7 @@
     "build": "npm run test:xendit && npm run test:bi && next build",
     "start": "next start",
     "lint": "eslint .",
-    "test:bi": "node --experimental-strip-types --test tests/insights.test.mjs tests/report-model.test.mjs tests/hq-overview.test.mjs tests/financial-publication.test.mjs",
+    "test:bi": "node --experimental-strip-types --test tests/insights.test.mjs tests/report-model.test.mjs tests/hq-overview.test.mjs tests/financial-publication.test.mjs tests/finance-manifest.test.mjs",
     "test:xendit": "node --test tests/xendit-router.test.mjs"
   },
   "dependencies": {
