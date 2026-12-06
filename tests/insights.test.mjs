@@ -9,3 +9,6 @@ test("complete series compares rolling baseline with naive",()=>{const r=evaluat
 test("verified zero remains zero",()=>assert.equal(evaluate(series([0,0,0,0,0,0])).forecast.value,0));
 test("nonconsecutive, malformed and invalid values block forecast",()=>{const r=series([1,2,3,4,5,6]);r[0].month="2026-06-02";assert.equal(evaluate(r).forecast,null);r[4].month="2026-08-01";assert.equal(evaluate(r).change,null);assert.equal(evaluate(series([1,2,3,4,-1,6])).forecast,null);});
 test("coverage adapter rejects duplicates, withheld, missing and unsafe values",()=>{const r=coveredHistory(months,[{month:months[0],coverage:"verified",value:"0"},{month:months[1],coverage:"withheld",value:9},{month:months[2],coverage:"verified",value:1},{month:months[2],coverage:"verified",value:1},{month:months[3],coverage:"verified",value:"9007199254740992"}]);assert.deepEqual(r.map(x=>x.value),[0,null,null,null,null,null]);});
+
+import {historyBars} from "../lib/insights.ts";
+test("chart keeps zero distinct from unavailable",()=>assert.deepEqual(historyBars([{month:"2026-10-01",value:0},{month:"2026-11-01",value:null},{month:"2026-12-01",value:50},{month:"2027-01-01",value:-1}]).map(x=>x.percent),[0,null,100,null]));

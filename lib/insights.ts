@@ -28,3 +28,5 @@ export function coveredHistory(months:string[], rows:unknown):Month[]{
   return {month,value:valid(n)?n:null};
  });
 }
+
+export function historyBars(history: Month[]) { const max=Math.max(1,...history.flatMap(h=>valid(h.value)?[h.value]:[]));return history.map(h=>({month:h.month,percent:valid(h.value)?h.value/max*100:null})); }

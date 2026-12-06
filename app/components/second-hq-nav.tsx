@@ -7,7 +7,7 @@ export default function HQNav({executive}:{executive:boolean}) {
  const links=executive?[
  {href:"/executive",label:"Overview",Icon:LayoutDashboard},
  {href:"/executive/departments",label:"Departments",Icon:Building2},
- {href:"/executive/intelligence",label:"Intelligence",Icon:ChartNoAxesCombined},
+ {href:"/executive/intelligence",label:"Analytics",Icon:ChartNoAxesCombined},
  {href:"/executive/opportunities",label:"Decisions",Icon:ClipboardCheck},
  {href:"/executive/accounts",label:"Organization",Icon:Users}
  ]:[{href:"/admin",label:"Overview",Icon:LayoutDashboard},{href:"/admin/staff",label:"Staff accounts",Icon:Users},{href:"/admin/accounts",label:"Assignment analytics",Icon:ShieldCheck},{href:"/admin/system-status",label:"System status",Icon:Activity}];

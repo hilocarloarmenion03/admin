@@ -1,0 +1,3 @@
+# BI and workflow UX refinement — 2026-12-06
+
+Applied BI skill v1.0.0: show actual observed monthly values, preserve unavailable versus verified zero, expose report coverage and authorized evidence links. Executive overview links only to authorized performance datasets; no combined revenue/profit invented. Case selection and tabs preserve scroll. No change to measure definitions, role gates, decisions or database records. Added chart regression test. Remaining: authenticated visual/interaction acceptance, populated operational histories, positive signed exchanges, and execution/outcome evaluation. Verify production build before reporting release.
