@@ -13,16 +13,16 @@ export default async function Page({searchParams}:{searchParams:Promise<{result?
  const w=r.error?null:parseWorkspace(r.data),now=Date.now();
  return <main className="hq-dashboard"><nav><Link href="/admin/report-publication">Financial report publication</Link> / Source approvals</nav><h1>Department source approvals</h1>
  {q.result&&<p role={["error","changed","held"].includes(q.result)?"alert":"status"}>{notices[q.result]??"Action not confirmed."}</p>}
- {!w?<p role="alert">Current scoped finance publication delegation required, or source approval records unavailable.</p>:<>
+ {!w?<section className="hq-panel" role="alert"><h2>{r.error?.code==="42501"?"Publication delegation required":"Source check records unavailable"}</h2><p>{r.error?.code==="42501"?"A named technical administrator must have active authorization for the exact dataset.":"The source workspace could not be loaded. Try again."}</p><Link href="/admin/report-publication/source">Retry source checks</Link></section>:<>
  <section className="hq-panel"><h2>Check a closed reporting month</h2><form className="hq-decision-form" action={manageManifest}>
  <input type="hidden" name="op" value="request"/><label>Department report<select name="dataset" required>{w.datasets.map(d=><option key={d} value={d}>{financeDatasets[d]}</option>)}</select></label>
  <label>Month (Manila time)<select name="period" required>{closedMonths(now).map(m=><option key={m} value={m}>{m.slice(0,7)}</option>)}</select></label>
  <label className="hq-confirm"><input name="confirmed" type="checkbox" value="yes" required/>Request the currently approved exact source revision.</label><button disabled={!w.datasets.length}>Check source</button></form>
  <p>Source checks do not transfer financial rows. Registration, transfer and publication remain separate.</p></section>
  <section className="hq-panel"><header><h2>Source check history</h2><Link href="/admin/report-publication">Open publication queue</Link></header>
- {!w.rows.length?<p>No source checks have been requested.</p>:w.rows.map(x=><article key={x.dataset+"/"+x.period} className="hq-panel">
+ {!w.rows.length?<p>No source checks have been requested. Select a department and closed month above, after the department Finance Steward approves a source revision.</p>:w.rows.map(x=><article key={x.dataset+"/"+x.period} className="hq-panel">
  <header><h3>{financeDatasets[x.dataset]} · {x.period.slice(0,7)}</h3><strong>{labels[x.state]}</strong></header>
- <p>Last verified: {time(x.observed_at)}</p>
+ <p>Last verified: {time(x.observed_at)}</p>{x.state==="unavailable"&&<p role="status">The department must reconcile the closed period and approve a current source revision before HQ can register it. This is not evidence of zero activity.</p>}{x.state==="error"&&<p role="alert">Source verification did not complete. Check the connection and retry; no approval is inferred.</p>}
  {x.permission_id&&<p>{x.revoked_at?"Registered permission revoked":x.lease_until&&Date.parse(x.lease_until)>now?"Registered permission current":"Registered permission unavailable"} · {time(x.lease_until)}</p>}
  {x.manifest&&<><dl className="hq-fields"><dt>Revision</dt><dd>{x.manifest.revision}</dd><dt>Source cutoff</dt><dd>{time(x.manifest.through)}</dd><dt>Source approval expires</dt><dd>{time(x.manifest.expires_at)}</dd></dl>
  <details><summary>Exact manifest and source evidence fingerprints</summary><dl><dt>Packet digest</dt><dd style={{overflowWrap:"anywhere"}}>{x.manifest.digest}</dd><dt>Steward approval</dt><dd style={{overflowWrap:"anywhere"}}>{x.manifest.steward_proof}</dd><dt>Reconciliation</dt><dd style={{overflowWrap:"anywhere"}}>{x.manifest.reconciliation_proof}</dd><dt>Disclosure</dt><dd style={{overflowWrap:"anywhere"}}>{x.manifest.disclosure_proof}</dd></dl></details></>}
