@@ -14,3 +14,5 @@ test("technical checked routes and enabled jobs are not the same as real job suc
 });
 
 test("investigation count excludes declined and returned proposals",()=>assert.equal(summarizeCases([{id:"a",outcome:"decline"},{id:"b",outcome:"return"},{id:"c",outcome:"investigate"}]).investigations,1));
+
+test("published withheld status is counted separately from missing coverage",()=>{const r=summarizeDirectory([{dataset:"a",latest_period:"2026-11-01",coverage:"withheld"},{dataset:"b",latest_period:null,coverage:null}]);assert.equal(r.authorized,2);assert.equal(r.published,1);assert.equal(r.withheld,1);});
