@@ -71,3 +71,5 @@
  .hq-rev .hq-decision-form button{justify-self:stretch;width:100%}
  .hq-rev .hq-launch{grid-template-columns:minmax(0,1fr)}
 }
+
+.hq-investigation-progress{border:1px solid #cbd5e1;background:#f8fafc;padding:12px 14px;border-radius:7px;margin:12px 0}.hq-investigation-progress h3{font-size:.95rem;margin:0 0 5px}.hq-investigation-progress p{font-weight:600;margin:0 0 10px}.hq-investigation-progress ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}.hq-investigation-progress li{border-left:2px solid #94a3b8;padding-left:8px;min-width:0}.hq-investigation-progress li strong,.hq-investigation-progress li span{display:block;font-size:.78rem;overflow-wrap:anywhere}.hq-investigation-progress small{font-size:.75rem;color:#475569}@media(max-width:600px){.hq-investigation-progress ol{grid-template-columns:1fr}}

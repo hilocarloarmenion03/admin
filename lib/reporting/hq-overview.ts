@@ -10,7 +10,7 @@ export function summarizeCases(rows:Decision[]|null){
  if(!rows)return null;
  const seen=new Set<string>();
  for(const row of rows){if(!row||typeof row.id!=="string"||seen.has(row.id)||![null,"investigate","return","decline"].includes(row.outcome))return null;seen.add(row.id);}
- return {pending:rows.filter(r=>r.outcome===null).length,resolved:rows.filter(r=>r.outcome!==null).length};
+ return {pending:rows.filter(r=>r.outcome===null).length,resolved:rows.filter(r=>r.outcome!==null).length,investigations:rows.filter(r=>r.outcome==="investigate").length};
 }
 export const pathName=(path:Decision["path"])=>path==="manga_to_anime"?"Manga → Anime":"Anime → Merchandise";
 export const outcomeName=(outcome:Decision["outcome"])=>outcome==="investigate"?"Investigation approved":outcome==="return"?"Returned for information":outcome==="decline"?"Declined":"Pending";

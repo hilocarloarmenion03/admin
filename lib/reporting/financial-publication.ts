@@ -38,3 +38,9 @@ export function followup(outcome:string|null,detail:CaseDetail|null):string{
  default:return "Delivery status unavailable";
  }
 }
+
+// Milestones describe confirmed historical evidence, not current authorization or commercial execution.
+export function investigationMilestones(detail:CaseDetail|null){
+ const at=(v:unknown):string|null=>timestamp(v)?v as string:null;
+ return [{label:"Department receipt",at:at(detail?.delivered_at)},{label:"Acknowledgment",at:at(detail?.acknowledged_at)},{label:"Findings received",at:at(detail?.findings_received_at)}];
+}
