@@ -1,0 +1,21 @@
+# V2 core completion — frozen scope (December 7, 2026)
+
+This is the finite P1 classroom acceptance checklist, derived from the existing V2 business process. Do not add optional features as blockers. Existing rights, privacy, payment correctness and role boundaries remain required. P2 usability/reliability improvements and P3 enterprise expansion are separate from core completion.
+
+| Core business loop | Completion evidence | Current status |
+|---|---|---|
+| Manga & Light Novel | Existing supplier submission and admin approval; digital purchase opens library; print purchase reaches delivery and reader history; payment and stock reconcile; supplier settlement/statement flow uses actual eligible records. | Main customer/supplier loop demonstrated; month-end supplier statement not yet exercised with eligible closed period. |
+| Anime | Licensor/producer submission, clearance and release; confirmed subscription; authorized subscriber plays a released episode; rights and expiry gates deny invalid access; accepted supply has traceable settlement. | Subscription/license settlement and scheduled release verified; positive paid playback remains unverified. Glass Ferry rights start December 13 00:00 Manila. No early playback. Producer delivery is not a defect if deliverable legitimately outstanding. |
+| Merchandise | Supplier quote/approved purchase, stock receipt/listing, buyer checkout, dispatch/delivery and consistent paid/stock records. | Main flow demonstrated on existing classroom orders. Pending bulk manufacturing is a business state, not proof of a software defect. |
+| Headquarters | Real reconciled department report reaches HQ, approved executive can read it, unauthorized account cannot; HQ can make recorded decisions with evidence. | Dec 6 inventory exact-digest report published and read successfully; remaining monthly reports must await eligible periods and privacy thresholds. |
+| Interdepartmental | Source proposal and independent review → signed HQ intake/decision → receiving department acknowledgment and independently reviewed findings → HQ receipt/source feedback. | Both pathways demonstrated. Needs-information findings are legitimate decisions, not a defect. Actual new investment requires real rights, specification, quote, and budget; do not manufacture an approval. |
+
+Acceptance requires real classroom transactions and role isolation, not merely a feature in source code. Database/RPC role simulation is not equivalent to authenticated browser QA. Final browser acceptance of the current production frontends remains open across all 14 role types. Real payment-provider settlement, physical delivery, and live-user launch are outside classroom simulation.
+
+P1 remaining: (1) verify positive paid playback on a legitimately released episode; (2) verify existing month-end settlement/reporting with eligible closed evidence rather than fabricating dates or activity; (3) authenticate and exercise the production UI for all role types, repair any essential workflow blockers; (4) verify actual investment execution when sufficient rights/quote/budget evidence exists. No extra account types, optional automation or new modules required. A legitimate pending/held state with a clear reason and next action is not a new development task. Do not count calendar waiting or a business decision not to proceed as missing functionality. No percentage until checklist evidence is explicit.
+
+## Verified production inventory handoff
+
+December 6 Manila close, revision 1: 0 opening + 24 received - 2 dispatched = 22 on hand; 1 reserved, 0 quarantined, 21 available; 275000 centavos valuation. School-only ledger, not physical count or real stock. Source scope exact manifest, trusted operator review and permission e8be898c-57e7-4f88-9944-1534c504f26d, digest 975ac392e391c0ada44bfe209d4e4b05e2637b862c0fe1a24e3ef3e019f8a7fa; signed transfer accepted at first attempt, HQ published December 7 15:14 Manila. Existing approved executive report RPC returned exact numbers; technical-admin access denied. Permission expires December 21 15:13 Manila. No synthetic prior data, no new schema or role. No frontend deployment required for this data-only acceptance.
+
+[Business process](business-process.md) · [Opportunity workflow](../opportunity-reviews.md)
