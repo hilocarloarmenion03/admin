@@ -1,4 +1,5 @@
 "use client";
+import Link from "@/app/components/workspace-link";
 import {useSearchParams,usePathname} from "next/navigation";
 import {useState,useEffect} from "react";
 export type Staff={id:string;email:string|null;role:"executive"|"tech_admin";confirmed:boolean;assigned_at:string};
@@ -20,5 +21,5 @@ export default function StaffDirectory({staff}:{staff:Staff[]}){
  <label>Role<select value={role} onChange={e=>change({role:e.target.value})}><option value="all">All roles</option><option value="executive">Executive</option><option value="tech_admin">Technical Admin</option></select></label>
  <label>Email verification<select value={verification} onChange={e=>change({verification:e.target.value})}><option value="all">All statuses</option><option value="verified">Verified</option><option value="pending">Pending</option></select></label>
  </div><div className="hq-dept-row"><span aria-live="polite">{rows.length} of {staff.length} staff accounts</span>{(q||role!=="all"||verification!=="all")&&<button type="button" onClick={()=>change({q:"",role:"all",verification:"all"})}>Clear filters</button>}</div>
- {rows.length===0?<p>No matching staff accounts.</p>:<div className="hq-table-scroll hq-record-scroll" role="region" aria-label="Staff accounts" tabIndex={0}><table className="hq-table"><thead><tr><th scope="col">Staff account</th><th scope="col">Role</th><th scope="col">Email verification</th><th scope="col">Assigned (PHT)</th></tr></thead><tbody>{rows.map(s=><tr key={s.id}><td>{s.email??"Unavailable"}</td><td>{s.role==="executive"?"Executive":"Technical Admin"}</td><td>{s.confirmed?"Verified":"Pending"}</td><td>{new Date(s.assigned_at).toLocaleDateString("en-PH",{timeZone:"Asia/Manila"})}</td></tr>)}</tbody></table></div>}</>;
+ {rows.length===0?<p>No matching staff accounts.</p>:<div className="hq-table-scroll hq-record-scroll" role="region" aria-label="Staff accounts" tabIndex={0}><table className="hq-table"><thead><tr><th scope="col">Staff account</th><th scope="col">Role</th><th scope="col">Email verification</th><th scope="col">Assigned (PHT)</th><th scope="col">Activity</th></tr></thead><tbody>{rows.map(s=><tr key={s.id}><td>{s.email??"Unavailable"}</td><td>{s.role==="executive"?"Executive":"Technical Admin"}</td><td>{s.confirmed?"Verified":"Pending"}</td><td>{new Date(s.assigned_at).toLocaleDateString("en-PH",{timeZone:"Asia/Manila"})}</td><td><Link href={"/admin/activity?"+new URLSearchParams({department:"hq",actor:s.id,category:"people",days:"30"})}>View activity →</Link></td></tr>)}</tbody></table></div>}</>;
 }
