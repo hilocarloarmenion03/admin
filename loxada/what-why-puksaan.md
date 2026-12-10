@@ -20,3 +20,6 @@ Responsive components have deliberate minimum and maximum dimensions. Loading sk
 QA gate: check desktop/mobile layouts, empty/loading/error/permission states, keyboard and touch operation, data truth, and the complete relevant business workflow. Report unverified checks honestly. A build passing is not the same as UI or workflow passing.
 
 Merchandise-specific rule: the entire catalog product box (not just artwork) is 1:1 across responsive widths. Preserve legibility by reducing the number of columns rather than squeezing content; use the details page for additional information.
+
+## Design-choice defense (mandatory)
+For every retained element also justify its form: control type, placement, prominence, typography, spacing, visual grouping, default selection, responsive behavior, loading and feedback. Compare plausible alternatives; keep only the design that supports the actual decision or action with the least unnecessary effort. Familiar patterns alone do not justify a feature. Start from the highest-level role and process and work down to each visible element. Design overview last, after functional workspaces mature. Document the reason and evidence; distinguish implemented behavior from proposals and unverified QA.

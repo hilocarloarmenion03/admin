@@ -106,3 +106,28 @@
 .hq-rev .hq-audit-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:10px;align-items:end}.hq-audit-filters label{display:grid;gap:4px;font-size:.82rem;min-width:0}.hq-audit-filters select,.hq-audit-filters input{width:100%;min-width:0;min-height:44px;border:1px solid #a5b2c4;border-radius:6px;background:white;padding:8px;color:#172a44}.hq-audit-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;grid-column:1/-1}.hq-audit-actions button{min-height:40px}.hq-audit-sources{display:flex;flex-wrap:wrap;gap:6px 14px;padding-block:8px;color:#475569;font-size:.76rem;border-bottom:1px solid #e5e9ef}.hq-record-detail .hq-fields dd{overflow-wrap:anywhere}.hq-audit-filters~.hq-record-grid .hq-record-scroll{max-height:clamp(200px,calc(100dvh - 440px),600px)}@media(max-width:760px),(max-height:550px){.hq-audit-filters~.hq-record-grid .hq-record-scroll{max-height:none}.hq-audit-filters input,.hq-audit-filters select{font-size:16px}}
 
 .hq-rev .hq-tabs button.hq-active-filter{border-bottom:2px solid #245ba5;color:#245ba5;font-weight:600}.hq-rev .hq-tabs button{border:0;border-radius:0;background:transparent;min-height:44px;padding:8px 12px;color:#475569;cursor:pointer}.hq-rev .hq-record-detail details{border-top:1px solid #dce3eb;margin-top:12px;padding-top:8px}.hq-rev .hq-record-link{overflow-wrap:anywhere}.hq-rev .hq-record-workspace .hq-table td{overflow-wrap:normal}
+
+/* What–Why Puksaan: task-first filter and bounded detail surfaces. */
+.hq-rev .hq-compact-filters{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+.hq-rev .hq-compact-filters label{display:grid;gap:4px;min-width:0;font-size:.82rem}
+.hq-rev .hq-compact-filters :is(input,select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;padding:8px 10px;border:1px solid #a5b2c4;border-radius:6px;background:white;color:#172a44}
+.hq-rev .hq-compact-filters button,.hq-rev .hq-context-actions button{min-height:40px}
+.hq-rev .hq-secondary-filters{margin:6px 0;font-size:.84rem;color:#475569;min-width:0}
+.hq-rev .hq-secondary-filters summary{min-height:36px;padding:8px 0;cursor:pointer}
+.hq-rev .hq-secondary-filters[open] .hq-compact-filters{margin:8px 0}
+.hq-rev .hq-record-toolbar>.hq-secondary-filters{flex:1;margin:0}
+.hq-rev .hq-context-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hq-rev .hq-context-actions a{display:inline-flex;align-items:center;min-height:44px}
+.hq-rev .hq-record-link{text-decoration:none;line-height:1.35}
+.hq-rev .hq-record-link:hover{background:#f4f7fb;text-decoration:none}
+.hq-rev .hq-record-link[aria-current]{background:#edf3fb}
+.hq-rev .hq-record-link strong{font-size:.92rem}
+.hq-rev .hq-record-detail h4{margin:12px 0 6px;font-size:.9rem}
+.hq-rev .hq-empty{padding:14px 0;color:#475569;margin:0}
+.hq-rev .hq-local-tabs{margin:0;gap:3px}
+.hq-rev .hq-inline-meta{display:block;color:#475569;margin-top:3px}
+.hq-rev .hq-staff-workspace .hq-record-grid,.hq-rev .hq-audit-workspace .hq-record-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.hq-rev .hq-audit-workspace .hq-record-scroll,.hq-rev .hq-staff-workspace .hq-record-scroll{max-height:clamp(200px,calc(100dvh - 430px),620px)}
+.hq-rev .hq-sync-workspace .hq-record-scroll{max-height:clamp(200px,calc(100dvh - 380px),650px)}
+@media(max-width:760px){.hq-rev .hq-compact-filters{grid-template-columns:minmax(0,1fr)}.hq-rev .hq-compact-filters :is(input,select){font-size:16px}.hq-rev .hq-staff-workspace .hq-record-grid,.hq-rev .hq-audit-workspace .hq-record-grid{grid-template-columns:1fr}.hq-rev .hq-audit-workspace .hq-record-scroll,.hq-rev .hq-staff-workspace .hq-record-scroll,.hq-rev .hq-sync-workspace .hq-record-scroll{max-height:none}}
+@media(max-height:550px){.hq-rev .hq-audit-workspace .hq-record-scroll,.hq-rev .hq-staff-workspace .hq-record-scroll,.hq-rev .hq-sync-workspace .hq-record-scroll{max-height:none}}
