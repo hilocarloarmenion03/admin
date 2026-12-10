@@ -1,0 +1,3 @@
+# Prospective case outcome objectives
+
+Migration 20261206054642 installed. Exact HQ proposal revision, verified executive audience, approved investigation, route-specific measure (verified viewing endings or delivered merchandise units), explicitly recorded positive target, future Manila start date and fixed 30-day window. Immutable, no retroactive target, no spending authority. No actual result until independently approved matching-window evidence arrives. No synthetic target. Anonymous and direct table writes denied; unauthorized calls rejected. Positive signed-in use and approved outcome transport remain pending.

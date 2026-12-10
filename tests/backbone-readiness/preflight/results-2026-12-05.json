@@ -1,0 +1,26 @@
+[
+  {
+    "system": "manga",
+    "checked": 77,
+    "passed": 77,
+    "failed": []
+  },
+  {
+    "system": "anime",
+    "checked": 79,
+    "passed": 79,
+    "failed": []
+  },
+  {
+    "system": "merch",
+    "checked": 71,
+    "passed": 71,
+    "failed": []
+  },
+  {
+    "system": "hq",
+    "checked": 70,
+    "passed": 70,
+    "failed": []
+  }
+]

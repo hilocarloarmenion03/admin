@@ -1,3 +1,5 @@
+> Historical release notes; current HQ route is Systems → Report publication. See current architecture and diary for subsequent changes.
+
 # Release workspaces
 
 Use these screens with the decision references and source records authorized under the [V2 decisions](decisions.md). Staff can execute a delegated decision from the workspace after the required review.

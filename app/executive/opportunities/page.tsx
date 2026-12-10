@@ -1,51 +1,32 @@
-import { redirect } from "next/navigation";
-import { requireRole } from "@/lib/auth/authorization";
-import { createClient } from "@/lib/supabase/server";
-
-type Proposal = {
-  id: string; path: string; subject_ref: string; revision: number;
-  period_start: string; period_end: string; rationale: string; rights_inquiry: string;
-  product_category: string | null; outcome: string | null; reason: string | null;
-  evidence_ref: string; evidence_revision: number;
-};
-
-async function review(form: FormData) {
-  "use server";
-  await requireRole("executive");
-  const db = await createClient();
-  const { error } = await db.rpc("hq_review_opportunity", {
-    p_id: form.get("id"), p_outcome: form.get("outcome"), p_reason: form.get("reason"),
-  });
-  redirect(error ? "/executive/opportunities?result=error" : "/executive/opportunities?result=saved");
-}
-
-export default async function Opportunities({ searchParams }: {
-  searchParams: Promise<{ result?: string }>;
-}) {
-  await requireRole("executive");
-  const db = await createClient();
-  const { data, error } = await db.rpc("hq_opportunities_for_review");
-  const { result } = await searchParams;
-  return <main><h1>Decisions</h1>
-    {result === "error" && <p role="alert">Decision could not be saved. Check the current proposal and try again.</p>}
-    {result === "saved" && <p role="status">Decision recorded.</p>}
-    {error ? <p role="alert">Reviews are unavailable.</p> : (data as Proposal[]).length === 0
-      ? <p>No department proposals have reached Headquarters.</p>
-      : (data as Proposal[]).map(p => <article key={p.id}>
-        <h2>{p.subject_ref}</h2>
-        <p>{p.path === "manga_to_anime" ? "Anime adaptation" : "Merchandise investigation"} · Revision {p.revision}</p>
-        <p>{p.rationale}</p><p>Evidence period {p.period_start} – {p.period_end}</p>
-        <p>Evidence {p.evidence_ref} · Revision {p.evidence_revision}</p>
-        <p>Rights inquiry · {p.rights_inquiry}</p>
-        {p.product_category && <p>Product category · {p.product_category}</p>}
-        {p.outcome ? <p>Decision · {p.outcome} · {p.reason}</p> : <form action={review}>
-          <input type="hidden" name="id" value={p.id} />
-          <label>Feasibility decision <select name="outcome" required defaultValue="">
-            <option value="" disabled>Select a decision</option><option value="investigate">Approve investigation</option>
-            <option value="return">Return for information</option><option value="decline">Decline</option>
-          </select></label>
-          <label>Reason <input name="reason" maxLength={240} required /></label><button>Record decision</button>
-        </form>}
-      </article>)}
-  </main>;
+import Link from "@/app/components/workspace-link";
+import {DecisionTabs} from "@/app/components/hq-workspace-tabs";
+import OutcomeObjective from "./outcome-objective";
+import {redirect} from "next/navigation";
+import {requireRole} from "@/lib/auth/authorization";
+import {createClient} from "@/lib/supabase/server";
+import {followup,investigationMilestones,id as validId} from "@/lib/reporting/financial-publication";
+import {summarizeCases,pathName,outcomeName,type Decision} from "@/lib/reporting/hq-overview";
+async function review(form:FormData){"use server";await requireRole("executive");const id=String(form.get("id")??"");const outcome=String(form.get("outcome")??"");const reason=String(form.get("reason")??"").trim();
+ if(!validId(id)||!["investigate","return","decline"].includes(outcome)||!reason||reason.length>240)redirect("/executive/opportunities?result=error");
+ const db=await createClient();const {error}=await db.rpc("hq_review_opportunity",{p_id:id,p_outcome:outcome,p_reason:reason});redirect("/executive/opportunities?state="+(error?"all":"resolved")+"&case="+encodeURIComponent(id)+"&result="+(error?"error":"saved"));}
+export default async function Page({searchParams}:{searchParams:Promise<{case?:string;state?:string;tab?:string;result?:string}>}){
+ await requireRole("executive");const query=await searchParams;const db=await createClient();const {data,error}=await db.rpc("hq_opportunities_for_review");
+ const rows=!error&&Array.isArray(data)?data as Decision[]:null;const counts=summarizeCases(rows);
+ const state=query.state==="investigations"?"investigations":query.state==="resolved"?"resolved":query.state==="all"?"all":"pending";
+ const visible=counts&&rows?rows.filter(p=>state==="all"||(state==="investigations"?p.outcome==="investigate":state==="resolved"?p.outcome!==null:p.outcome===null)):[];
+ const selected=counts&&rows?(visible.find(p=>p.id===query.case)??visible[0]):undefined;const tab=query.tab==="evidence"?"evidence":query.tab==="history"?"history":query.tab==="outcome"?"outcome":"summary";
+ const [detailResult,exchangeResult]=await Promise.all([selected?db.rpc("hq_case_detail",{p_id:selected.id}):Promise.resolve(null),db.rpc("hq_opportunity_exchange_status")]);
+ const [ownerAccess,disclosureAccess]=await Promise.all([db.rpc("hq_owner_access"),db.rpc("disclosure_review_queue")]);
+ const [objective,outcomeResult]=selected&&tab==="outcome"?await Promise.all([db.rpc("hq_outcome_objective",{p_case:selected.id}),db.rpc("hq_outcome_result",{p_case:selected.id})]):[null,null];
+ const exchanges=!exchangeResult.error&&Array.isArray(exchangeResult.data)?exchangeResult.data as {dataset:string;last_success:string|null;status:string;blocked:number|null}[]:null;
+ const detail=detailResult&&!detailResult.error?detailResult.data:null;
+ const evidence=detail?.evidence??null;
+ const catalogEvidence=evidence?.dataset==="catalog_readiness";
+ const milestones=selected?.outcome==="investigate"?investigationMilestones(detail):null;
+ const date=(v:string)=>new Date(v).toLocaleString("en-PH",{timeZone:"Asia/Manila"});
+ const url=(id:string,t:string)=>"/executive/opportunities?state="+state+"&case="+encodeURIComponent(id)+"&tab="+t;
+ return <main className="hq-dashboard"><h1>Decisions</h1><DecisionTabs owner={!ownerAccess.error&&ownerAccess.data===true} disclosure={!disclosureAccess.error&&Array.isArray(disclosureAccess.data)}/><h2>Business opportunities</h2>{exchanges===null?<p role="status">Proposal sync status unavailable.</p>:exchanges.length>0&&<details className="hq-panel"><summary>Proposal sync</summary>{exchanges.map(s=><div className="hq-dept-row" key={s.dataset}><strong>{s.dataset==="manga_title_engagement_monthly"?"Manga":"Anime"}</strong><span>{s.status==="checked"?"Checked":s.status==="publication_pending"?"Awaiting published evidence":s.status==="retrying"?"Retrying":"Unavailable"}{s.last_success?" · "+date(s.last_success):""}</span></div>)}</details>}{query.result==="error"&&<p role="alert">Decision could not be saved. Check the current revision.</p>}{query.result==="saved"&&<p role="status">Decision recorded.</p>}
+ {!counts?<p role="alert">Reviews unavailable.</p>:<><nav className="hq-tabs" aria-label="Case filters">{[["pending","Needs decision ("+counts.pending+")"],["investigations","Approved investigations ("+counts.investigations+")"],["resolved","Decision history ("+counts.resolved+")"],["all","All"]].map(([v,label])=><Link key={v} aria-current={state===v?"page":undefined} href={"/executive/opportunities?state="+v}>{label}</Link>)}</nav><div className="hq-case-grid"><section className="hq-panel hq-case-list" aria-label="Cases">{visible.length?visible.map(p=><Link key={p.id} scroll={false} href={url(p.id,"summary")} aria-current={selected?.id===p.id?"page":undefined}><strong>{p.subject_ref}</strong><small>{pathName(p.path)} · Revision {p.revision}</small><span>{outcomeName(p.outcome)}</span></Link>):<p>No matching cases.</p>}</section>
+ {selected&&<section className="hq-panel hq-case-detail"><header><div><h2>{selected.subject_ref}</h2><small>{pathName(selected.path)} · Revision {selected.revision}</small></div><span>{outcomeName(selected.outcome)}</span></header>{milestones&&<section className="hq-investigation-progress" aria-label="Feasibility progress"><h3>Investigation progress</h3><p role="status">{followup(selected.outcome,detail)}</p><ol>{milestones.map(m=><li key={m.label}><strong>{m.label}</strong><span>{m.at?date(m.at):"Not confirmed"}</span></li>)}</ol><small>Feasibility only · commercial execution and results are not confirmed here.</small></section>}<nav className="hq-tabs" aria-label="Case detail">{(selected.outcome==="investigate"?["summary","evidence","history","outcome"]:["summary","evidence","history"]).map(t=><Link key={t} scroll={false} aria-current={tab===t?"page":undefined} href={url(selected.id,t)}>{t[0].toUpperCase()+t.slice(1)}</Link>)}</nav>
+ {tab==="outcome"?<OutcomeObjective caseId={selected.id} raw={objective?.error?null:objective?.data} result={outcomeResult?.error?null:outcomeResult?.data}/>:tab==="summary"?<><dl className="hq-fields"><dt>Requested action</dt><dd>Feasibility investigation</dd>{catalogEvidence&&<><dt>Evidence basis</dt><dd>Current catalog readiness only — demand not established.</dd></>}<dt>Rationale</dt><dd>{selected.rationale}</dd><dt>Rights inquiry</dt><dd>{selected.rights_inquiry}</dd>{selected.product_category&&<><dt>Product category</dt><dd>{selected.product_category}</dd></>}<dt>Commitment</dt><dd>Not authorized by this review</dd><dt>Supporting evidence</dt><dd>{!evidence?"Current evidence unavailable":catalogEvidence?"Catalog readiness only":<>{selected.path==="manga_to_anime"?"Reading starts":"Viewing starts"}: {evidence.starts??"Unavailable"} · verified completions: {evidence.completions??"Unavailable"}</>} <Link href={url(selected.id,"evidence")} scroll={false}>Inspect exact evidence →</Link></dd></dl>{selected.outcome?<><p>{outcomeName(selected.outcome)} · {selected.reason}</p>{selected.outcome==="investigate"&&<p>{followup(selected.outcome,detail)} {detail?.delivery_status==="awaiting_review"&&<Link href="/executive/disclosure-review">Open disclosure review</Link>}</p>}</>:<form action={review} className="hq-decision-form"><input type="hidden" name="id" value={selected.id}/><label>Decision<select name="outcome" required defaultValue=""><option value="" disabled>Select decision</option><option value="investigate" disabled={!evidence}>Authorize feasibility investigation</option><option value="return">Return for information</option><option value="decline">Decline</option></select></label><label>Reason<textarea name="reason" maxLength={240} required rows={3}/></label><button type="submit">Record decision</button></form>}</>:tab==="evidence"?<dl className="hq-fields"><dt>{catalogEvidence?"Catalog reference month":"Evidence period"}</dt><dd>{catalogEvidence?selected.period_start.slice(0,7):selected.period_start+" – "+selected.period_end}</dd><dt>Evidence reference</dt><dd>{selected.evidence_ref}</dd><dt>Evidence revision</dt><dd>{selected.evidence_revision}</dd><dt>Approval reference</dt><dd>{selected.approval_ref??"Unavailable"}</dd><dt>Evidence content</dt><dd>{catalogEvidence?"Independently approved catalog readiness":evidence?"Verified published revision":"Unavailable or no longer authorized"}</dd>{catalogEvidence?<><dt>Catalog title</dt><dd>{evidence.title}</dd><dt>Catalog availability</dt><dd>{evidence.availability==="scheduled"?"Scheduled — not released":"Listed"}</dd><dt>Demand evidence</dt><dd>Not supplied. No popularity, sales, viewing or performance claim. Investigation only; rights and commitment require separate decisions.</dd></>:evidence&&<><dt>{selected.path==="manga_to_anime"?"Reading starts":"Viewing starts"}</dt><dd>{evidence.starts}</dd><dt>Verified completions</dt><dd>{evidence.completions}</dd><dt>Distinct local accounts</dt><dd>{evidence.distinct_accounts}</dd>{typeof evidence.watch_seconds==="number"&&<><dt>Verified viewing seconds</dt><dd>{evidence.watch_seconds}</dd></>}<dt>Source cutoff</dt><dd>{date(evidence.through_time)}</dd></>}</dl>:<ol className="hq-timeline"><li><strong>HQ submission recorded</strong><small>{selected.submitted_at?new Date(selected.submitted_at).toLocaleString("en-PH",{timeZone:"Asia/Manila"}):"Date unavailable"} · Revision {selected.revision}</small></li>{selected.outcome&&<li><strong>{outcomeName(selected.outcome)}</strong><small>{detail?.decided_at?date(detail.decided_at)+" · ":""}{selected.reason}</small></li>}{detail?.delivered_at&&<li><strong>Department received investigation</strong><small>{date(detail.delivered_at)}</small></li>}{detail?.acknowledged_at&&<li><strong>Department acknowledged</strong><small>{date(detail.acknowledged_at)}</small></li>}{detail?.conclusion&&<li><strong>{detail.conclusion.replaceAll("_"," ")}</strong><small>{detail.findings_at?date(detail.findings_at):""}</small><p>{detail.findings}</p></li>}{detail?.findings_received_at&&!detail?.conclusion&&<li><strong>Findings previously received</strong><small>Current disclosure unavailable</small></li>}{selected.outcome==="investigate"&&!detail?.delivered_at&&<li>Awaiting confirmed departmental receipt</li>}</ol>}</section>}</div></>}</main>;
 }

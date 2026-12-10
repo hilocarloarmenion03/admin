@@ -1,3 +1,4 @@
+import {partitionRows,integer,validDay} from "./publication.ts";
 import type {directory} from "./directory";
 export type Subject = Exclude<keyof typeof directory,"reading">;
 export type ReportRow = {
@@ -44,13 +45,14 @@ export const measures: Record<Subject, Measure[]> = {
 };
 
 export function calendarPeriods(from: string, through: string, monthly: boolean) {
+  if(!validDay(from,monthly)||!validDay(through,monthly)||from>through)return [];
   const dates: string[] = [];
   const cursor = new Date(from + "T00:00:00Z");
-  while (Number.isFinite(cursor.valueOf()) && cursor.toISOString().slice(0,10) <= through) {
+  while (Number.isFinite(cursor.valueOf()) && cursor.toISOString().slice(0,10) <= through && dates.length<732) {
     dates.push(cursor.toISOString().slice(0,10));
     if (monthly) cursor.setUTCMonth(cursor.getUTCMonth()+1); else cursor.setUTCDate(cursor.getUTCDate()+1);
   }
-  return dates;
+  return dates.at(-1)===through?dates:[];
 }
 
 export function groupKey(day: string, depth: number) {
@@ -66,37 +68,41 @@ export function memberKey(subject:Subject,row:ReportRow){
 }
 
 export function factIndex(rows: ReportRow[], subject: Subject) {
-  const index = new Map<string, {coverage: ReportRow["coverage"]; facts: Map<string, ReportRow[]>}>();
-  for (const row of rows) {
-    const partition = index.get(row.period) ?? {coverage:row.coverage, facts:new Map<string,ReportRow[]>()};
-    const member = memberKey(subject,row);
-    if (member) {
-      const facts = partition.facts.get(member) ?? [];
-      facts.push(row);
-      partition.facts.set(member,facts);
-    }
-    index.set(row.period,partition);
+ const validId=(s:unknown):s is string=>typeof s==="string"&&s.trim().length>0&&s.length<=160;
+ const index=partitionRows(rows,r=>r.period,r=>{
+  const key=memberKey(subject,r);
+  if(!validId(key))return null;
+  if(subject==="books")return r.format==="digital"||r.format==="print"?JSON.stringify([key,r.format]):null;
+  if(subject==="inventory")return validId(r.warehouse_id)?JSON.stringify([key,r.warehouse_id]):null;
+  return JSON.stringify([key]);
+ },r=>[r.volume_id,r.format,r.offer_id,r.title_id,r.sku_id,r.warehouse_id,...measures[subject].filter(m=>m!=="completion_rate").map(m=>r[m as Quantity])].some(v=>v!==null&&v!==undefined),subject!=="inventory");
+ return new Map([...index].map(([period,p])=>{
+  const facts=new Map<string,ReportRow[]>();
+  for(const row of p.facts.values()){
+   const key=memberKey(subject,row);
+   if(key){const list=facts.get(key)??[];list.push(row);facts.set(key,list);}
   }
-  return index;
+  return [period,{...p,facts}] as const;
+ }));
 }
 
 export function displayValue(index: ReturnType<typeof factIndex>, subject: Subject, days: string[], members: string[],
   warehouses: string[], metric: Measure) {
-  if (!days.length) return "Unavailable";
+  if (!days.length || new Set(days).size!==days.length || new Set(members).size!==members.length || new Set(warehouses).size!==warehouses.length || !measures[subject].includes(metric)) return "Unavailable";
   // Stock is an ending balance on the last selected calendar day, including for totals.
-  const dates = subject === "inventory" || metric === "month_end_active" ? days.slice(-1) : days;
+  const dates = subject === "inventory" || metric === "month_end_active" ? [...days].sort().slice(-1) : days;
   if (metric === "title_distinct_viewers" && (dates.length !== 1 || members.length !== 1)) return "Unavailable";
   let numerator = BigInt(0), denominator = BigInt(0);
-  const quantity = (value: number | string | null | undefined) =>
-    typeof value === "number" && Number.isSafeInteger(value) || typeof value === "string" && /^-?\d+$/.test(value) ? BigInt(value) : null;
+  const quantity = integer;
   for (const date of dates) {
     const partition = index.get(date);
     if (!partition) return "Unavailable";
     if (partition.coverage === "withheld") return "Withheld";
     if (partition.coverage !== "released" && partition.coverage !== "no_data") return "Unavailable";
+    if(metric === "title_distinct_viewers" && partition.coverage==="released" && !partition.facts.has(members[0]))return "Unavailable";
     for (const member of members) {
       const facts = partition.facts.get(member) ?? [];
-      if (subject === "inventory" && partition.coverage === "released" &&
+      if ((subject === "inventory" || metric==="month_end_active") && partition.coverage === "released" &&
         (!facts.length || warehouses.some(id=>!facts.some(row=>row.warehouse_id===id)))) return "Unavailable";
       for (const row of facts) {
         const scope=subject==="books"?row.format:row.warehouse_id;
@@ -106,7 +112,7 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
         numerator += n;
         if (metric === "completion_rate") {
           const starts = quantity(row.watch_starts);
-          if (starts === null || starts<BigInt(0)) return "Unavailable";
+          if (starts === null || starts<BigInt(0) || n>starts) return "Unavailable";
           denominator += starts;
         }
       }
@@ -122,4 +128,18 @@ export function displayValue(index: ReturnType<typeof factIndex>, subject: Subje
     return (numerator<BigInt(0)?"−₱":"₱")+(amount/BigInt(100)).toLocaleString("en-PH")+"."+(amount%BigInt(100)).toString().padStart(2,"0");
   }
   return numerator.toLocaleString("en-PH");
+}
+
+export function monthlyHistory(rows:ReportRow[],subject:Exclude<Subject,"inventory">,metric:Quantity,months:string[]){
+ const index=factIndex(rows,subject);
+ return months.map(month=>{
+  const part=index.get(month);
+  if(!part||part.coverage==="invalid"||part.coverage==="withheld")return {month,value:null};
+  if(part.coverage==="no_data")return {month,value:0};
+  let sum=BigInt(0);
+  for(const group of part.facts.values())for(const row of group){
+   const n=integer(row[metric]);if(n===null||n<BigInt(0))return {month,value:null};sum+=n;
+  }
+  return {month,value:sum<=BigInt(Number.MAX_SAFE_INTEGER)?Number(sum):null};
+ });
 }

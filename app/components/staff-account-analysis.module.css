@@ -58,3 +58,12 @@
 .notes p { margin:0; }
 @container (max-width:650px) { .board { grid-template-columns:minmax(0,1fr); } }
 @container (max-width:390px) { .toolbar { grid-template-columns:minmax(0,1fr); } }
+
+/* HQ visual integration: analysis remains a report, not a competing dashboard. */
+.intro{margin:12px 0 16px}.board{grid-template-columns:minmax(0, .75fr) minmax(0,1.5fr);gap:14px}
+.overview,.explore{border-radius:8px;padding:16px;border:1px solid #dce3eb;background:#fff;color:#172a44}
+.overview h2,.scope,.intro p,.notes{color:#475569}.total{font-size:2.7rem;letter-spacing:-.04em}.roleMix{margin-top:16px}
+.roleMix [data-role=executive]{background:#245ba5}.roleMix [data-role=tech_admin]{background:#94a9c7}
+.switcher{background:#e8edf5}.switcher a[aria-current],.filters summary,.period a,.groupHeading a,.groupDetail a,.sheet summary{color:#245ba5}
+.bar{background:#e8edf5}.bar span{background:#245ba5}.form{background:#f5f7fa}.groups{max-height:clamp(220px,45dvh,450px);overflow:auto}
+@container(max-width:650px){.board{grid-template-columns:1fr}.groups{max-height:none}}

@@ -1,3 +1,4 @@
+import {partitionRows,integer} from "../_reports/publication.ts";
 export type ReadingRow = {
   month: string;
   revision: number;
@@ -22,31 +23,47 @@ export function monthsBetween(from: string, to: string) {
 }
 
 export function readingIndex(rows: ReadingRow[]) {
-  const index = new Map<string, {coverage: ReadingRow["coverage"]; works: Map<string, ReadingRow>}>();
-  for (const row of rows) {
-    const month = row.month.slice(0,7);
-    const entry = index.get(month) ?? {coverage: row.coverage, works: new Map<string, ReadingRow>()};
-    if (row.work_id) entry.works.set(row.work_id, row);
-    index.set(month, entry);
+ const index=partitionRows(rows,r=>r.month,r=>typeof r.work_id==="string"&&r.work_id.trim().length>0&&r.work_id.length<=160?r.work_id:null,r=>[r.work_id,r.read_starts,r.read_completions,r.title_distinct_readers].some(v=>v!==null&&v!==undefined),true);
+ return new Map([...index].map(([month,p])=>[month.slice(0,7),{...p,works:p.facts}] as const));
+}
+export function readingValue(index: ReturnType<typeof readingIndex>, months: string[], works: string[], measure: Measure) {
+ if(!months.length||new Set(months).size!==months.length||new Set(works).size!==works.length)return "Unavailable";
+ if(measure==="title_distinct_readers"&&(months.length!==1||works.length!==1))return "Unavailable";
+ let total=BigInt(0),denominator=BigInt(0);
+ for(const month of months){
+  const entry=index.get(month);
+  if(!entry||entry.coverage==="invalid")return "Unavailable";
+  if(entry.coverage==="withheld")return "Withheld";
+  if(measure==="title_distinct_readers"&&entry.coverage==="released"&&!entry.works.has(works[0]))return "Unavailable";
+  for(const work of works){
+   const row=entry.works.get(work);
+   if(!row)continue;
+   const n=integer(row[measure==="completion_rate"?"read_completions":measure]);
+   if(n===null||n<BigInt(0))return "Unavailable";
+   total+=n;
+   if(measure==="completion_rate"){
+    const starts=integer(row.read_starts);
+    if(starts===null||starts<BigInt(0)||n>starts)return "Unavailable";
+    denominator+=starts;
+   }
   }
-  return index;
+ }
+ if(measure==="completion_rate"){
+  if(!denominator)return "N/A";
+  const tenths=(total*BigInt(1000)+denominator/BigInt(2))/denominator;
+  return (tenths/BigInt(10))+"."+(tenths%BigInt(10))+"%";
+ }
+ return total.toLocaleString("en-PH");
 }
 
-export function readingValue(index: ReturnType<typeof readingIndex>, months: string[], works: string[], measure: Measure) {
-  if (!months.length) return "Unavailable";
-  let starts = 0, completions = 0, readers = 0;
-  for (const month of months) {
-    const entry = index.get(month);
-    if (!entry) return "Unavailable";
-    if (entry.coverage === "withheld") return "Withheld";
-    for (const work of works) {
-      const row = entry.works.get(work);
-      starts += row?.read_starts ?? 0;
-      completions += row?.read_completions ?? 0;
-      readers += row?.title_distinct_readers ?? 0;
-    }
-  }
-  if (measure === "title_distinct_readers" && (months.length !== 1 || works.length !== 1)) return "Unavailable";
-  if (measure === "completion_rate") return starts ? (100 * completions / starts).toFixed(1) + "%" : "N/A";
-  return (measure === "read_starts" ? starts : measure === "read_completions" ? completions : readers).toLocaleString("en-PH");
+export function readingHistory(rows:ReadingRow[],months:string[]){
+ const index=readingIndex(rows);
+ return months.map(month=>{
+  const part=index.get(month.slice(0,7));
+  if(!part||part.coverage==="invalid"||part.coverage==="withheld")return {month,value:null};
+  if(part.coverage==="no_data")return {month,value:0};
+  let sum=BigInt(0);
+  for(const row of part.works.values()){const n=integer(row.read_starts);if(n===null||n<BigInt(0))return {month,value:null};sum+=n;}
+  return {month,value:sum<=BigInt(Number.MAX_SAFE_INTEGER)?Number(sum):null};
+ });
 }

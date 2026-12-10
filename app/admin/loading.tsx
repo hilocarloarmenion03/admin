@@ -1,5 +1,3 @@
-import LoadingScreen from "@/app/components/feedback/screen";
-
-export default function Loading() {
-  return <LoadingScreen label="Loading administration…" />;
-}
+import TechnicalLoading from "./technical-loading";
+import "../executive/overview.css";
+export default function Loading(){return <TechnicalLoading/>;}

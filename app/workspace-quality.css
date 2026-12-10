@@ -1,0 +1,23 @@
+/* Task-oriented workspace refinement. Department-specific layout and visual identity retained. */
+.hq-rev{--ux-accent:#245ba5;--ux-surface:#ffffff;--ux-line:#dbe3ee;--ux-ink:#172a44;--ux-muted:#56667b;--ux-bg:#f5f7fa;--ux-gap:16px}
+.hq-rev .workspace-content{min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+.hq-rev .workspace-content > main,.hq-rev .workspace-content > section{min-width:0;box-sizing:border-box}
+.hq-rev .workspace-content > main :is(h1,.sr-top h1){font-size:clamp(1.5rem,2.5vw,2.125rem);line-height:1.2;letter-spacing:-.035em;margin-block:0 8px}
+.hq-rev .workspace-content > main :is(.sr-top,.store-heading,.an-member-hero,.ink-member-hero){min-height:0;padding-block:8px 16px;margin-block:0 12px}
+.hq-rev .workspace-content > main.commercial{max-width:100%;padding:0;gap:16px}
+.hq-rev .workspace-content .commercial section,.hq-rev .workspace-content .commercial article,.hq-rev .workspace-content .commercial details{min-width:0}
+.hq-rev .workspace-content .commercial section{background:var(--ux-surface);border:1px solid var(--ux-line);border-radius:10px}
+.hq-rev .workspace-content .commercial :is(input:not([type=hidden]):not([type=checkbox]),select,textarea){color:var(--ux-ink);background:var(--ux-surface);border-color:var(--ux-line);color-scheme:light}
+.hq-rev .workspace-content .commercial form{max-width:min(100%,44rem)}
+.hq-rev .workspace-content .commercial button{background:var(--ux-accent);color:#fff;border:1px solid transparent;border-radius:7px;min-height:44px}
+.hq-rev .workspace-content .commercial details{padding:4px 8px;border:1px solid var(--ux-line);border-radius:8px;background:var(--ux-surface)}
+.hq-rev .workspace-content .commercial details>summary{border:0}
+.hq-rev .workspace-content .commercial nav{font-size:.85rem;line-height:1.6}
+.hq-rev .workspace-content :is(input,select,textarea,button,summary,a):focus-visible{outline:2px solid var(--ux-accent);outline-offset:3px}
+.hq-rev .workspace-skip{position:absolute;left:12px;top:8px;z-index:100;transform:translateY(-160%);background:var(--ux-surface);color:var(--ux-ink);padding:10px 14px;border-radius:6px}
+.hq-rev .workspace-skip:focus{transform:none}
+.workspace-nav-pending{display:inline-block;width:0;height:0;flex:none;pointer-events:none}
+.workspace-nav-pending[data-pending=true]{width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;margin-inline-start:6px;animation:workspaceSpin .7s linear infinite}
+@keyframes workspaceSpin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.workspace-nav-pending[data-pending=true]{animation:none}}
+.hq-rev .workspace-content>main{width:100%;max-width:100%;margin:0}.hq-rev .workspace-content>main:not(.hq-dashboard){display:grid;gap:16px;align-content:start}.hq-rev .hq-rev-nav a[aria-current]{box-shadow:inset 3px 0 0 #94bfff}.hq-tech .hq-rev-nav a[aria-current]{box-shadow:inset 3px 0 0 #245ba5}
+@media(max-width:760px){.hq-rev .workspace-content{padding:12px!important}.hq-rev .workspace-content>main{min-width:0}.hq-rev .workspace-content > main :is(h1,.sr-top h1){font-size:1.55rem}.hq-rev .workspace-content .commercial section{padding:14px}.hq-rev .workspace-content .commercial form{max-width:100%}.hq-rev .workspace-content .commercial :is(input:not([type=hidden]):not([type=checkbox]),select,textarea){font-size:16px;min-height:44px}.hq-rev .workspace-content .commercial details{padding:4px 10px}}

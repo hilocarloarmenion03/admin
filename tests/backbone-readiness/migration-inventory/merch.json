@@ -1,0 +1,377 @@
+{
+  "repo": "padregandatech01/merch",
+  "branch": "slice-merch-core-procurement",
+  "commit": "13fe148d6ff68d1f8be34ec8067bf2a440452f72",
+  "observed_date": "2026-12-05",
+  "installed_count": 61,
+  "repo_count": 61,
+  "exact_filename_matches": [
+    {
+      "version": "20261106124849",
+      "name": "staff_rbac_login_foundation_20261106"
+    },
+    {
+      "version": "20261107133930",
+      "name": "v1_portal_registration_onboarding"
+    },
+    {
+      "version": "20261107135340",
+      "name": "v1_supplier_application_resubmission"
+    },
+    {
+      "version": "20261108125621",
+      "name": "v1_department_account_management"
+    },
+    {
+      "version": "20261108152042",
+      "name": "supplier_relationships"
+    },
+    {
+      "version": "20261116090615",
+      "name": "supplier_conversation_realtime"
+    },
+    {
+      "version": "20261117051822",
+      "name": "department_account_cube"
+    },
+    {
+      "version": "20261120020948",
+      "name": "supplier_work_intake"
+    },
+    {
+      "version": "20261120033508",
+      "name": "customer_catalog"
+    },
+    {
+      "version": "20261126203830",
+      "name": "buyer_cart"
+    },
+    {
+      "version": "20261126203834",
+      "name": "inventory_mart"
+    },
+    {
+      "version": "20261127053044",
+      "name": "stock_ledger"
+    },
+    {
+      "version": "20261128095945",
+      "name": "inventory_export"
+    },
+    {
+      "version": "20261130210138",
+      "name": "physical_orders"
+    },
+    {
+      "version": "20261130210210",
+      "name": "financial_export"
+    },
+    {
+      "version": "20261201031946",
+      "name": "staff_fulfillment"
+    },
+    {
+      "version": "20261201075950",
+      "name": "public_offer_catalog"
+    },
+    {
+      "version": "20261201075956",
+      "name": "direct_supplier_applications"
+    },
+    {
+      "version": "20261201080421",
+      "name": "customer_supplier_application"
+    },
+    {
+      "version": "20261201080812",
+      "name": "existing_customer_supplier_invite"
+    },
+    {
+      "version": "20261202081005",
+      "name": "product_release"
+    },
+    {
+      "version": "20261202081030",
+      "name": "approved_project_briefs"
+    },
+    {
+      "version": "20261202081408",
+      "name": "daily_commercial_review"
+    }
+  ],
+  "matching_names_different_version": [
+    {
+      "version": "20261128211234",
+      "name": "approved_transfer_endpoint",
+      "repo_files": [
+        "20261128120100_approved_transfer_endpoint.sql"
+      ]
+    },
+    {
+      "version": "20261130150449",
+      "name": "paymongo_checkout_bridge",
+      "repo_files": [
+        "20261130140000_paymongo_checkout_bridge.sql"
+      ]
+    },
+    {
+      "version": "20261130210155",
+      "name": "commercial_reports",
+      "repo_files": [
+        "20261130173000_commercial_reports.sql"
+      ]
+    },
+    {
+      "version": "20261203083507",
+      "name": "source_release_status",
+      "repo_files": [
+        "20261203110000_source_release_status.sql"
+      ]
+    },
+    {
+      "version": "20261203144432",
+      "name": "investigation_receipts",
+      "repo_files": [
+        "20261203123500_investigation_receipts.sql"
+      ]
+    },
+    {
+      "version": "20261203151844",
+      "name": "signed_investigation_exchange",
+      "repo_files": [
+        "20261203133000_signed_investigation_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203155143",
+      "name": "disclosure_review",
+      "repo_files": [
+        "20261203145000_disclosure_review.sql"
+      ]
+    },
+    {
+      "version": "20261203161845",
+      "name": "commercial_contracts",
+      "repo_files": [
+        "20261204010000_commercial_contracts.sql"
+      ]
+    },
+    {
+      "version": "20261203162053",
+      "name": "commercial_current_authority",
+      "repo_files": [
+        "20261204010100_commercial_current_authority.sql"
+      ]
+    },
+    {
+      "version": "20261203163713",
+      "name": "small_team_commercial",
+      "repo_files": [
+        "20261204020000_small_team_commercial.sql"
+      ]
+    },
+    {
+      "version": "20261203164259",
+      "name": "commitment_alias_fix",
+      "repo_files": [
+        "20261204020100_commitment_alias_fix.sql"
+      ]
+    },
+    {
+      "version": "20261203164447",
+      "name": "review_actor_fix",
+      "repo_files": [
+        "20261204020200_review_actor_fix.sql"
+      ]
+    },
+    {
+      "version": "20261203205415",
+      "name": "staff_authority_exchange",
+      "repo_files": [
+        "20261204030000_staff_authority_exchange.sql"
+      ]
+    },
+    {
+      "version": "20261203221042",
+      "name": "central_owner_finance",
+      "repo_files": [
+        "20261204040000_central_owner_finance.sql"
+      ]
+    },
+    {
+      "version": "20261203221839",
+      "name": "precontract_cancellation",
+      "repo_files": [
+        "20261204041000_precontract_cancellation.sql"
+      ]
+    },
+    {
+      "version": "20261203230824",
+      "name": "commercial_completion",
+      "repo_files": [
+        "20261204060000_commercial_completion.sql"
+      ]
+    },
+    {
+      "version": "20261203232318",
+      "name": "budget_adjustment",
+      "repo_files": [
+        "20261204070000_budget_adjustment.sql"
+      ]
+    },
+    {
+      "version": "20261203233703",
+      "name": "wholesale_replacement",
+      "repo_files": [
+        "20261204080000_wholesale_replacement.sql"
+      ]
+    },
+    {
+      "version": "20261203234010",
+      "name": "replacement_pending_status",
+      "repo_files": [
+        "20261204080100_replacement_pending_status.sql"
+      ]
+    },
+    {
+      "version": "20261203234654",
+      "name": "short_close",
+      "repo_files": [
+        "20261204081000_short_close.sql"
+      ]
+    },
+    {
+      "version": "20261204012629",
+      "name": "closure_execution_receipt",
+      "repo_files": [
+        "20261204090000_closure_execution_receipt.sql"
+      ]
+    },
+    {
+      "version": "20261204030752",
+      "name": "settlement_workspace",
+      "repo_files": [
+        "20261204150000_settlement_workspace.sql"
+      ]
+    },
+    {
+      "version": "20261204031555",
+      "name": "customer_support",
+      "repo_files": [
+        "20261204160000_customer_support.sql"
+      ]
+    },
+    {
+      "version": "20261204032400",
+      "name": "duplicate_refund_approval",
+      "repo_files": [
+        "20261204170000_duplicate_refund_approval.sql"
+      ]
+    },
+    {
+      "version": "20261204210636",
+      "name": "return_refund_review",
+      "repo_files": [
+        "20261205040000_return_refund_review.sql"
+      ]
+    },
+    {
+      "version": "20261204223739",
+      "name": "bi_approved_history",
+      "repo_files": [
+        "20261205060000_bi_approved_history.sql"
+      ]
+    },
+    {
+      "version": "20261204225527",
+      "name": "bi_finance_cube",
+      "repo_files": [
+        "20261205070000_bi_finance_cube.sql"
+      ]
+    },
+    {
+      "version": "20261205000312",
+      "name": "admin_overview",
+      "repo_files": [
+        "20261205080000_admin_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205001529",
+      "name": "supplier_overview",
+      "repo_files": [
+        "20261205090000_supplier_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205001910",
+      "name": "customer_overview",
+      "repo_files": [
+        "20261205100000_customer_overview.sql"
+      ]
+    },
+    {
+      "version": "20261205023937",
+      "name": "return_refund_sales_credit",
+      "repo_files": [
+        "20261205110000_return_refund_sales_credit.sql"
+      ]
+    },
+    {
+      "version": "20261205025648",
+      "name": "full_cancel_review",
+      "repo_files": [
+        "20261205130000_full_cancel_review.sql"
+      ]
+    },
+    {
+      "version": "20261205030756",
+      "name": "refund_exception_intake",
+      "repo_files": [
+        "20261205140000_refund_exception_intake.sql"
+      ]
+    },
+    {
+      "version": "20261205060338",
+      "name": "xendit_test_checkout_bridge",
+      "repo_files": [
+        "20261205180000_xendit_test_checkout_bridge.sql"
+      ]
+    },
+    {
+      "version": "20261205060354",
+      "name": "xendit_shipping_quote_provider",
+      "repo_files": [
+        "20261205181000_xendit_shipping_quote_provider.sql"
+      ]
+    },
+    {
+      "version": "20261205111445",
+      "name": "merch_xendit_recovery_snapshot",
+      "repo_files": [
+        "20261205182000_merch_xendit_recovery_snapshot.sql"
+      ]
+    },
+    {
+      "version": "20261205114617",
+      "name": "checkout_reconciliation_queue",
+      "repo_files": [
+        "20261205184000_checkout_reconciliation_queue.sql"
+      ]
+    }
+  ],
+  "installed_names_not_matched": [
+    {
+      "version": "20261202081019",
+      "name": "finance_release_review"
+    }
+  ],
+  "repo_names_not_matched": [
+    {
+      "filename": "20261203090000_bi_closed_months.sql",
+      "version": "20261203090000",
+      "name": "bi_closed_months"
+    }
+  ],
+  "warning": "Metadata only; same name/version does not prove SQL equivalence. Do not replay or rename migrations automatically. No SQL bodies or credentials exported."
+}

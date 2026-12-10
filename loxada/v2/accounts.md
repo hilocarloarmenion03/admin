@@ -15,7 +15,7 @@ A visitor can inspect public offers and any available previews. Ask them to sign
 
 A verified customer account needs **no manual approval**. It lets the person sign in and buy when an offer is available. A registered Anime subscriber still needs confirmed payment to watch paid content. Collect the buyer's recipient name and delivery address when ordering a physical item. Collect a phone number only if needed to deliver it. Payment details are supplied to the payment service at checkout. Collect supplier payout details when a payment is due.
 
-An admin invitation records the intended department, email, and supplier type. The recipient can accept or decline. An expired or misaddressed invitation goes back to the issuing admin to correct and reissue. All six supplier types can also apply directly. The receiving admin decides whether the supplier qualifies for their role. A supplier invited to bid on a particular project still goes through the project's award process.
+An admin invitation records the intended department, email, and supplier type. The recipient can accept or decline. An expired or misaddressed invitation goes back to the issuing admin to correct and reissue. Supplier types can also apply directly, except Anime Prime Producer, which is invitation-only. The receiving admin decides whether the supplier qualifies for their role. A supplier invited to bid on a particular project still goes through the project's award process.
 
 ## 2. Decide what an account can do
 

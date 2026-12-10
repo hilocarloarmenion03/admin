@@ -1,0 +1,11 @@
+# Backbone evidence checkpoints
+Run each SQL file only in its named existing department or HQ database with an authorized operator connection. The files are SELECT-only, return aggregate counts and do not seed data, grant access, initiate provider actions or change schema. They are diagnostic tools, not application RPCs and not a substitute for signed-in acceptance. Do not expose these queries or outputs as public UI.
+
+- manga.sql: contract/delivery/settlement, editions, print receipts, matching charges, digital access, reading and statements.
+- anime.sql: contract/delivery/settlement, media and clearance, charge-to-owned-period binding, provider distinction, playback authorization and independently attested receipts.
+- merch.sql: contract/delivery/settlement, offer/cost/rates, matching paid order, delivered-line linkage and cost evidence.
+- hq.sql: staff and mandate presence, published batches, six facts, proposals, decisions, receipts and current outcome observations.
+
+A nonzero count proves only that rows match the stated condition, not that the workflow is correct or that funds moved. Zero means no matching evidence, not a passing test. Do not sum checkpoints: grains differ and may overlap. Historical/revoked records can appear in historical counts; current entitlements or authority require separate checks. School demo charges are not money; Xendit sandbox records are not live payments. Use the V2 launch checks to sign off an exact authorized transaction, with linked IDs, actual outcomes, independent reviewer, source revision and production build. Keep private evidence local. No real supplier or customer data needs to be published. For each normal lifecycle, use a single traceable case, verify the next actor sees its exact output, and validate source-to-HQ report equality. Review counts against the diary; never repair discrepancies by overwriting records or bypassing authorization.
+
+First acceptance targets: Manga author digital sale and print procurement/delivery; Anime licensed episode and commissioned delivery with active prepaid subscription; Merch wholesale lot and sample-to-bulk manufactured lot with fulfilled sale; HQ all six approved reports and one feasibility case with acknowledgment and independent commitment decision. A successfully built preview is not production or authenticated end-to-end acceptance.

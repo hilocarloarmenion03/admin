@@ -108,7 +108,7 @@ export default function StaffAccountAnalysis({ path, params, report }: {
           <span>{view.focus ? labelTime(view.focus) + " · " : ""}{view.level[0].toUpperCase() + view.level.slice(1)} view</span>
           {view.focus && <Link href={staffReportUrl(path, { ...view, focus: "" })}>Clear focus</Link>}
         </nav>
-        {!matrix ? <p className={styles.empty} role="alert">Staff account counts are unavailable. <a href={staffReportUrl(path, view)}>Retry</a>.</p>
+        {!matrix ? <p className={styles.empty} role="alert">Staff account counts are unavailable. <Link href={staffReportUrl(path, view)}>Retry</Link>.</p>
           : matrix.total === 0 ? <p className={styles.empty}>No role assignments match these filters.</p> : null}
         {groups.length > 0 && <ul className={styles.groups}>
           {groups.map(group=><li key={group.key} className={styles.group}>

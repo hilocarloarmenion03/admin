@@ -2,9 +2,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run test:xendit && npm run test:bi && next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "test:bi": "node --experimental-strip-types --test tests/insights.test.mjs tests/report-model.test.mjs tests/hq-overview.test.mjs tests/financial-publication.test.mjs tests/finance-manifest.test.mjs tests/export-csv.test.mjs",
+    "test:xendit": "node --test tests/xendit-router.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-checkbox": "^1.3.1",
