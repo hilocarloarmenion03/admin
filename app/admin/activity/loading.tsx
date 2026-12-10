@@ -1,2 +1,2 @@
-import TechnicalLoading from "../technical-loading";
-export default function Loading(){return <TechnicalLoading view="activity"/>;}
+import WorkspaceLoading from "../workspace-loading";
+export default function Loading(){return <WorkspaceLoading area="audit"/>;}

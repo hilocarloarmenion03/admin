@@ -131,3 +131,5 @@
 .hq-rev .hq-sync-workspace .hq-record-scroll{max-height:clamp(200px,calc(100dvh - 380px),650px)}
 @media(max-width:760px){.hq-rev .hq-compact-filters{grid-template-columns:minmax(0,1fr)}.hq-rev .hq-compact-filters :is(input,select){font-size:16px}.hq-rev .hq-staff-workspace .hq-record-grid,.hq-rev .hq-audit-workspace .hq-record-grid{grid-template-columns:1fr}.hq-rev .hq-audit-workspace .hq-record-scroll,.hq-rev .hq-staff-workspace .hq-record-scroll,.hq-rev .hq-sync-workspace .hq-record-scroll{max-height:none}}
 @media(max-height:550px){.hq-rev .hq-audit-workspace .hq-record-scroll,.hq-rev .hq-staff-workspace .hq-record-scroll,.hq-rev .hq-sync-workspace .hq-record-scroll{max-height:none}}
+
+.hq-rev .hq-scope-fields>div{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:4px;border-bottom:1px solid #e5e9ef;padding-bottom:8px}.hq-rev .hq-record-link:is(:hover,:focus-visible,[aria-current]){text-decoration:none}.hq-rev .hq-record-link:focus-visible{outline:2px solid #245ba5;outline-offset:-2px}
