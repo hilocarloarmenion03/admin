@@ -99,3 +99,6 @@
 .hq-rev a.hq-dept-row>strong{margin-inline-start:auto;white-space:nowrap}
 @media(min-width:761px){.hq-rev .hq-rev-top{position:sticky;top:0}.hq-rev .hq-rev-nav{position:sticky;top:72px;align-self:start;min-height:calc(100dvh - 72px);max-height:calc(100dvh - 72px)}}
 @media(max-width:760px),(max-height:550px){.hq-rev .hq-record-scroll{max-height:none;overscroll-behavior:auto}.hq-rev .hq-record-grid{grid-template-columns:1fr}.hq-rev .hq-record-list{max-height:240px;overflow:auto}.hq-rev .hq-record-detail .hq-fields{grid-template-columns:1fr}.hq-rev .hq-record-detail .hq-fields dd{margin-bottom:8px}}
+
+.hq-rev .hq-record-back{display:none}
+@media(max-width:760px){.hq-rev .hq-record-grid:not(.hq-record-selected) .hq-record-detail{display:none}.hq-rev .hq-record-selected .hq-record-list{display:none}.hq-rev .hq-record-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:8px}.hq-rev .hq-record-list{max-height:none}.hq-rev .hq-record-detail{padding:12px}}
