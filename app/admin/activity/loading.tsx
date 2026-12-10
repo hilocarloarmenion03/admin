@@ -1,2 +1,2 @@
 import TechnicalLoading from "../technical-loading";
-export default function Loading(){return <TechnicalLoading view="status"/>;}
+export default function Loading(){return <TechnicalLoading view="activity"/>;}
