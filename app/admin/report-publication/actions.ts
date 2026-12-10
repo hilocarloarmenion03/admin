@@ -9,5 +9,5 @@ export async function recordPublication(f:FormData){
  const db=await createClient();const current=await db.rpc("hq_finance_release_workspace");const row=(!current.error?releaseRows(current.data):null)?.find(x=>x.id===key);
  if(!row||permittedAction(row,Date.now())!==op)redirect(path+"?result=changed");
  const r=await db.rpc("hq_act_on_finance_release",{p_id:key,p_action:op});
- redirect(path+"?result="+(!r.error?actionOutcome(op,r.data)??"error":"error"));
+ const result=!r.error?actionOutcome(op,r.data)??"error":"error";redirect(path+"?"+new URLSearchParams({result,record:key,state:result==="published"?"published":result==="queued"||result==="requested"?"processing":"action"}));
 }
