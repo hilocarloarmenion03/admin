@@ -13,7 +13,7 @@ export default function HQNav({executive}:{executive:boolean}){
  {href:"/admin",label:"Overview",Icon:LayoutDashboard,active:path==="/admin"},
  {href:"/admin/staff",label:"Access",Icon:Users,active:/^\/admin\/(staff|staff-changes|permissions|accounts)$/.test(path)},
  {href:"/admin/system-status",label:"Systems",Icon:Activity,active:/^\/admin\/(system-status|report-publication)$/.test(path)},
- {href:"/admin/activity",label:"Activity",Icon:History,active:path==="/admin/activity"}
+ {href:"/admin/activity",label:"Audit logs",Icon:History,active:path==="/admin/activity"}
  ];
  return <nav className="hq-rev-nav" aria-label="Headquarters navigation">{links.map(({href,label,Icon,active})=><Link key={href} href={href} aria-current={active?"page":undefined}><Icon size={18} aria-hidden="true"/>{label}</Link>)}</nav>;
 }
