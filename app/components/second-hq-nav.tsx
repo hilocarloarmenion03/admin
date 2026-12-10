@@ -11,7 +11,7 @@ export default function HQNav({executive}:{executive:boolean}){
  {href:"/executive/accounts",label:"Organization",Icon:Users,active:/^\/executive\/(accounts|staff-changes|permissions)$/.test(path)}
  ]:[
  {href:"/admin",label:"Overview",Icon:LayoutDashboard,active:path==="/admin"},
- {href:"/admin/staff",label:"Access",Icon:Users,active:/^\/admin\/(staff|staff-changes|permissions|accounts)$/.test(path)},
+ {href:"/admin/staff",label:"Access",Icon:Users,active:/^\/admin\/(staff|staff-changes|permissions|accounts|change-requests)$/.test(path)},
  {href:"/admin/system-status",label:"Systems",Icon:Activity,active:/^\/admin\/(system-status|report-publication)$/.test(path)},
  {href:"/admin/activity",label:"Audit logs",Icon:History,active:path==="/admin/activity"}
  ];

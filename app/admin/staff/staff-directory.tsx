@@ -1,25 +1,27 @@
 "use client";
 import Link from "@/app/components/workspace-link";
 import {useSearchParams,usePathname} from "next/navigation";
-import {useState,useEffect} from "react";
-export type Staff={id:string;email:string|null;role:"executive"|"tech_admin";confirmed:boolean;assigned_at:string};
-export default function StaffDirectory({staff}:{staff:Staff[]}){
+export type Scope={scope:string;active:boolean;valid_until:string|null};
+export type Staff={id:string;email:string|null;role:string;confirmed:boolean|null;assigned_at:string;department:string;scopes:Scope[]|null};
+const departments:Record<string,string>={hq:"Headquarters",manga:"Manga & Light Novel",anime:"Anime",merch:"Merchandise"};
+const roles:Record<string,string>={executive:"Executive",tech_admin:"Technical Admin",dept_admin:"Department Admin"};
+const scopes:Record<string,string>={finance_report:"Financial report review",disclosure_proposal:"Proposal disclosure",disclosure_findings:"Findings disclosure",statement_review:"Supplier statement review",payout_prepare:"Payout preparation",payout_authorize:"Payout authorization and execution",payout_verify:"Payout reconciliation",commercial_rights:"Rights review",commercial_finance:"Finance review",commercial_routine:"Routine commitment approval",commercial_acceptance:"Delivery acceptance",commercial_payment:"Payment execution or reconciliation"};
+const date=(v:string)=>Number.isFinite(Date.parse(v))?new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeZone:"Asia/Manila"}).format(new Date(v)):"Not recorded";
+export default function StaffDirectory({staff,unavailable,permissions=false}:{staff:Staff[];unavailable:string[];permissions?:boolean}){
  const params=useSearchParams(),path=usePathname();
- const [q,setQ]=useState(params.get("q")??"");
- const [role,setRole]=useState(params.get("role")??"all");
- const [verification,setVerification]=useState(params.get("verification")??"all");
- useEffect(()=>{setQ(params.get("q")??"");setRole(params.get("role")??"all");setVerification(params.get("verification")??"all");},[params]);
- function change(next:{q?:string;role?:string;verification?:string}){
-  const values={q,role,verification,...next};
-  setQ(values.q);setRole(values.role);setVerification(values.verification);
-  const p=new URLSearchParams();if(values.q)p.set("q",values.q);if(values.role!=="all")p.set("role",values.role);if(values.verification!=="all")p.set("verification",values.verification);
-  const query=p.toString();window.history.replaceState(null,"",path+(query?"?"+query:""));
- }
- const rows=staff.filter(s=>(role==="all"||s.role===role)&&(verification==="all"||(verification==="verified"?s.confirmed:!s.confirmed))&&(!q||(s.email??"").toLowerCase().includes(q.toLowerCase())));
- return <><div className="hq-decision-form" style={{gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,160px),1fr))"}}>
- <label>Search email<input value={q} maxLength={120} onChange={e=>change({q:e.target.value})} placeholder="Search staff email"/></label>
- <label>Role<select value={role} onChange={e=>change({role:e.target.value})}><option value="all">All roles</option><option value="executive">Executive</option><option value="tech_admin">Technical Admin</option></select></label>
- <label>Email verification<select value={verification} onChange={e=>change({verification:e.target.value})}><option value="all">All statuses</option><option value="verified">Verified</option><option value="pending">Pending</option></select></label>
- </div><div className="hq-dept-row"><span aria-live="polite">{rows.length} of {staff.length} staff accounts</span>{(q||role!=="all"||verification!=="all")&&<button type="button" onClick={()=>change({q:"",role:"all",verification:"all"})}>Clear filters</button>}</div>
- {rows.length===0?<p>No matching staff accounts.</p>:<div className="hq-table-scroll hq-record-scroll" role="region" aria-label="Staff accounts" tabIndex={0}><table className="hq-table"><thead><tr><th scope="col">Staff account</th><th scope="col">Role</th><th scope="col">Email verification</th><th scope="col">Assigned (PHT)</th><th scope="col">Activity</th></tr></thead><tbody>{rows.map(s=><tr key={s.id}><td>{s.email??"Unavailable"}</td><td>{s.role==="executive"?"Executive":"Technical Admin"}</td><td>{s.confirmed?"Verified":"Pending"}</td><td>{new Date(s.assigned_at).toLocaleDateString("en-PH",{timeZone:"Asia/Manila"})}</td><td><Link href={"/admin/activity?"+new URLSearchParams({department:"hq",actor:s.id,category:"people",days:"30"})}>View activity →</Link></td></tr>)}</tbody></table></div>}</>;
+ const q=params.get("q")??"",department=params.get("department")??"all",role=params.get("role")??"all",verification=params.get("verification")??"all",key=params.get("staff")??"";
+ const id=(s:Staff)=>s.department+":"+s.id;
+ const rows=staff.filter(s=>(department==="all"||s.department===department)&&(role==="all"||s.role===role)&&(verification==="all"||(verification==="verified"?s.confirmed===true:verification==="pending"?s.confirmed===false:s.confirmed===null))&&(!q||[s.email??"",s.id].some(v=>v.toLowerCase().includes(q.toLowerCase()))));
+ const selected=key?rows.find(s=>id(s)===key):rows[0];
+ const href=(next:Record<string,string>)=>{const p=new URLSearchParams(params.toString());for(const [k,v] of Object.entries(next)){if(!v||v==="all")p.delete(k);else p.set(k,v);}return path+(p.size?"?"+p.toString():"");};
+ const change=(next:Record<string,string>)=>window.history.replaceState(null,"",href({...next,staff:""}));
+ const active=!!q||department!=="all"||role!=="all"||verification!=="all";
+ return <section className="hq-panel hq-record-workspace hq-staff-workspace">
+ <div className="hq-compact-filters"><label>Search staff<input value={q} maxLength={120} onChange={e=>change({q:e.target.value})} placeholder="Email or account ID"/></label><label>System<select value={department} onChange={e=>change({department:e.target.value})}><option value="all">All systems</option>{Object.entries(departments).filter(([k])=>!permissions||k!=="hq").map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>{!permissions&&<label>Role<select value={role} onChange={e=>change({role:e.target.value})}><option value="all">All roles</option>{Object.entries(roles).map(([k,v])=><option key={k} value={k}>{v}</option>)}</select></label>}</div>
+ {!permissions&&<details className="hq-secondary-filters" open={verification!=="all"||undefined}><summary>More filters</summary><div className="hq-compact-filters"><label>Email verification<select value={verification} onChange={e=>change({verification:e.target.value})}><option value="all">All verification states</option><option value="verified">Verified</option><option value="pending">Unconfirmed</option><option value="unknown">Not reported</option></select></label></div></details>}
+ <div className="hq-record-toolbar"><span aria-live="polite">{active?rows.length+" of "+staff.length:staff.length} staff accounts available</span>{active&&<button type="button" onClick={()=>change({q:"",department:"all",role:"all",verification:"all"})}>Clear filters</button>}</div>
+ {unavailable.length>0&&<p className="hq-command-note" role="status">Directory not currently verified: {unavailable.map(x=>departments[x]??x).join(", ")}. Counts exclude unavailable sources.</p>}
+ {!rows.length?<p className="hq-empty">No matching available staff records.</p>:<div className={"hq-record-grid"+(key&&selected?" hq-record-selected":"")}><div className="hq-record-list hq-record-scroll" role="region" aria-label="Staff accounts" tabIndex={0}>{rows.map(s=><Link key={id(s)} className="hq-record-link" href={href({staff:id(s)})} scroll={false} aria-current={selected&&id(selected)===id(s)?"page":undefined}><strong>{s.email??"Account "+s.id.slice(0,8)}</strong><span>{departments[s.department]} · {roles[s.role]??s.role}</span></Link>)}</div>
+ {selected?<div className="hq-record-detail hq-record-scroll" role="region" aria-label={permissions?"Selected staff permissions":"Selected staff account"} tabIndex={0}><Link className="hq-record-back" href={href({staff:""})}>← Back to staff</Link><h3>{selected.email??"Account "+selected.id.slice(0,8)}</h3><p>{departments[selected.department]} · {roles[selected.role]??selected.role}</p>{permissions?<><h4>Active managed permissions</h4>{selected.scopes?.some(s=>s.active)?<dl className="hq-fields">{selected.scopes.filter(s=>s.active).map(s=><div key={s.scope}><dt>{scopes[s.scope]??s.scope.replaceAll("_"," ")}</dt><dd>{s.valid_until?"Until "+date(s.valid_until):"No expiry reported"}</dd></div>)}</dl>:<p>No active managed permissions in this verified snapshot.</p>}</>:<><dl className="hq-fields"><dt>Email verification</dt><dd>{selected.confirmed===null?"Not reported":selected.confirmed?"Verified":"Unconfirmed"}</dd><dt>Role assigned</dt><dd>{date(selected.assigned_at)}</dd></dl><div className="hq-context-actions">{selected.department!=="hq"&&<Link href={"/admin/permissions?"+new URLSearchParams({staff:id(selected),department:selected.department})}>Inspect permissions →</Link>}<Link href={"/admin/activity?"+new URLSearchParams({department:selected.department,actor:selected.id,category:"people",days:"30"})}>View account activity →</Link></div></>}<details><summary>Account identifier</summary><p>{selected.id}</p></details></div>:<p className="hq-empty">Select an available account.</p>}</div>}
+ </section>;
 }

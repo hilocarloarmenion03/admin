@@ -1,0 +1,18 @@
+import Link from "@/app/components/workspace-link";
+import {AccessTabs} from "@/app/components/hq-workspace-tabs";
+import {requireRole} from "@/lib/auth/authorization";
+import {createClient} from "@/lib/supabase/server";
+type Staff={id:string;target_email:string;expected_role:string|null;desired_role:string|null;state:string;can_act:boolean;requested_at:string};
+type Permission={id:string;email:string;department:string;scope:string;action:string;state:string;can_act:boolean;requested_at:string};
+const labels:Record<string,string>={hq:"Headquarters",manga:"Manga & Light Novel",anime:"Anime",merch:"Merchandise",executive:"Executive",tech_admin:"Technical Admin"};
+const role=(s:string|null)=>s?labels[s]??s:"Unassigned";
+const date=(s:string)=>new Intl.DateTimeFormat("en-PH",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Manila"}).format(new Date(s))+" PHT";
+export default async function Page({searchParams}:{searchParams:Promise<{view?:string}>}){
+ await requireRole("tech_admin");const db=await createClient(),q=await searchParams;
+ const mode=q.view==="waiting"||q.view==="history"?q.view:"pending";
+ const [staff,permission]=await Promise.all([db.rpc("hq_staff_change_queue"),db.rpc("hq_authority_workspace")]);
+ const s=!staff.error&&Array.isArray(staff.data)?staff.data as Staff[]:null,p=!permission.error&&Array.isArray(permission.data?.requests)?permission.data.requests as Permission[]:null;
+ const records=[...(s??[]).map(x=>({key:"staff:"+x.id,account:x.target_email,department:"hq",action:role(x.expected_role)+" → "+role(x.desired_role),state:x.state,canAct:x.can_act,at:x.requested_at,href:"/admin/staff-changes?"+new URLSearchParams({view:x.state==="pending"?"pending":"history",record:x.id})})),...(p??[]).map(x=>({key:"permission:"+x.id,account:x.email,department:x.department,action:(x.action==="grant"?"Grant ":"Revoke ")+x.scope.replaceAll("_"," "),state:x.state,canAct:x.can_act,at:x.requested_at,href:"/admin/permissions?"+new URLSearchParams({view:x.state==="pending"?"pending":x.state==="awaiting_department"?"waiting":"history",record:x.id})}))];
+ const rows=records.filter(x=>mode==="pending"?x.state==="pending"&&x.canAct:mode==="waiting"?x.state==="awaiting_department"||x.state==="pending"&&!x.canAct:!["pending","awaiting_department"].includes(x.state)).sort((a,b)=>Date.parse(b.at)-Date.parse(a.at));
+ return <main className="hq-dashboard"><h1>Access</h1><AccessTabs/><section className="hq-panel hq-record-workspace"><div className="hq-record-toolbar"><nav className="hq-tabs hq-local-tabs" aria-label="Request status">{[["pending","Needs action"],["waiting","In progress"],["history","History"]].map(([v,l])=><Link key={v} href={"/admin/change-requests?view="+v} aria-current={mode===v?"page":undefined}>{l}</Link>)}</nav><span>{rows.length} available</span></div>{(!s||!p)&&<p role="alert">Some request records could not be loaded.</p>}{!rows.length?<p className="hq-empty">{mode==="pending"?"No authorized changes require your action.":mode==="waiting"?"No changes awaiting another actor or department.":"No historical changes available."}</p>:<div className="hq-record-list hq-record-scroll" role="region" aria-label="Access change requests" tabIndex={0}>{rows.map(x=><Link className="hq-record-link hq-request-row" key={x.key} href={x.href}><strong>{x.account}</strong><span>{labels[x.department]??x.department} · {x.action}</span><small>{x.state==="pending"?x.canAct?"Awaiting your action":"Awaiting authorized actor":x.state==="awaiting_department"?"Awaiting department receipt":x.state} · {date(x.at)}</small></Link>)}</div>}</section></main>;
+}
