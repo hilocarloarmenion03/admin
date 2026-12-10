@@ -1,1 +1,1 @@
-import Permissions from "@/app/components/hq-permissions";export default async function Page({searchParams}:{searchParams:Promise<{result?:string}>}){return <Permissions executive result={(await searchParams).result}/>;}
+import Permissions from "@/app/components/hq-permissions";export default async function Page({searchParams}:{searchParams:Promise<{result?:string;view?:string;record?:string}>}){return <Permissions executive {...await searchParams}/>;}
