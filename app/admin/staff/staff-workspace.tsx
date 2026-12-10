@@ -5,7 +5,7 @@ import StaffDirectory,{type Staff,type Scope} from "./staff-directory";
 type Remote={department:string;fresh:boolean;staff:{id:string;email:string;assigned_at:string;scopes:Scope[]}[]};
 export default async function StaffWorkspace({permissions=false}:{permissions?:boolean}){
  await requireRole("tech_admin");const db=await createClient();
- const [hq,remote]=await Promise.all([permissions?Promise.resolve(null):db.rpc("hq_technical_staff"),db.rpc("hq_authority_workspace")]);
+ const [hq,remote]=await Promise.all([permissions?Promise.resolve(null):db.rpc("hq_staff_inspection"),db.rpc("hq_authority_workspace")]);
  const local=hq&&!hq.error&&Array.isArray(hq.data)?hq.data as Omit<Staff,"department"|"scopes">[]:null;
  const routes=!remote.error&&Array.isArray(remote.data?.routes)?remote.data.routes as Remote[]:[];
  const unavailable=[...(!permissions&&!local?["hq"]:[]),...["manga","anime","merch"].filter(d=>!routes.some(r=>r.department===d&&r.fresh&&Array.isArray(r.staff)))];
