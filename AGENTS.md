@@ -18,3 +18,5 @@ The four canonical Vercel production domains are the development deliverables. A
 
 
 - **UI-UX-002 — mandatory application UX:** Follow [application UI/UX release standard](loxada/architecture/ui-ux-release-standard.md) before editing any user-facing route. Persistent app shell, client-side internal navigation and localized loading are default; compact task headers, consistent controls and responsive behavior, distinct department visual identities. Never treat a successful build as full visual or signed-in interaction acceptance.
+
+- **UI-UX-003 — Single active task view:** Follow the [shared application UI/UX release standard](https://github.com/hilocarloarmenion03/admin/blob/second/loxada/architecture/ui-ux-release-standard.md). One selected view in the persistent app shell. Use mutually exclusive selectors for distinct tasks, not stacked unrelated panels or unnecessary scrolling; only related task content may scroll. Immediate selection, responsive wrapping, localized loading, visible status and retained navigation context. Question every element's purpose before adding it.
