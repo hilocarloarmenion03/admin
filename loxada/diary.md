@@ -244,3 +244,8 @@
 - Added approved Manga print and chapter handoffs, clearing the staff action that used to require direct database access. Added Anime episode scheduling and withdrawal, Merch stock-backed product publication, and approved project brief assignment for producers and manufacturers.
 - Added daily sales reconciliation screens for Manga and Merchandise, monthly finance review and approval in all departments, and the HQ finance publication workspace for delegated technical administrators.
 - Isolated checks covered stocked offer checkout, Anime delivery rights and withdrawal, chapter and print handoffs, brief assignment and revocation, monthly and daily reconciliation, and the HQ queue and publication gates. Verified production screens without seeding approvals, clearance data or finance records. [Release workspaces](v2/release-workspaces.md)
+
+## 2026-12-10 · Anime catalog release scenarios
+
+- Added ten labeled QA previews backed by 32 verified private, silent black MP4s. The catalog covers older titles, recent releases, current availability, upcoming releases, and ended release windows, with two examples each. Scenario dates use Philippine time and carry no commercial or viewing entitlement.
+- Verified the live catalog and search for all five statuses. The previews use their own catalog records and preserve the supplier offers, production release workflow, and viewing and finance reports. [Anime migration](https://github.com/hebratech01/anime/commit/f62c7430c4731011bb1f1f66266420de0b3cc1f9)
