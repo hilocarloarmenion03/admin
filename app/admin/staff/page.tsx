@@ -1,6 +1,12 @@
-import Link from "next/link";
+import Link from "@/app/components/workspace-link";
 import {requireRole} from "@/lib/auth/authorization";
 import {createClient} from "@/lib/supabase/server";
-type Staff={id:string;email:string|null;role:"executive"|"tech_admin";confirmed:boolean;assigned_at:string};
-export default async function Page({searchParams}:{searchParams:Promise<{q?:string;role?:string}>}){await requireRole("tech_admin");const p=await searchParams;const db=await createClient();const {data,error}=await db.rpc("hq_technical_staff");const staff=!error&&Array.isArray(data)?data as Staff[]:null;const q=(p.q??"").slice(0,120).toLowerCase();const role=p.role==="executive"||p.role==="tech_admin"?p.role:"all";const rows=staff?.filter(s=>(role==="all"||s.role===role)&&(!q||(s.email??"").toLowerCase().includes(q)));
-return <main className="hq-dashboard"><h1>Staff accounts</h1><section className="hq-panel"><header><h2>Headquarters assignments</h2><div><Link href="/admin/staff-changes">Staff changes</Link> · <Link href="/admin/permissions">Department permissions</Link> · <Link href="/admin/accounts">Assignment analytics</Link></div></header><form method="get" className="hq-decision-form"><label>Search email<input name="q" defaultValue={p.q??""} maxLength={120}/></label><label>Role<select name="role" defaultValue={role}><option value="all">All roles</option><option value="executive">Executive</option><option value="tech_admin">Technical Admin</option></select></label><button>Apply filters</button></form>{!rows?<p role="alert">Staff directory unavailable.</p>:<table className="hq-table"><thead><tr><th>Staff account</th><th>Role</th><th>Email verification</th><th>Assigned (PHT)</th></tr></thead><tbody>{rows.map(s=><tr key={s.id}><td>{s.email??"Unavailable"}</td><td>{s.role==="executive"?"Executive":"Technical Admin"}</td><td>{s.confirmed?"Verified":"Pending"}</td><td>{new Date(s.assigned_at).toLocaleDateString("en-PH",{timeZone:"Asia/Manila"})}</td></tr>)}</tbody></table>}{rows?.length===0&&<p>No matching staff accounts.</p>}</section></main>;}
+import StaffDirectory,{type Staff} from "./staff-directory";
+export default async function Page(){
+ await requireRole("tech_admin");
+ const db=await createClient();const {data,error}=await db.rpc("hq_technical_staff");
+ const staff=!error&&Array.isArray(data)?data as Staff[]:null;
+ return <main className="hq-dashboard"><h1>Staff access</h1>
+ <section className="hq-panel"><header><h2>Manage access</h2></header><div className="hq-command-actions"><Link href="/admin/staff-changes">Authorized staff changes →</Link><Link href="/admin/permissions">Department permissions →</Link><Link href="/admin/accounts">Assignment analytics →</Link></div></section>
+ <section className="hq-panel"><header><h2>HQ staff directory</h2></header>{!staff?<p role="alert">Staff directory unavailable. <Link href="/admin/staff">Retry</Link></p>:<StaffDirectory staff={staff}/>}</section></main>;
+}
