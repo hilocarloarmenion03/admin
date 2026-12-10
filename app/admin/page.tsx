@@ -29,17 +29,17 @@ export default async function Page(){
   <header className="hq-command-head"><div><h1>Technical overview</h1><small>{stamp?"Synchronization snapshot: "+stamp+" PHT":"Synchronization snapshot unavailable"}</small></div></header>
   <section className="hq-panel"><header><h2>Needs attention</h2></header>
    <p role="status" className="hq-command-note">{unknown?"Some work queues could not be verified.":attention?"Review the items requiring your action.":"No actionable requests or synchronization exceptions in these queues."}</p>
-   {items.map(x=><Link className="hq-dept-row" key={x.href} href={x.href}><span><strong>{x.label}</strong><small style={{display:"block",color:"#64748b"}}>{x.detail}</small></span><strong>{x.count===null?"Unavailable":x.count} →</strong></Link>)}
+   {[...items].sort((a,b)=>Number(b.count!==null&&b.count>0)-Number(a.count!==null&&a.count>0)||Number(b.count===null)-Number(a.count===null)).map(x=><Link className="hq-dept-row" key={x.href} href={x.href}><span><strong>{x.label}</strong><small style={{display:"block",color:"#64748b"}}>{x.detail}</small></span><strong>{x.count===null?"Unavailable":x.count} →</strong></Link>)}
   </section>
   <div className="hq-command-grid">
    <section className="hq-panel"><header><h2>Access management</h2></header>
     {!s?<p role="alert">Staff directory unavailable.</p>:<><div className="hq-dept-row"><span>Assigned HQ accounts</span><strong>{s.total}</strong></div><div className="hq-dept-row"><span>Executive / Technical Admin</span><strong>{s.executives} / {s.technical}</strong></div><Link className="hq-dept-row" href="/admin/staff?verification=pending"><span>Unconfirmed email</span><strong>{s.unconfirmed} →</strong></Link></>}
-    <div className="hq-command-actions"><Link href="/admin/staff">Manage staff access →</Link></div>
+    <div className="hq-command-actions"><Link href="/admin/staff">Open access →</Link></div>
    </section>
    <section className="hq-panel"><header><h2>System operations</h2></header>
     {!o?<p role="alert">Synchronization status unavailable.</p>:<><div className="hq-dept-row"><span>Checked synchronization routes</span><strong>{o.checked} / {o.routes}</strong></div><div className="hq-dept-row"><span>Scheduled tasks enabled</span><strong>{o.enabled} / {o.jobs}</strong></div>{o.disabled>0&&<div className="hq-dept-row"><span>Disabled scheduled tasks</span><strong>{o.disabled}</strong></div>}<p className="hq-command-note">Task execution and whole-system availability are not measured by these counts.</p></>}
-    <div className="hq-command-actions"><Link href="/admin/system-status">Inspect system status →</Link>{!finance.error&&finance.data===true&&<Link href="/admin/report-publication">Report publication</Link>}</div>
+    <div className="hq-command-actions"><Link href="/admin/system-status">Open systems →</Link>{!finance.error&&finance.data===true&&<Link href="/admin/report-publication">Report publication</Link>}</div>
    </section>
-  </div>
+  </div><section className="hq-panel"><header><h2>Access history</h2><Link href="/admin/activity">Open activity →</Link></header><p className="hq-command-note">Recorded staff and department permission requests and their outcomes.</p></section>
  </main>;
 }
