@@ -77,3 +77,25 @@
 /* Work-centered HQ navigation and compact performance cards */
 .hq-rev .hq-workspace-tabs{margin-bottom:4px;gap:4px}.hq-rev .hq-workspace-tabs a{display:inline-flex;align-items:center;min-height:44px}.hq-performance-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.hq-work-card{display:grid;align-content:start;gap:8px;min-width:0;border:1px solid #dce3eb;background:#fff;border-radius:8px;padding:14px;color:#172a44!important;overflow-wrap:anywhere}.hq-work-card>strong{font-size:1.1rem}.hq-work-card small{color:#64748b}.hq-work-card>a,.hq-work-card>span:last-child{font-size:.85rem;color:#245ba5}.hq-work-card:is(a):hover{background:#f5f8fc;border-color:#8ba5c9;text-decoration:none}.hq-rev a.hq-dept-row{min-height:44px;gap:10px}.hq-rev a.hq-dept-row:hover{background:#f7f9fc}.hq-rev summary{cursor:pointer}.hq-rev .hq-panel>summary{min-height:44px;display:list-item;padding:10px 0}.hq-rev .hq-command-note{overflow-wrap:anywhere}.hq-rev .hq-dashboard>header p{margin:6px 0 0}.hq-rev .hq-system-filters{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0}.hq-system-filters label{display:grid;gap:5px;min-width:0}.hq-system-filters select,.hq-system-filters button{min-height:44px;padding:8px 12px;border:1px solid #a5b2c4;border-radius:6px;background:white;color:#172a44}.hq-system-filters button{cursor:pointer}.hq-rev .hq-rev-nav a{position:relative}
 @media(max-width:760px){.hq-rev .hq-exec .hq-rev-nav a:last-child,.hq-exec .hq-rev-nav a:last-child{grid-column:auto}.hq-rev .hq-system-filters label{flex:1 1 135px}.hq-rev .hq-system-filters select{width:100%;font-size:16px}.hq-rev .hq-workspace-tabs a{padding:9px 8px;font-size:.83rem}.hq-performance-metrics{gap:8px}}
+
+/* UI-UX-004: bounded work regions, not document-length record stacks. */
+.hq-rev .hq-record-workspace{min-width:0}
+.hq-rev .hq-record-scroll{max-height:clamp(240px,calc(100dvh - 320px),680px);overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;min-width:0}
+.hq-rev .hq-record-grid{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.hq-rev .hq-record-list{border:1px solid #dce3eb;border-radius:6px}
+.hq-rev .hq-record-link{display:grid;gap:4px;padding:11px 12px;border-bottom:1px solid #e5e9ef;color:#172a44;min-height:60px}
+.hq-rev .hq-record-link:last-child{border-bottom:0}
+.hq-rev .hq-record-link[aria-current]{background:#edf3fb;box-shadow:inset 3px 0 #245ba5}
+.hq-rev .hq-record-link span{font-size:.85rem}.hq-rev .hq-record-link small{font-size:.75rem;color:#64748b}
+.hq-rev .hq-record-detail{border:1px solid #dce3eb;border-radius:6px;padding:14px}
+.hq-rev .hq-record-detail h3{margin:0;font-size:1rem}.hq-rev .hq-record-detail p{font-size:.85rem;overflow-wrap:anywhere}
+.hq-rev .hq-record-detail .hq-fields{grid-template-columns:minmax(92px,.75fr) minmax(0,1.25fr)}
+.hq-rev .hq-record-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+.hq-rev .hq-record-scroll .hq-table thead th{position:sticky;top:0;z-index:1;background:#e8edf3}
+.hq-rev .hq-activity-table .hq-table{min-width:760px}
+.hq-rev .hq-activity-table td:nth-child(2),.hq-rev .hq-activity-table td:nth-child(3),.hq-rev .hq-activity-table td:nth-child(4){white-space:nowrap;overflow-wrap:normal}
+.hq-rev .hq-attention-note{margin:0;padding:5px 0}
+.hq-rev .hq-dept-row>a,.hq-rev a.hq-dept-row{display:flex;justify-content:space-between}
+.hq-rev a.hq-dept-row>strong{margin-inline-start:auto;white-space:nowrap}
+@media(min-width:761px){.hq-rev .hq-rev-top{position:sticky;top:0}.hq-rev .hq-rev-nav{position:sticky;top:72px;align-self:start;min-height:calc(100dvh - 72px);max-height:calc(100dvh - 72px)}}
+@media(max-width:760px),(max-height:550px){.hq-rev .hq-record-scroll{max-height:none;overscroll-behavior:auto}.hq-rev .hq-record-grid{grid-template-columns:1fr}.hq-rev .hq-record-list{max-height:240px;overflow:auto}.hq-rev .hq-record-detail .hq-fields{grid-template-columns:1fr}.hq-rev .hq-record-detail .hq-fields dd{margin-bottom:8px}}
