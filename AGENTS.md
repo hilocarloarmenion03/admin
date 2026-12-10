@@ -23,3 +23,5 @@ The four canonical Vercel production domains are the development deliverables. A
 
 - **UI-UX-004:** Apply the [bounded single-task workspace standard](loxada/architecture/ui-ux-release-standard.md).
 - **HQ release branch:** `main` is canonical. `second` is a historical compatibility ref, not an independent release or documentation target. Never deploy an older tree or commit to a divergent release branch; inspect the current head before writing. Preserve parallel work through a reviewed merge.
+
+- **UI-UX-005 — Bounded responsive dimensions:** Follow the [shared UX standard](https://github.com/hilocarloarmenion03/admin/blob/second/loxada/architecture/ui-ux-release-standard.md). Define min/max content, component and media sizes with responsive reflow; sparse grids must not inflate items. Bound text line lengths and group metadata/actions. Do not use blanket width:100% or flex growth to replace design constraints; don't clip essential long content. Verify both narrow and ultrawide screens, sparse and populated data, and zoom. Keep demo-only content out of normal commercial views.
