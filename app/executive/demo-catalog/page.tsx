@@ -7,6 +7,7 @@ type DemoTitle = {
   title_key: string;
   title: string;
   manga_chapters: number;
+  manga_sample_id: string;
   anime_seasons: number;
   anime_episodes: number;
   merch_title: string;
@@ -31,9 +32,10 @@ export default async function DemoCatalog() {
       : <ul className={styles.catalog}>
         {titles.map(title => {
           const query = new URLSearchParams({ q: title.title }).toString();
+          const mangaQuery = new URLSearchParams({ view: "samples", sample: title.manga_sample_id, q: title.title }).toString();
           return <li key={title.title_key}>
             <h2>{title.title}</h2>
-            <p><Link href={`https://mangalightnovel-da1l.vercel.app/portal/samples?${query}`}>MangaLight</Link> · {title.manga_chapters} sample chapters</p>
+            <p><Link href={`https://mangalightnovel-da1l.vercel.app/portal?${mangaQuery}`}>MangaLight</Link> · {title.manga_chapters} sample chapters</p>
             <p><Link href={`https://anime-rust-zeta.vercel.app/shows?${query}`}>Anime</Link> · {title.anime_seasons} {title.anime_seasons === 1 ? "season" : "seasons"}, {title.anime_episodes} preview episodes</p>
             <p><Link href={`https://merch-three-fawn.vercel.app/portal/samples?${query}`}>Merch</Link> · {title.merch_title.replace(/^\[QA\] [^·]+ · /, "")}</p>
             <p>Source records checked {verifiedDate.format(new Date(title.verified_at))}</p>
