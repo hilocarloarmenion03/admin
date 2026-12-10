@@ -7,7 +7,7 @@ export default function WorkspaceTabs({items,label}:{items:{href:string;label:st
 }
 export function AccessTabs({executive=false}:{executive?:boolean}){
  const base=executive?"/executive":"/admin";
- return <WorkspaceTabs label={executive?"Organization sections":"Access sections"} items={[{href:base+(executive?"/accounts":"/staff"),label:executive?"Staff overview":"Staff directory"},{href:base+"/staff-changes",label:"Staff changes"},{href:base+"/permissions",label:"Department permissions"},...(!executive?[{href:base+"/accounts",label:"Assignment analytics"}]:[])]}/>;
+ return <WorkspaceTabs label={executive?"Organization sections":"Access sections"} items={[{href:base+(executive?"/accounts":"/staff"),label:executive?"Staff overview":"Staff directory"},{href:base+"/staff-changes",label:"Staff changes"},{href:base+"/permissions",label:"Department permissions"}]}/>;
 }
 export function DecisionTabs({owner=false,disclosure=false}:{owner?:boolean;disclosure?:boolean}){
  return <WorkspaceTabs label="Decision workspaces" items={[{href:"/executive/opportunities",label:"Business opportunities"},...(disclosure?[{href:"/executive/disclosure-review",label:"Disclosure review"}]:[]),...(owner?[{href:"/executive/financial-decisions",label:"Financial decisions"}]:[])]}/>;
